@@ -1,0 +1,37 @@
+<!-- @meta {"group": "Tilbud", "name": "Pris · fast månedspris", "note": "Prisen som stort tall, og et prisbrev som viser samme pris hver måned og hva som er inkludert. 9 900 kr er nettsidens eksempel, så sliden er merket."} -->
+<style>
+.s-price .hero { font-variant-numeric: normal; }
+.s-price .pbars { height: 104px; gap: 0; justify-items: center; }
+.s-price .pbars > i { width: 52px; }
+.s-price .incl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+.s-price .inset { display: block; }
+.s-price .app { position: absolute; left: 56px; right: 56px; top: 56px; bottom: 56px; }
+.s-price .app-body { display: flex; flex-direction: column; }
+.s-price .app-body .pbars { flex: 1; height: auto; min-height: 104px; }
+</style>
+<section class="slide s-price" data-fit data-surface="paper" data-section="Pris" data-example aria-label="Én fast månedspris, ingen overraskelser">
+  <h2 class="title abs" style="left:120px; top:184px; width:760px; --d:100ms" data-words>Én fast månedspris. <span class="grey line">Ingen overraskelser.</span></h2>
+  <div class="abs" style="left:112px; top:520px; display:flex; align-items:baseline; gap:20px; --d:500ms; --dur:.4s" data-in="fade">
+    <span class="hero"><span data-count="9900" data-d="550" data-dur="1400">0</span></span><span class="unit">kr / mnd</span>
+  </div>
+  <p class="body abs" style="left:120px; bottom:242px; width:440px; --d:1300ms" data-in="rise">For et driftsselskap, alt inkludert. Holdingselskap fra 4&nbsp;490&nbsp;kr i året.</p>
+  <div class="tile" style="left:972px; top:184px; width:828px; height:654px; --d:300ms" data-in="rise">
+    <div class="inset"><img src="https://www.sanna.no/opco/flate/inset-1.webp" alt="">
+      <div class="app" style="--d:550ms" data-in="rise">
+        <div class="app-bar"><span class="nm"><span class="bolt" data-icon="bolt"></span>Avtale · Fjordlys Rådgivning AS</span><span class="spill">Fastpris</span></div>
+        <div class="app-body">
+          <p class="t1">Samme pris hver måned</p><p class="t2">Alt er inkludert</p>
+          <div class="pbars" style="margin-top:20px"><i data-in="grow" style="--d:800ms"></i><i data-in="grow" style="--d:870ms"></i><i data-in="grow" style="--d:940ms"></i><i data-in="grow" style="--d:1010ms"></i><i data-in="grow" style="--d:1080ms"></i><i class="now" data-in="grow" style="--d:1150ms"></i></div>
+          <div style="display:grid; grid-template-columns:repeat(6, 1fr); margin-top:8px; text-align:center"><span class="xs">mai</span><span class="xs">jun</span><span class="xs">jul</span><span class="xs">aug</span><span class="xs">sep</span><span class="xs" style="color:var(--ink)">okt</span></div>
+          <div class="sep"></div>
+          <div class="incl">
+          <div class="crow" data-in="lift" style="--d:1300ms"><span class="tickbox" data-icon="tickbox"></span><span class="r">Din egen regnskapsfører</span></div>
+          <div class="crow" data-in="lift" style="--d:1380ms"><span class="tickbox" data-icon="tickbox"></span><span class="r">Bokføring og MVA</span></div>
+          <div class="crow" data-in="lift" style="--d:1460ms"><span class="tickbox" data-icon="tickbox"></span><span class="r">Lønn og a-melding</span></div>
+          <div class="crow" data-in="lift" style="--d:1540ms"><span class="tickbox" data-icon="tickbox"></span><span class="r">Årsoppgjør</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

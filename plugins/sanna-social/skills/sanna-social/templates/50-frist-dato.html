@@ -1,0 +1,18 @@
+<!-- @meta {"family": "Kunnskap", "name": "Frist · én dato", "note": "Én frist som er verdt å huske, med datoen som helt og et oransje punktum som lander sist.", "swap": "Hva fristen gjelder (blekklinjen), ukedagen (beregn den, ikke skriv den på minnet), dagen, måneden og forklaringen nederst.", "max": "Tittel 2 linjer × 30 tegn · dag 1–2 sifre · måned ett ord · forklaring 2 linjer × 40 tegn", "instead": "51-frister-maned når måneden har flere frister"} -->
+<style>
+/* Title at 200 (columns 1–11). The date is the poster, present at t=0: the day at .display from 520 (the kit cancels
+   its side bearing, so the ink starts on 72), an orange glyph cell as its full stop, and the month at .h2 on the same
+   baseline 28 px after it. The note sits under a hairline (present at t=0), anchored at bottom 120, columns 1–8. */
+.p-frist .date { left:72px; top:520px; display:flex; align-items:baseline; }
+.p-frist .date .stop { display:inline-block; width:52px; height:52px; margin-left:14px; background:var(--orange); }
+.p-frist .date .h2 { margin-left:28px; }
+.p-frist .note { left:72px; bottom:120px; width:616px; }
+</style>
+<article class="post p-frist" data-surface="night" aria-label="MVA for september og oktober: fristen er torsdag 10. desember">
+  <h1 class="title abs" data-words style="left:72px; top:200px; width:856px; --d:100ms">MVA for september og oktober. <span class="grey line">Fristen er torsdag.</span></h1>
+  <div class="abs date">
+    <span class="display">10</span><span class="stop" data-in="pop" style="--d:1600ms" aria-hidden="true"></span><span class="h2">desember</span>
+  </div>
+  <i class="rule" style="left:72px; top:1121px; width:936px;" aria-hidden="true"></i>
+  <p class="abs body note" data-in="fade" style="--d:900ms">For deg som leverer annenhver måned: meldingen levert, beløpet betalt.</p>
+</article>

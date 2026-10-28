@@ -1,0 +1,57 @@
+<!-- @meta {"family": "Folk og kultur", "name": "En dag i Sanna · fotokarusell", "note": "Til rekruttering og kultur: en torsdag fra kaffe til fri i fem ekte bilder. Dagen er en tynn linje som fylles fra side til side, og den oransje prikken står på klokkeslettet. Klokkeslett og situasjoner er eksempler.", "swap": "Fotoene (sanna.no/opco/foto, ingen lesbare skjermer eller tavler), klokkeslettet, prikkens x (72 + 104 per time etter 08.00) og tittelparet per side.", "max": "3–5 sider · tittel 2 linjer × 26 tegn · klokkeslett mellom 08.00 og 17.00, i stigende rekkefølge", "instead": "45-mot-teamet-karusell når poenget er hvem, ikke hva"} -->
+<style>
+/* Every frame: title pair at 200 (columns 1–11). The day as a ruler at y 424, x 72 → 1008 = 08.00 → 17.00
+   (104 px per hour). Ink fills the hours already lived; the frame's own stretch draws in, the time lands above the
+   orange dot (the one orange). Photo columns 1–12, y 488 → 1230, on the post from t = 0 with a slow drift. */
+.p-day .day-line { left:72px; top:424px; width:936px; }
+.p-day .day-done, .p-day .day-now { top:423px; height:2px; background:var(--fg); }
+.p-day .day-done { left:72px; }
+.p-day .day-dot { top:416px; width:16px; height:16px; border-radius:50%; background:var(--orange); }
+.p-day .day-t { top:374px; width:120px; text-align:center; color:var(--fg); }
+.p-day .day-photo { left:72px; top:488px; width:936px; height:742px; }
+</style>
+
+<article class="post p-day p-day-1" data-surface="paper" aria-label="08.30. En torsdag i Sanna. Det starter med kaffe.">
+  <h1 class="title abs" data-words style="left:72px; top:200px; width:856px; --d:100ms">En torsdag i Sanna. <span class="grey line">Det starter med kaffe.</span></h1>
+  <i class="rule day-line"></i>
+  <i class="abs day-now" data-in="draw" style="left:72px; width:52px; --d:300ms"></i>
+  <p class="meta abs day-t" data-in="fade" style="left:64px; --d:1100ms">08.30</p>
+  <i class="abs day-dot" data-in="pop" style="left:116px; --d:1600ms"></i>
+  <div class="photo r day-photo"><img class="drift" src="https://www.sanna.no/opco/foto/dscf3314.webp" alt="En kollega ved pulten sin, sett ovenfra" crossorigin="anonymous" style="object-position:50% 50%"></div>
+</article>
+
+<article class="post p-day p-day-2" data-surface="paper" aria-label="10.00. Morgenmøte. Hva haster denne uka?">
+  <h1 class="title abs" data-words style="left:72px; top:200px; width:856px; --d:150ms">Morgenmøte. <span class="grey line">Hva haster denne uka?</span></h1>
+  <i class="rule day-line"></i><i class="abs day-done" style="width:52px"></i>
+  <i class="abs day-now" data-in="draw" style="left:124px; width:156px; --d:250ms"></i>
+  <p class="meta abs day-t" data-in="fade" style="left:220px; --d:1000ms">10.00</p>
+  <i class="abs day-dot" data-in="pop" style="left:272px; --d:1250ms"></i>
+  <div class="photo r day-photo"><img class="drift" src="https://www.sanna.no/opco/foto/dsc04146.webp" alt="Tre kolleger i møterommet" crossorigin="anonymous" style="object-position:40% 40%"></div>
+</article>
+
+<article class="post p-day p-day-3" data-surface="paper" aria-label="11.30. Et kundemøte på video. Folk med navn, ikke en kø.">
+  <h1 class="title abs" data-words style="left:72px; top:200px; width:856px; --d:150ms">Et kundemøte på video. <span class="grey line">Folk med navn, ikke en kø.</span></h1>
+  <i class="rule day-line"></i><i class="abs day-done" style="width:208px"></i>
+  <i class="abs day-now" data-in="draw" style="left:280px; width:156px; --d:250ms"></i>
+  <p class="meta abs day-t" data-in="fade" style="left:376px; --d:1000ms">11.30</p>
+  <i class="abs day-dot" data-in="pop" style="left:428px; --d:1250ms"></i>
+  <div class="photo r day-photo"><img class="drift" src="https://www.sanna.no/opco/foto/dsc04234.webp" alt="En kollega med headset i et kundemøte" crossorigin="anonymous" style="object-position:58% 40%"></div>
+</article>
+
+<article class="post p-day p-day-4" data-surface="paper" aria-label="14.00. En kunde ringer. Om MVA, som vanlig.">
+  <h1 class="title abs" data-words style="left:72px; top:200px; width:856px; --d:150ms">En kunde ringer. <span class="grey line">Om MVA, som vanlig.</span></h1>
+  <i class="rule day-line"></i><i class="abs day-done" style="width:364px"></i>
+  <i class="abs day-now" data-in="draw" style="left:436px; width:260px; --d:250ms"></i>
+  <p class="meta abs day-t" data-in="fade" style="left:636px; --d:1000ms">14.00</p>
+  <i class="abs day-dot" data-in="pop" style="left:688px; --d:1250ms"></i>
+  <div class="photo r day-photo"><img class="drift" src="https://www.sanna.no/opco/foto/dsc04389.webp" alt="En kollega i telefonen ved vinduet" crossorigin="anonymous" style="object-position:72% 40%"></div>
+</article>
+
+<article class="post p-day p-day-5" data-surface="paper" aria-label="16.00. Ferdig for uka. Vi ses mandag.">
+  <h1 class="title abs" data-words style="left:72px; top:200px; width:856px; --d:150ms">Ferdig for uka. <span class="grey line">Vi ses mandag.</span></h1>
+  <i class="rule day-line"></i><i class="abs day-done" style="width:624px"></i>
+  <i class="abs day-now" data-in="draw" style="left:696px; width:208px; --d:250ms"></i>
+  <p class="meta abs day-t" data-in="fade" style="left:844px; --d:1000ms">16.00</p>
+  <i class="abs day-dot" data-in="pop" style="left:896px; --d:1250ms"></i>
+  <div class="photo r day-photo"><img class="drift" src="https://www.sanna.no/opco/foto/dscf3268.webp" alt="En kollega på vei ut gjennom gangen" crossorigin="anonymous" style="object-position:66% 45%"></div>
+</article>

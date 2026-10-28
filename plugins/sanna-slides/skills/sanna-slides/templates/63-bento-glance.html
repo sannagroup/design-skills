@@ -1,0 +1,51 @@
+<!-- @meta {"group": "Mennesker", "name": "Bento · Sanna i korte trekk", "note": "Hele Sanna på én skjerm: tittel, kunder, tre grunner, team, arbeidsuke og det nyeste. For intro på arrangementer, en skjerm på stand eller en oppsummering."} -->
+<style>
+.s-bento .b-tile { container-type: inline-size; }
+.s-bento .b-tile > * { position: relative; z-index: 1; }
+.s-bento .b-num { font: 500 var(--ns, 72px)/.84 "Geist"; letter-spacing: -.058em; font-variant-numeric: tabular-nums; margin: 0; white-space: nowrap; }
+@container (max-width: 330px) { .s-bento .b-cap { display: none; } }
+.s-bento .b-week span { width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center; font: 400 16px/1 "Geist Mono"; background: var(--b-chip); color: var(--b-fg2); }
+.s-bento .b-week span.off { background: transparent; box-shadow: inset 0 0 0 1px rgb(243 236 224 / .5); color: var(--b-fg); }
+.s-bento .b-why { background: none; box-shadow: inset 0 1px 0 rgb(243 236 224 / .16); border-radius: 0; padding: 32px 24px 0 0; justify-content: flex-start; }
+.s-bento .b-why .b-cb { margin-top: 10px; }
+</style>
+<section class="slide bento s-bento" data-surface="night" data-chrome="off" aria-label="Sanna i korte trekk">
+  <div class="b-grid">
+    <div class="b-tile b-plain" style="grid-area:t; padding-bottom:48px; --d:120ms" data-in="rise">
+      <div class="b-logo" role="img" aria-label="Sanna"><span data-icon="bolt" style="display:block; width:32px; height:32px"></span><span data-icon="wordmark" style="display:block; width:114px; height:19.5px"></span></div>
+      <div>
+        <h2 class="b-title" style="--d:240ms" data-words>Regnskap for selskapsbyggere.</h2>
+        <p class="b-sub">Et moderne regnskapsfirma med din egen regnskapsfører, teknologi som gjør hverdagen enklere og én fast månedspris.</p>
+      </div>
+    </div>
+
+    <div class="b-tile b-inv" style="grid-area:s1; --ns:140px; --d:200ms" data-in="rise">
+      <div class="b-hd"><span class="b-mono">Kunder · okt. 2026</span><span class="b-mono">Én prikk per selskap</span></div>
+      <div class="b-dots" data-bdots="2100" data-bd="500" aria-hidden="true"></div>
+      <div class="b-ft"><p class="b-num"><span data-count="2100" data-d="500" data-dur="1500">2 100</span></p><p class="b-cap" style="text-align:right">selskapsbyggere<br>på Sanna</p></div>
+    </div>
+
+    <div class="b-tile b-why" style="grid-area:r1; --d:280ms" data-in="rise">
+      <p class="b-ct">Mindre tid på regnskap og admin</p><p class="b-cb">Det som kan automatiseres, automatiserer vi.</p>
+    </div>
+    <div class="b-tile b-why" style="grid-area:r2; --d:360ms" data-in="rise">
+      <p class="b-ct">Fast og forutsigbar pris</p><p class="b-cb">Samme pris hver måned, alt inkludert. Ingen timefakturering.</p>
+    </div>
+    <div class="b-tile b-why" style="grid-area:r3; --d:440ms" data-in="rise">
+      <p class="b-ct">Din egen regnskapsfører</p><p class="b-cb">En fast regnskapsfører som kjenner bedriften din.</p>
+    </div>
+
+    <div class="b-tile" style="grid-area:s2; --d:520ms" data-in="rise">
+      <div class="b-hd"><span class="b-mono">Team</span><svg data-bsquares="20" aria-hidden="true"></svg></div>
+      <div class="b-ft"><p class="b-num"><span data-count="20" data-d="700" data-dur="1100">20</span></p><p class="b-cap">personer,<br>ett kontor</p></div>
+    </div>
+    <div class="b-tile" style="grid-area:s3; --d:600ms" data-in="rise">
+      <div class="b-hd"><span class="b-mono">Arbeidsuke</span><div class="b-week" aria-label="Mandag til torsdag, fredag fri"><span>M</span><span>T</span><span>O</span><span>T</span><span class="off">F</span></div></div>
+      <div class="b-ft"><p class="b-num"><span data-count="4" data-d="780" data-dur="900">4</span> dager</p><p class="b-cap" style="text-align:right">fredag fri,<br>full lønn</p></div>
+    </div>
+    <div class="b-tile" style="grid-area:s4; --d:680ms" data-in="rise">
+      <div class="b-hd"><span class="b-mono">Nylansert</span><span class="b-mono">Oktober 2026</span></div>
+      <div><p class="b-ct">Regnskap for driftsselskaper</p><p class="b-cb">Bokføring, lønn, MVA og årsoppgjør, med din egen regnskapsfører.</p></div>
+    </div>
+  </div>
+</section>

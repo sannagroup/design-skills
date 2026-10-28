@@ -1,0 +1,56 @@
+<!-- @meta {"family": "Produkt", "name": "Produktet som helt · innboksen", "note": "Når produktet selv er nyheten: én stor flis på natt, og innboksen stiger opp av den.", "swap": "Tittelparet, firmanavnet i kortlinjen, hilsenen og de tre radene (oppgave, detalj, knapp).", "max": "Tittel 2 linjer × 30 tegn; hilsen 2 × 26 tegn; rader 24 tegn + 30 tegn detalj.", "instead": "30-lansering-flis når en bestemt funksjon skal forklares rad for rad"} -->
+<style>
+/* Title at 200. The tile (72 / 488 → 1230) is the poster, present at t=0. The card keeps one margin on the left,
+   top and right (data-fit="crop", --m 64) and runs on past the inset's lower edge: the cut falls through the middle
+   of the third row, 10 px under its title (row and button top-aligned), so the list visibly goes on. UI type is the kit's. No icons, no orange: the peach row
+   is the one thing that waits for Kari. */
+.p-hero .tile { left:72px; top:488px; width:936px; height:742px; }
+.p-hero .app-bar { padding:12px 14px 18px; }
+.p-hero .on { display:inline-flex; align-items:center; gap:12px; white-space:nowrap; }
+.p-hero .on .av { width:40px; height:40px; }
+.p-hero .on b { font-weight:500; color:var(--ink); }
+.p-hero .on i { width:10px; height:10px; border-radius:50%; background:var(--green); }
+.p-hero .app-body { padding:54px 32px 32px; }
+.p-hero .tabs { display:inline-grid; grid-template-columns:repeat(3, auto); gap:4px; padding:5px; margin-top:36px; border-radius:15px; background:var(--paper-card); }
+.p-hero .tabs > span { display:flex; align-items:center; gap:12px; height:50px; padding:0 20px; border-radius:11px; font-weight:500; line-height:1; white-space:nowrap; }
+.p-hero .tabs > span.sel { background:#FFFFFF; color:var(--ink); box-shadow:inset 0 0 0 1px var(--paper-line); }
+.p-hero .cnt { min-width:32px; height:32px; padding:0 9px; border-radius:9px; display:inline-grid; place-items:center; font-weight:500; line-height:1; font-variant-numeric:tabular-nums; color:var(--ink); box-shadow:inset 0 0 0 1px var(--paper-line); }
+.p-hero .list { display:grid; gap:12px; margin-top:34px; }
+.p-hero .wrow.cut { align-items:flex-start; }
+.p-hero .wrow { padding:22px 24px; min-height:104px; }
+.p-hero .wrow .tx { flex:1; min-width:0; }
+.p-hero .btn.ghost { background:#FFFFFF; color:var(--ink); box-shadow:inset 0 0 0 1px var(--paper-line); }
+</style>
+<article class="post p-hero" data-surface="night" aria-label="Ett sted for alt mellom deg og regnskapsføreren">
+  <h1 class="title abs" data-words style="left:72px; top:200px; width:936px; --d:100ms">Ett sted for alt mellom deg <span class="grey line">og regnskapsføreren.</span></h1>
+  <div class="tile">
+    <div class="inset" data-fit="crop" style="--m:64px"><img src="https://www.sanna.no/opco/flate/inset-0.webp" alt="">
+      <div class="app" data-in="plate" style="--d:450ms">
+        <div class="app-bar"><span class="nm"><span class="bolt" data-icon="bolt"></span>Fjordlys Rådgivning AS</span>
+          <span class="on xs"><span class="av">IH</span><span><b>Ingrid</b> er pålogget</span><i></i></span></div>
+        <div class="app-body">
+          <div class="hi"><p class="t1">Hei Kari.</p><p class="t2">Du har tre ting å gjøre.</p></div>
+          <div class="tabs" data-in="fade" style="--d:600ms">
+            <span class="sel xs">Til deg <em class="cnt xs">3</em></span>
+            <span class="xs">Hos oss <em class="cnt xs">2</em></span>
+            <span class="xs">Ferdig <em class="cnt xs">14</em></span>
+          </div>
+          <div class="list">
+            <div class="wrow flag" data-in="lift" style="--d:700ms">
+              <div class="tx"><p class="r">Manglende bilag</p><p class="s">Vipps, 890 kr, 21. oktober</p></div>
+              <span class="btn">Last opp</span>
+            </div>
+            <div class="wrow" data-in="lift" style="--d:775ms">
+              <div class="tx"><p class="r">Spørsmål fra Ingrid</p><p class="s">Prosjekt 104 eller drift?</p></div>
+              <span class="btn ghost">Svar</span>
+            </div>
+            <div class="wrow cut" data-in="lift" style="--d:850ms">
+              <div class="tx"><p class="r">Godkjenn lønn for oktober</p></div>
+              <span class="btn ghost">Se over</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>

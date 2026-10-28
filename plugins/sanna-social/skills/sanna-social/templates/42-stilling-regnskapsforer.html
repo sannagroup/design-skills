@@ -1,0 +1,23 @@
+<!-- @meta {"family": "Folk og kultur", "name": "Stilling · regnskapsfører", "note": "Når vi faktisk ansetter (bekreft det før du poster): jobbkortet fra sanna.no, med et ekte kontorbilde som løses ut av glyphs i rammen, firedagersuka ordrett og tre fakta nederst.", "swap": "Kontorbildet og filnavnet i rammen (sanna.no/opco/foto, ingen lesbare skjermer), stillingstittelen i tittelens grå linje og de tre faktaene; lenken til utlysningen går i bildeteksten, aldri på bildet.", "max": "Tittel 2 linjer × 24 tegn · ingress 6 linjer × 24 tegn · fakta 3 celler × 18 tegn", "instead": "43-firedagersuke-hairline når dere ikke ansetter, men vil vise arbeidsplassen"} -->
+<style>
+/* Title at 200. The jobs card: frame columns 1–6 (x 72, 456 × 520), y 488 → 1008, on the post from t = 0; a real office
+   photo resolves out of glyphs at 300. Lead columns 7–12, top 488. Facts in the thirds, bottom on 1230. */
+.p-job .cframe { left:72px; top:488px; width:456px; height:520px; }
+.p-job .cframe .cf-deco, .p-job .cframe .cf-h, .p-job .cframe .cf-label { animation:none !important; opacity:1 !important; }
+.p-job .lead { left:552px; top:488px; width:456px; }
+.p-job .facts { left:72px; bottom:120px; width:936px; grid-template-columns:repeat(3, 296px); }
+</style>
+<article class="post p-job" data-surface="paper" aria-label="Vi ser etter en regnskapsfører">
+  <h1 class="title abs" data-words style="left:72px; top:200px; width:856px; --d:100ms">Vi ser etter <span class="grey line">en regnskapsfører.</span></h1>
+  <figure class="cframe" data-label="kontoret.jpg" style="--d:0ms">
+    <div class="photo" data-glyph="reveal" data-tone="paper" data-cell="5" data-dur="1900" data-d="300" data-pos="46% 30%" data-src="https://www.sanna.no/opco/foto/dsc04359.webp">
+      <img src="https://www.sanna.no/opco/foto/dsc04359.webp" alt="To kolleger ser på samme skjerm i Sanna-kontoret" crossorigin="anonymous" style="object-position:46% 30%"><canvas aria-hidden="true"></canvas>
+    </div>
+  </figure>
+  <p class="lead abs" data-in="fade" style="--d:700ms">De beste regnskapsførerne har valgmuligheter. Derfor tilbyr vi firedagersuke med full lønn og bonus, og måler resultater – ikke timer.</p>
+  <div class="facts abs">
+    <div data-in="lift" style="--d:850ms"><span class="meta">Arbeidsuke</span><p class="v">Fire dager</p></div>
+    <div data-in="lift" style="--d:925ms"><span class="meta">Lønn</span><p class="v">Full lønn og bonus</p></div>
+    <div data-in="lift" style="--d:1000ms"><span class="meta">Søk eller spør</span><p class="v">hei@sanna.co</p></div>
+  </div>
+</article>

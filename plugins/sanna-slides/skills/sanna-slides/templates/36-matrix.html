@@ -1,0 +1,24 @@
+<!-- @meta {"group": "Tall", "name": "Posisjon · 2×2-matrise", "note": "Pris mot personlig oppfølging. Bare vår prikk er oransje. Plasseringene er en illustrasjon, ikke målinger, så sliden er merket."} -->
+<style>
+.s-mx .ax { position: absolute; background: var(--ink); }
+.s-mx .al { position: absolute; font: 400 15px/1.3 "Geist Mono"; letter-spacing: .02em; color: var(--ink-grey); margin: 0; white-space: nowrap; }
+.s-mx .it { position: absolute; display: flex; align-items: flex-start; gap: 18px; }
+.s-mx .it .dot { width: 18px; height: 18px; border-radius: 50%; background: var(--ink); flex: none; margin-top: 6px; box-shadow: 0 0 0 4px var(--paper); }
+.s-mx .it .dot.us { background: var(--orange); }
+.s-mx .it p { margin: 0; font: 500 24px/1.25 "Geist"; letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
+.s-mx .it p span { display: block; color: var(--ink-grey); }
+</style>
+<section class="slide s-mx" data-surface="paper" data-section="Sanna" data-example aria-label="Personlig oppfølging uten byråpris">
+  <h2 class="title abs" style="left:120px; top:184px; width:600px; --d:100ms" data-words>Personlig oppfølging, <span class="grey line">uten byråpris.</span></h2>
+  <p class="body abs" style="left:120px; bottom:220px; width:480px; --d:600ms" data-in="rise">En egen regnskapsfører som kjenner bedriften din, til fast pris. Plasseringene er en illustrasjon.</p>
+  <!-- the plot: x 830–1800 (columns 6–12), y 184–860; axes cross at the centre -->
+  <div class="ax" data-in="draw" style="left:830px; top:522px; width:970px; height:1px; --d:350ms"></div>
+  <div class="ax" data-in="grow" style="left:1315px; top:184px; width:1px; height:676px; --d:420ms"></div>
+  <p class="al" data-in="fade" style="left:830px; top:538px; --d:700ms">Lav pris</p>
+  <p class="al" data-in="fade" style="right:120px; top:538px; --d:700ms">Høy pris</p>
+  <p class="al" data-in="fade" style="left:1331px; top:184px; --d:700ms">Mye personlig oppfølging</p>
+  <p class="al" data-in="fade" style="left:1331px; top:841px; --d:700ms">Lite personlig oppfølging</p>
+  <div class="it" data-in="lift" style="left:930px; top:690px; --d:950ms"><i class="dot"></i><p>Regnskapssystem<span>Du fører selv</span></p></div>
+  <div class="it" data-in="lift" style="left:1480px; top:300px; --d:1050ms"><i class="dot"></i><p>Regnskapsbyrå<span>Tradisjonelt</span></p></div>
+  <div class="it" data-in="lift" style="left:1000px; top:300px; --d:1400ms"><i class="dot us" data-in="pop" style="--d:1700ms"></i><p>Sanna<span>Egen regnskapsfører</span></p></div>
+</section>

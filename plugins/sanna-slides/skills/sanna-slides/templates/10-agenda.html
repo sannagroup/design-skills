@@ -1,0 +1,23 @@
+<!-- @meta {"group": "Struktur", "name": "Agenda · linjert indeks", "note": "Fem kapitler som en linjert indeks ved siden av tittelen. Vis den igjen før hvert kapittel: kapittelet dere er i står i blekk med en kort linje, resten i grått."} -->
+<style>
+.s-agenda .list { position: absolute; left: 972px; top: 184px; width: 828px; }
+.s-agenda .it { display: flex; flex-direction: column; justify-content: center; height: 112px; box-shadow: inset 0 1px 0 var(--line); }
+.s-agenda .it:last-child { box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line); }
+.s-agenda .ln { display: flex; align-items: baseline; }
+.s-agenda .ln .idx { width: 142px; flex: none; }
+.s-agenda .ln .h3 { flex: 1; font-size: 34px; letter-spacing: -.03em; color: var(--grey); }
+.s-agenda .it .body { margin: 8px 0 0 142px; }
+.s-agenda .it.now { height: 160px; }
+.s-agenda .it.now .idx, .s-agenda .it.now .h3 { color: var(--ink); }
+.s-agenda .here { flex: none; }
+</style>
+<section class="slide s-agenda" data-surface="paper" data-section="Agenda" aria-label="Agenda: fem ting du bør vite før du bytter regnskapsfører">
+  <h2 class="title abs" style="left:120px; top:184px; width:686px; --d:100ms" data-words>Fem ting du bør vite <span class="grey line">før du bytter regnskapsfører.</span></h2>
+  <div class="list">
+    <div class="it" data-in="lift" style="--d:450ms"><div class="ln"><span class="idx">01</span><p class="h3">Hvorfor regnskap tar tid</p></div></div>
+    <div class="it now" data-in="lift" style="--d:530ms"><div class="ln"><span class="idx">02</span><p class="h3">Alt på ett sted</p><span class="meta tag-o here" data-in="fade" style="--d:1400ms">Nå</span></div><p class="body">Oppgaver, meldinger og lønn i én oversikt.</p></div>
+    <div class="it" data-in="lift" style="--d:610ms"><div class="ln"><span class="idx">03</span><p class="h3">Regnskapsføreren din</p></div></div>
+    <div class="it" data-in="lift" style="--d:690ms"><div class="ln"><span class="idx">04</span><p class="h3">Én fast pris</p></div></div>
+    <div class="it" data-in="lift" style="--d:770ms"><div class="ln"><span class="idx">05</span><p class="h3">Slik bytter du</p></div></div>
+  </div>
+</section>

@@ -1,0 +1,7 @@
+{
+  "name": "sanna-email",
+  "description": "Sanna's transactional email house style (Horizon), built with React Email for Resend.",
+  "author": {
+    "name": "Sanna"
+  }
+}

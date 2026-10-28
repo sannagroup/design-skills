@@ -1,0 +1,31 @@
+<!-- @meta {"group": "Utsagn", "name": "Sitat · tre kunder side om side", "note": "Tre ordrette kundesitater på rad under en tittel, hver med et lite portrett i samme tone. Når bredden i hvem som velger Sanna er poenget."} -->
+<style>
+.s-trio .s-trio-q { position: absolute; top: 448px; width: 544px; font: 500 34px/1.3 "Geist"; letter-spacing: -.03em; color: var(--ink); margin: 0; text-wrap: pretty; }
+.s-trio .s-trio-who { position: absolute; top: 776px; width: 544px; height: 184px; box-shadow: inset 0 1px 0 var(--line); }
+.s-trio .s-trio-pic { position: absolute; left: 0; top: 32px; width: 118px; height: 148px; border-radius: 12px; overflow: hidden; background: var(--paper-inset); }
+/* one tone for every customer: the baked duotones become grey, multiplied onto the paper inset */
+.s-trio .s-trio-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.06); mix-blend-mode: multiply; }
+.s-trio .s-trio-pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.s-trio .s-trio-nm { position: absolute; left: 142px; top: 36px; width: 402px; }
+.s-trio .s-trio-nm .n { font: 500 22px/1.3 "Geist"; letter-spacing: -.015em; color: var(--ink); margin: 0; }
+.s-trio .s-trio-nm .body { margin-top: 2px; }
+</style>
+<section class="slide s-trio" data-surface="paper" data-section="Kundene" aria-label="Tre kundesitater">
+  <h2 class="title abs" style="left:120px; top:184px; width:970px; --d:100ms" data-words>Tre selskapsbyggere. <span class="grey line">Med egne ord.</span></h2>
+  <blockquote class="s-trio-q" style="left:120px; --d:450ms" data-in="rise">«Med Sanna slipper jeg å bekymre meg for at regnskapet blir feil. Deres regnskapsførere fikser det, og er alltid tilgjengelige for spørsmål.»</blockquote>
+  <blockquote class="s-trio-q" style="left:688px; --d:530ms" data-in="rise">«Det å føre eget regnskap har både tatt mye tid og skapt mye frustrasjon. 10/10 fornøyd med å kunne slippe det uten å betale én krone mer enn når jeg gjorde det selv.»</blockquote>
+  <blockquote class="s-trio-q" style="left:1256px; --d:610ms" data-in="rise">«Målet vårt var å bruke mindre tid på regnskap. Med Sanna får vi både en god regnskapsfører og en løsning som gjør samarbeidet mye mer effektivt.»</blockquote>
+
+  <div class="s-trio-who" style="left:120px; --d:1100ms" data-in="rise">
+    <div class="s-trio-pic" data-glyph="reveal" data-tone="paper" data-cell="4" data-src="https://www.sanna.no/opco/flate/qs-mats.webp" data-d="1150"><img src="https://www.sanna.no/opco/flate/qs-mats.webp" alt="Mats Lyngstad" crossorigin="anonymous"><canvas aria-hidden="true"></canvas></div>
+    <div class="s-trio-nm"><p class="n">Mats Lyngstad</p><p class="body">Medgründer i SkatteFUNNguide</p></div>
+  </div>
+  <div class="s-trio-who" style="left:688px; --d:1180ms" data-in="rise">
+    <div class="s-trio-pic" data-glyph="reveal" data-tone="paper" data-cell="4" data-src="https://www.sanna.no/opco/flate/qs-kjetil.webp" data-d="1230"><img src="https://www.sanna.no/opco/flate/qs-kjetil.webp" alt="Kjetil Holmefjord" crossorigin="anonymous"><canvas aria-hidden="true"></canvas></div>
+    <div class="s-trio-nm"><p class="n">Kjetil Holmefjord</p><p class="body">Partner i Sondo</p></div>
+  </div>
+  <div class="s-trio-who" style="left:1256px; --d:1260ms" data-in="rise">
+    <div class="s-trio-pic" data-glyph="reveal" data-tone="paper" data-cell="4" data-src="https://www.sanna.no/opco/flate/qs-engevik.webp" data-d="1310"><img src="https://www.sanna.no/opco/flate/qs-engevik.webp" alt="Mathias Berntzen Engevik" crossorigin="anonymous"><canvas aria-hidden="true"></canvas></div>
+    <div class="s-trio-nm"><p class="n">Mathias Berntzen Engevik</p><p class="body">COO og gründer, Kvist Solutions</p></div>
+  </div>
+</section>

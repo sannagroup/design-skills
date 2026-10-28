@@ -1,0 +1,22 @@
+<!-- @meta {"family": "Kunder", "name": "Logovegg · åtte kunder", "note": "Når «hvem bruker dette?» skal besvares på ett blikk: åtte kundelogoer fra sanna.no i blekk, uten bokser, satt på kolonnekantene som en liste.", "swap": "Bare logoer vi har lov til å vise (--src, bredde og høyde). Juster høyden til logoene ser like tunge ut; skrift- og tynne merker trenger 15–30 % mer.", "max": "Tittel 2 linjer × 30 tegn; 6 eller 8 logoer i to kolonner.", "instead": "27-kundeportrett for én kunde i dybden."} -->
+<style>
+/* Title pair at y 200, columns 1–11. The logos stand on four lines (y 673, 859, 1044, 1230), left-aligned on column 1
+   (x 72) and column 7 (x 552), no cells and no boxes: the grid is the frame. Heights are tuned by eye for equal weight.
+   The wall is the picture, so it is present at t=0; only the title arrives. */
+.p-k-wall .title { left:72px; top:200px; width:856px; }
+.p-k-wall .wall { left:72px; top:488px; width:936px; height:742px; display:grid; grid-template-columns:456px 456px; column-gap:24px; grid-template-rows:repeat(4, 1fr); align-items:end; }
+.p-k-wall .wall .lmark { color:var(--fg); }
+</style>
+<article class="post p-k-wall" data-surface="paper" aria-label="2 100 selskapsbyggere har valgt Sanna">
+  <h1 class="title abs" data-words style="--d:100ms">2&nbsp;100 selskapsbyggere <span class="grey line">har valgt Sanna.</span></h1>
+  <div class="abs wall" role="list" aria-label="Kundelogoer">
+    <span class="lmark" role="listitem" aria-label="Audun" style="--src:url(https://www.sanna.no/opco/flate/logos/customers/audun.svg); width:195px; height:38px"></span>
+    <span class="lmark" role="listitem" aria-label="Feelm" style="--src:url(https://www.sanna.no/opco/flate/logos/customers/feelm.svg); width:144px; height:34px"></span>
+    <span class="lmark" role="listitem" aria-label="Heist" style="--src:url(https://www.sanna.no/opco/flate/logos/customers/heist.svg); width:169px; height:44px"></span>
+    <span class="lmark" role="listitem" aria-label="Stoud" style="--src:url(https://www.sanna.no/opco/flate/logos/customers/stoud.svg); width:182px; height:34px"></span>
+    <span class="lmark" role="listitem" aria-label="Saro Robotics" style="--src:url(https://www.sanna.no/opco/flate/logos/customers/saro.png); width:180px; height:57px"></span>
+    <span class="lmark" role="listitem" aria-label="Youwell" style="--src:url(https://www.sanna.no/opco/flate/logos/customers/youwell.png); width:155px; height:60px; margin-bottom:-18px"></span>
+    <span class="lmark" role="listitem" aria-label="Kvist Solutions" style="--src:url(https://www.sanna.no/opco/flate/logos/kvist.svg); width:130px; height:48px"></span>
+    <span class="lmark" role="listitem" aria-label="Sensorita" style="--src:url(https://www.sanna.no/opco/flate/logos/sensorita.svg); width:236px; height:56px"></span>
+  </div>
+</article>

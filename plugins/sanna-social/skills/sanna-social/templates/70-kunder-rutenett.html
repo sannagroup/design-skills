@@ -1,0 +1,28 @@
+<!-- @meta {"family": "Milepæler og sesong", "name": "Kunder · én rute per ti", "note": "Når kundetallet skal føles, ikke bare leses: 210 glyphruter, én per ti selskaper, som fylles i leserekkefølge, og den nyeste raden lander i oransje.", "swap": "Tallet i tittelen, antall ruter i skriptet (kunder ÷ 10, 14 per rad) og etiketten for den oransje raden (14 ruter = 140 selskaper). «De 140 nyeste» er en påstand om fakta: bekreft den hos personen, eller bruk en nøytral etikett («Den nyeste raden»).", "max": "Tittel 2 linjer × 30 tegn · etikett 1 linje × 16 tegn (en linje til går under H − 120)", "instead": "26-logovegg når poenget er hvem, ikke hvor mange."} -->
+<style>
+/* Title at 200, columns 1–11. The cells sit in columns 4–12 (x 312, 696 wide): 14 × 15 at a 49.7 px pitch, 488 → 1234
+   (the drawn glyphs end at 1229). The empty grid is there at t = 0; the cells fill it, the newest row last, in orange.
+   The row's label sits in columns 1–3 on the same line as the orange row. */
+.p-mil-waffle .lbl { left:72px; top:1194px; width:216px; }
+</style>
+<article class="post p-mil-waffle" data-surface="paper" aria-label="2 100 selskapsbyggere, én rute per ti">
+  <h1 class="title abs" data-words style="left:72px; top:200px; width:856px; --d:100ms"><span class="num">2&nbsp;100</span> selskapsbyggere. <span class="grey line">Én rute per ti.</span></h1>
+  <div data-cells data-mil-waffle data-d="300" style="left:312px; top:488px; width:696px; height:746px;" role="img" aria-label="210 ruter, én per ti kunder. Den siste raden, de 140 nyeste, er oransje."></div>
+  <p class="meta abs lbl" data-in="fade" style="--d:1600ms">De 140 nyeste</p>
+</article>
+<script>
+/* 70 · 210 cells, 14 per row. Ground: every cell as an empty box, drawn at t = 0 (order −1). Fill: ▣ in reading order
+   with a little dither, the last row orange and last. */
+(() => {
+  const N = 210, COLS = 14, ROWS = N / COLS, B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  document.querySelectorAll(".p-mil-waffle [data-mil-waffle]").forEach(el => {
+    const cells = [];
+    for (let i = 0; i < N; i++) {
+      const x = i % COLS, y = (i / COLS) | 0, fresh = y === ROWS - 1;
+      cells.push([x, y, 1, .16, -1]);
+      cells.push([x, y, 2, fresh ? "orange" : .38, fresh ? .9 + x * .006 : .74 * i / (N - COLS) + .05 * B[(y % 4) * 4 + (x % 4)] / 16]);
+    }
+    el.cellData = { cells, cell: 696 / COLS, fill: .78, dur: 2000 };
+  });
+})();
+</script>

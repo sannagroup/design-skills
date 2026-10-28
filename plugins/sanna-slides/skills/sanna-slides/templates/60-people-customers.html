@@ -1,0 +1,50 @@
+<!-- @meta {"group": "Mennesker", "name": "Mennesker · kunder", "note": "De seks kundene vi har ordrette sitater fra, i glyphrammer med fullt navn, alle i samme tone. Som bevis i et salgsdeck eller en introduksjon. Under portrettene en rolig rad med kundelogoer i blekk."} -->
+<style>
+/* One tone: every frame is the sand panel, every duotone turns grey and is multiplied onto the paper inset */
+.s-customers .person { background-image: url(https://www.sanna.no/opco/flate/panel-sand.webp); }
+.s-customers .person .pic { height: 266px; background: var(--paper-inset); }
+/* the logo row closes the composition: a hairline 32 below the frames, the logos centred between it and y 960 */
+.s-customers .s-cust-logos { position: absolute; left: 120px; top: 880px; width: 1680px; height: 80px; display: flex; align-items: center; justify-content: space-between; box-shadow: inset 0 1px 0 var(--line); }
+.s-customers .s-cust-logos i { display: block; height: var(--h); width: calc(var(--h) * var(--ar)); background: var(--ink);
+  -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.s-customers .person .pic img { filter: grayscale(1) contrast(1.06); mix-blend-mode: multiply; }
+.s-customers .person .nb { height: 104px; }
+</style>
+<section class="slide s-customers" data-surface="paper" data-section="Kundene" aria-label="Over 2 000 selskapsbyggere stoler på Sanna">
+  <h2 class="title abs" style="left:120px; top:184px; width:1000px; --d:100ms" data-words>Over <span class="num">2 000</span> selskapsbyggere <span class="grey line">stoler på oss.</span></h2>
+  <p class="body abs" style="left:1256px; top:192px; width:544px; --d:500ms" data-in="rise">Effektivt regnskap og personlig oppfølging, til fastpris. Fra det første holdingselskapet til driftsselskapet.</p>
+  <div class="person" style="left:120px; --d:550ms" data-in="rise">
+    <div class="pic" data-glyph="reveal" data-tone="paper" data-cell="4" data-src="https://www.sanna.no/opco/flate/qs-karen.webp" data-d="650"><img src="https://www.sanna.no/opco/flate/qs-karen.webp" alt="Karen Dolva" crossorigin="anonymous"><canvas aria-hidden="true"></canvas></div>
+    <div class="nb"><div class="n">Karen Dolva</div><div class="rl">Gründer, No Isolation</div></div>
+  </div>
+  <div class="person" style="left:404px; --d:620ms" data-in="rise">
+    <div class="pic" data-glyph="reveal" data-tone="paper" data-cell="4" data-src="https://www.sanna.no/opco/flate/qs-mathias.webp" data-d="720"><img src="https://www.sanna.no/opco/flate/qs-mathias.webp" alt="Mathias Lia Carlsen" crossorigin="anonymous"><canvas aria-hidden="true"></canvas></div>
+    <div class="nb"><div class="n">Mathias Lia Carlsen</div><div class="rl">Daglig leder, Whitson</div></div>
+  </div>
+  <div class="person" style="left:688px; --d:690ms" data-in="rise">
+    <div class="pic" data-glyph="reveal" data-tone="paper" data-cell="4" data-src="https://www.sanna.no/opco/flate/qs-mats.webp" data-d="790"><img src="https://www.sanna.no/opco/flate/qs-mats.webp" alt="Mats Lyngstad" crossorigin="anonymous"><canvas aria-hidden="true"></canvas></div>
+    <div class="nb"><div class="n">Mats Lyngstad</div><div class="rl">Medgründer, SkatteFUNNguide</div></div>
+  </div>
+  <div class="person" style="left:972px; --d:760ms" data-in="rise">
+    <div class="pic" data-glyph="reveal" data-tone="paper" data-cell="4" data-src="https://www.sanna.no/opco/flate/qs-kjetil.webp" data-d="860"><img src="https://www.sanna.no/opco/flate/qs-kjetil.webp" alt="Kjetil Holmefjord" crossorigin="anonymous"><canvas aria-hidden="true"></canvas></div>
+    <div class="nb"><div class="n">Kjetil Holmefjord</div><div class="rl">Partner, Sondo</div></div>
+  </div>
+  <div class="person" style="left:1256px; --d:830ms" data-in="rise">
+    <div class="pic" data-glyph="reveal" data-tone="paper" data-cell="4" data-src="https://www.sanna.no/opco/flate/qs-peder.webp" data-d="930"><img src="https://www.sanna.no/opco/flate/qs-peder.webp" alt="Peder Andreas Dalby" crossorigin="anonymous"><canvas aria-hidden="true"></canvas></div>
+    <div class="nb"><div class="n">Peder Andreas Dalby</div><div class="rl">Data Scientist, Odins AI</div></div>
+  </div>
+  <div class="person" style="left:1540px; --d:900ms" data-in="rise">
+    <div class="pic" data-glyph="reveal" data-tone="paper" data-cell="4" data-src="https://www.sanna.no/opco/flate/qs-engevik.webp" data-d="1000"><img src="https://www.sanna.no/opco/flate/qs-engevik.webp" alt="Mathias Berntzen Engevik" crossorigin="anonymous"><canvas aria-hidden="true"></canvas></div>
+    <div class="nb"><div class="n">Mathias Berntzen Engevik</div><div class="rl">COO, Kvist Solutions</div></div>
+  </div>
+  <div class="s-cust-logos" data-in="fade" style="--d:1200ms" role="list" aria-label="Kundelogoer">
+    <i role="listitem" aria-label="Audun" style="--h:23px; --ar:5.12; --m:url(https://www.sanna.no/opco/flate/logos/customers/audun.svg)"></i>
+    <i role="listitem" aria-label="Feelm" style="--h:23px; --ar:4.225; --m:url(https://www.sanna.no/opco/flate/logos/customers/feelm.svg)"></i>
+    <i role="listitem" aria-label="Heist" style="--h:26px; --ar:3.833; --m:url(https://www.sanna.no/opco/flate/logos/customers/heist.svg)"></i>
+    <i role="listitem" aria-label="Stoud" style="--h:22px; --ar:5.357; --m:url(https://www.sanna.no/opco/flate/logos/customers/stoud.svg)"></i>
+    <i role="listitem" aria-label="Saro Robotics" style="--h:32px; --ar:3.154; --m:url(https://www.sanna.no/opco/flate/logos/customers/saro.png)"></i>
+    <i role="listitem" aria-label="Youwell" style="--h:33px; --ar:2.578; --m:url(https://www.sanna.no/opco/flate/logos/customers/youwell.png)"></i>
+    <i role="listitem" aria-label="Kvist Solutions" style="--h:27px; --ar:2.708; --m:url(https://www.sanna.no/opco/flate/logos/kvist.svg)"></i>
+    <i role="listitem" aria-label="Sensorita" style="--h:30px; --ar:4.229; --m:url(https://www.sanna.no/opco/flate/logos/sensorita.svg)"></i>
+  </div>
+</section>

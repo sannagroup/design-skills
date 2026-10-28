@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="nb">   <!-- "en" for an English deck -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanna – Deck title</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4.5' fill='%231A120D'/%3E%3Cpath fill='%23F3ECE0' transform='translate(4 4) scale(.6)' d='M11.667 0C12.178 0 12.596.411 12.558.917 12.457 2.22 12.146 3.499 11.634 4.705 11.403 5.249 11.132 5.776 10.825 6.282 10.472 6.86 10.296 7.15 10.402 7.336 10.508 7.523 10.833 7.523 11.483 7.523H19.074C19.49 7.523 19.841 7.794 19.958 8.168 19.985 8.254 20 8.345 20 8.44V11.472C20 11.978 19.584 12.383 19.076 12.444 15.566 12.866 12.8 15.607 12.374 19.085 12.313 19.588 11.904 20 11.393 20H8.333C7.822 20 7.404 19.589 7.441 19.083 7.587 17.12 8.2 15.218 9.23 13.534 9.584 12.956 9.76 12.667 9.654 12.48 9.548 12.294 9.223 12.294 8.573 12.294H.926C.415 12.294 0 11.883 0 11.376V8.417C0 7.91.416 7.505.924 7.445 1.616 7.363 2.294 7.189 2.94 6.928 3.869 6.553 4.716 6.001 5.432 5.303 6.143 4.609 6.709 3.782 7.097 2.87 7.362 2.245 7.539 1.587 7.624.915 7.687.412 8.096 0 8.607 0Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────────────────────────────────────────
+   SANNA DECK KIT v4.3 · tokens, grid, type, motion
+   Grid: 1920 × 1080, 12 columns, 120 margins, 24 gutters (column 118, pitch 142).
+   Column n starts at x = 120 + (n − 1) × 142. Span k is 142k − 24 wide.
+   Rhythm: logo y 64 · title y 184 · content y 448 · content ends ≤ 960 · footer bottom 56.
+   ───────────────────────────────────────────────────────────────────────────── */
+:root {
+  --paper: #FBF8F0; --paper-card: #F3EEE4; --paper-inset: #E9E2D5; --paper-line: #E6DFD2;
+  --ink: #2F1602; --ink-body: #5E4F44; --ink-grey: #9C8F84;
+  --night: #1A120D; --night-card: #231812; --night-inset: #2D2018; --night-line: #3A2B21;
+  --milk: #F3ECE0; --milk-body: #CDBFAE; --milk-grey: #8E7F71;
+  --orange: #FF4800; --peach: #FCE6DA;
+  --green: #9DBE1E; --green-deep: #4F7300; --green-tint: #E9F0BF;   /* done, included, passing (brighter than sanna.no's #9EAB29) */
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease-move: cubic-bezier(.65, 0, .35, 1);
+  --stagger: 38ms;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0E0906; overflow: hidden; }
+body { font-family: "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; }
+
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 50% 50%;
+  transform: translate(-50%, -50%) scale(var(--s, .5)); }
+.slide { position: absolute; inset: 0; overflow: hidden; background: var(--bg); color: var(--fg);
+  opacity: 0; visibility: hidden; transition: opacity .5s var(--ease), visibility 0s linear .5s; }
+.slide.is-active { opacity: 1; visibility: visible; z-index: 2; transition: opacity .5s var(--ease); }
+.slide.is-leaving { opacity: 1; visibility: visible; z-index: 1; transition: none; }
+
+.slide[data-surface="paper"] { --bg: var(--paper); --fg: var(--ink); --body: var(--ink-body); --grey: var(--ink-grey);
+  --card: var(--paper-card); --inset: var(--paper-inset); --line: var(--paper-line); --ui: #FFFFFF;
+  --ui-edge: rgb(47 22 2 / .1); --bar: rgb(47 22 2 / .065); }
+.slide[data-surface="night"] { --bg: var(--night); --fg: var(--milk); --body: var(--milk-body); --grey: var(--milk-grey);
+  --card: var(--night-card); --inset: var(--night-inset); --line: var(--night-line); --ui: var(--night-card);
+  --ui-edge: rgb(243 236 224 / .1); --bar: rgb(243 236 224 / .14); }
+
+.abs { position: absolute; }
+
+/* Chrome: logo alone top-left on the margin; section and page number at the foot, in mono */
+.chrome { position: absolute; inset: 0; pointer-events: none; z-index: 5; color: var(--fg); }
+.chrome .logo { position: absolute; left: 120px; top: 64px; display: flex; gap: 11px; align-items: center; }
+.chrome .foot-l { position: absolute; left: 120px; bottom: 56px; }
+.chrome .foot-r { position: absolute; right: 120px; bottom: 56px; }
+.slide[data-photo] .chrome { color: var(--milk); }
+
+/* Type. One family, two weights; size and grey do the hierarchy. */
+.statement { font: 500 104px/1 "Geist"; letter-spacing: -.05em; margin: 0; text-wrap: balance; }
+.title     { font: 500 76px/1.04 "Geist"; letter-spacing: -.045em; margin: 0; text-wrap: balance; }
+.hero      { font: 500 200px/.88 "Geist"; letter-spacing: -.06em; margin: 0; font-variant-numeric: tabular-nums; }
+.h3        { font: 500 28px/1.2 "Geist"; letter-spacing: -.022em; margin: 0; }
+.lead      { font: 400 30px/1.4 "Geist"; letter-spacing: -.016em; color: var(--body); margin: 0; text-wrap: pretty; }
+.body      { font: 400 22px/1.5 "Geist"; letter-spacing: -.008em; color: var(--body); margin: 0; text-wrap: pretty; }
+.meta      { font: 400 15px/1.3 "Geist Mono"; letter-spacing: .02em; color: var(--grey); margin: 0; font-variant-numeric: tabular-nums; }
+.grey { color: var(--grey); }
+.line { display: block; }
+em { font-style: normal; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ─── Flate tiles: sanna.no's front-page bento, scaled to the slide ──────────
+   A warm .tile holds an .inset (the sand glyph hills from sanna.no, or a darkened copy on Night) and an optional
+   caption; a white .app card (a Sanna screen) floats on the inset. Inside the app: a bar with the bolt, the screen's
+   name and a tinted status pill; a two-tone heading; white rows with tinted icon tiles; green duotone checks.
+   UI text 18–20 px, headings 24–26 px. No shadows: hairlines only. */
+.tile { position: absolute; border-radius: 22px; background: var(--card); padding: 12px; display: flex; flex-direction: column; }
+.inset { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 14px; background: var(--inset); display: grid; place-items: center; }
+.inset > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.inset.wide { background-repeat: repeat-x; background-size: 820px auto; background-position: 0 0; }   /* wide insets: the art at its natural scale, repeated */
+.slide[data-surface="night"] .inset.wide { background-blend-mode: normal; }
+.slide[data-surface="night"] .inset { background: #2B1F17; }
+.slide[data-surface="night"] .inset > img { filter: invert(1) sepia(.5) saturate(.6) brightness(.9) contrast(.8); mix-blend-mode: screen; opacity: .32; }
+.cap { padding: 26px 18px 12px; }
+.cap .h4 { font: 500 26px/1.25 "Geist"; letter-spacing: -.03em; color: var(--fg); margin: 0; }
+.cap .body { font-size: 20px; margin-top: 6px; }
+
+.app { position: relative; z-index: 1; background: #FFFFFF; border-radius: 18px; padding: 9px; color: var(--ink); text-align: left;
+  box-shadow: 0 0 0 1px rgb(47 22 2 / .07); }
+.app-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 7px 12px 13px; }
+.app-bar .nm { display: flex; align-items: center; gap: 10px; font: 500 17px/1 "Geist"; letter-spacing: -.005em; color: var(--ink-grey); }
+.app-bar .nm .bolt { width: 16px; height: 16px; color: var(--ink); display: inline-flex; }
+.app-body { background: var(--paper); border-radius: 12px; padding: 22px 24px 20px; box-shadow: inset 0 0 0 1px var(--paper-line); }
+.t1, .t2 { font: 500 26px/1.22 "Geist"; letter-spacing: -.025em; margin: 0; }
+.t1 { color: var(--ink); } .t2 { color: var(--ink-grey); }
+.r { font: 500 20px/1.3 "Geist"; letter-spacing: -.012em; color: var(--ink); margin: 0; }
+.s { font: 400 18px/1.4 "Geist"; letter-spacing: -.004em; color: var(--ink-grey); margin: 0; }
+.xs { font: 400 16px/1.35 "Geist"; color: var(--ink-grey); margin: 0; }
+.sep { height: 1px; background: var(--paper-line); margin: 18px 0; }
+
+.spill { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 13px; border-radius: 99px; white-space: nowrap;
+  font: 500 16px/1 "Geist"; background: var(--green-tint); color: var(--green-deep); }
+.spill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.spill.o { background: rgb(255 72 0 / .1); color: #C2430F; }
+.spill.o::before { background: var(--orange); }
+
+.wrow { display: flex; align-items: center; gap: 16px; padding: 13px 16px; background: #FFFFFF; border-radius: 13px; box-shadow: inset 0 0 0 1px var(--paper-line); }
+.wrow.flag { background: var(--peach); box-shadow: none; }
+.itile { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+.itile svg { width: 19px; height: 19px; }
+.itile.o { background: rgb(255 72 0 / .12); color: #D24F17; }
+.itile.ink { background: var(--ink); color: #FFFFFF; }
+.itile.c { background: var(--paper-card); color: var(--ink-body); }
+.av { width: 44px; height: 44px; border-radius: 50%; background: var(--paper-card); display: grid; place-items: center; flex: none; font: 500 16px/1 "Geist"; color: var(--ink); }
+.dcheck, .tickbox { display: inline-flex; flex: none; }
+.dcheck svg { width: 26px; height: 26px; }
+.tickbox svg { width: 26px; height: 26px; }
+.btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 11px; background: var(--ink); color: #FFFFFF; font: 500 17px/1 "Geist"; white-space: nowrap; }
+.mini { background: #FFFFFF; border-radius: 12px; padding: 14px 16px; box-shadow: inset 0 0 0 1px var(--paper-line); }
+.mini .v { font: 500 24px/1.1 "Geist"; letter-spacing: -.03em; color: var(--ink); margin: 8px 0 4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hl { background: rgb(255 105 46 / .18); color: #B83C0B; padding: 1px 5px; border-radius: 5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.qb { width: fit-content; max-width: 86%; margin-left: auto; padding: 14px 18px; border-radius: 16px 16px 5px 16px; background: var(--ink); color: #FFFFFF; font: 400 20px/1.4 "Geist"; letter-spacing: -.01em; }
+.ab { width: fit-content; max-width: 92%; padding: 14px 18px; border-radius: 16px 16px 16px 5px; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--paper-line); font: 400 20px/1.45 "Geist"; letter-spacing: -.01em; color: var(--ink); }
+.conf { display: block; width: 110px; height: 6px; border-radius: 99px; background: var(--paper-inset); overflow: hidden; }
+.conf > i { display: block; height: 100%; width: var(--w); border-radius: 99px; background: var(--green); }
+.conf.low > i { background: var(--orange); }
+.who { display: flex; align-items: center; gap: 14px; }
+.crow { display: flex; align-items: center; gap: 14px; height: 46px; }
+.krow { display: flex; justify-content: space-between; align-items: baseline; padding: 11px 0; }
+.krow + .krow { box-shadow: inset 0 1px 0 var(--paper-line); }
+.prow { display: grid; grid-template-columns: 270px 170px 140px 200px 1fr; align-items: center; column-gap: 20px; position: relative; }
+.prow > * { position: relative; }
+.prow > .flagbg { position: absolute; inset: 0; border-radius: 13px; background: var(--peach); }
+.track { height: 10px; border-radius: 99px; background: var(--paper-inset); overflow: hidden; }
+.track > i { display: block; height: 100%; width: var(--w); border-radius: 99px; background: var(--orange); }
+
+/* ─── Motion vocabulary ──────────────────────────────────────────────────────
+   data-in="rise | lift | fade | pop | draw | grow"  + style="--d: 300ms"
+   data-words: words rise out of a soft blur; <em> words light up after landing.
+   Arrivals use --ease. Distances are small: 24 px for blocks, 12 px for rows.
+   ─────────────────────────────────────────────────────────────────────────── */
+[data-in] { opacity: 0; }
+.is-on [data-in] { animation-duration: var(--dur, .9s); animation-timing-function: var(--ease); animation-fill-mode: both; animation-delay: var(--d, 0ms); }
+.is-on [data-in="rise"] { animation-name: rise; }
+.is-on [data-in="lift"] { animation-name: lift; --dur: .7s; }
+.is-on [data-in="fade"] { animation-name: fade; }
+.is-on [data-in="pop"]  { animation-name: pop; --dur: .5s; }
+.is-on [data-in="draw"] { animation-name: draw; --dur: 1.1s; transform-origin: var(--origin, left center); }
+.is-on [data-in="grow"] { animation-name: grow; --dur: 1s; transform-origin: center bottom; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes lift { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop  { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes draw { from { opacity: 1; transform: scaleX(0); } to { opacity: 1; transform: none; } }
+@keyframes grow { from { opacity: 1; transform: scaleY(0); } to { opacity: 1; transform: none; } }
+
+[data-words] .w { display: inline-block; opacity: 0; }
+.is-on [data-words] .w { animation: riseBlur .85s var(--ease) both; animation-delay: calc(var(--d, 0ms) + var(--wi) * var(--stagger)); }
+.is-on [data-words] .w.lit { animation: riseBlur .85s var(--ease) both, lightUp .9s var(--ease) both;
+  animation-delay: calc(var(--d, 0ms) + var(--wi) * var(--stagger)), calc(var(--d, 0ms) + var(--litoff)); }
+@keyframes riseBlur { from { opacity: 0; transform: translateY(.16em); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes lightUp { to { color: var(--orange); } }
+
+.is-on .drift { animation: drift 12s cubic-bezier(.23, 1, .32, 1) both; }
+@keyframes drift { from { transform: scale(1.06); } to { transform: none; } }
+
+.reduced .is-on [data-in], .reduced .is-on [data-words] .w { animation-name: fade !important; }
+.reduced .is-on [data-words] .w.lit { animation-name: fade, lightUp !important; }
+.reduced .is-on .drift { animation: none !important; }
+.still [data-in], .still [data-words] .w, .still .drift { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+.still [data-words] .w.lit { color: var(--orange); }
+.still .slide, .still .slide.is-active { transition: none !important; }   /* still = the final frame: no fade between slides either */
+
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { overflow: visible; height: auto; background: none; }
+  .stage { position: static; transform: none; }
+  .slide { position: relative; opacity: 1; visibility: visible; break-after: page; height: 1080px; }
+  .hint { display: none; }
+  .stage > .slide:last-of-type { break-after: auto; }
+  .slide { isolation: isolate; }   /* a blend mode on one slide must not turn every page into one transparency group (Preview then drops photo scrims) */
+  [data-glyph="reveal"] > canvas { visibility: hidden; }
+}
+.still [data-glyph="reveal"] > canvas { visibility: hidden; }   /* the reveal's final frame is the photo itself */
+.hint { position: fixed; right: 20px; bottom: 16px; font: 400 12px/1 "Geist Mono"; color: #8E7F71; opacity: .9; transition: opacity 1s; z-index: 10; }
+.still .hint { display: none; }
+.hint.gone { opacity: 0; }
+.dl { position: fixed; right: 20px; bottom: 40px; z-index: 10; display: flex; flex-direction: row-reverse; align-items: center; gap: 10px;
+  opacity: 0; pointer-events: none; transition: opacity .3s var(--ease); }
+.dl.show, .dl:hover, .dl:focus-within { opacity: 1; pointer-events: auto; }
+.dl-btn { font: 400 12px/1 "Geist Mono", ui-monospace, monospace; color: #2F1602; background: rgb(251 248 240 / .72); border: 1px solid rgb(47 22 2 / .14);
+  border-radius: 999px; padding: 9px 14px; cursor: pointer; transition: background-color 150ms ease-out, transform 150ms ease-out; }
+.dl-btn:hover { background: #FBF8F0; }
+.dl-btn:active { transform: scale(.97); }
+.dl-btn:focus-visible { outline: 2px solid #2F1602; outline-offset: 2px; }
+.dl-hint { font: 400 12px/1 "Geist Mono", ui-monospace, monospace; color: #8E7F71; }
+.still .dl, .dl.off { display: none; }
+@media print { .dl { display: none !important; } }
+
+.photo { position: absolute; overflow: hidden; }
+.photo img, .photo canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.field { position: absolute; inset: 0; }
+.field canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ─── Slide-specific CSS ─────────────────────────────────────────────────── */
+
+/* Growth chart */
+.chart { position: absolute; }
+.chart .plot { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: flex-end; gap: 22px; box-shadow: inset 0 -1px 0 var(--fg); }
+.chart .plot > i { flex: 1; display: block; border-radius: 5px 5px 0 0; background: var(--bar);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }   /* frosted: the gridline behind reads softly through */
+.chart .plot > i.now { background: rgb(255 72 0 / .86); }
+.chart .rule { position: absolute; left: 0; right: 0; height: 1px; background: rgb(47 22 2 / .2); }
+.chart .rule span { position: absolute; left: 0; bottom: 10px; }
+.chart .axis { position: absolute; left: 0; right: 0; display: flex; gap: 22px; }
+.chart .axis > span { flex: 1; text-align: center; }
+.chart .axis b { display: block; font-weight: 400; color: var(--fg); margin-top: 6px; }
+.chart .tag { position: absolute; right: 0; color: var(--orange); font-size: 18px; white-space: nowrap; }
+
+/* Reasons: grouped by space, no rules */
+.reasons { display: grid; gap: 40px; }
+.reasons .body { margin-top: 8px; }
+
+/* Typing caret inside the question bubble */
+.caret { display: inline-block; width: 2px; height: 22px; vertical-align: -4px; margin-left: 2px; background: var(--orange); animation: blink 1s steps(1) 4; }
+@keyframes blink { 50% { opacity: 0; } }
+.still .caret { display: none; }
+
+/* Cards: tiles with a tag, title and body under the inset; one may be the peach lead */
+.tile.lead { background: var(--peach); }   /* the lead tile: peach, with the orange kept to its tag */
+.tile.lead > .meta { color: #C2430F; display: flex; align-items: center; gap: 10px; }
+.tile.lead > .meta::before { content: ""; width: 10px; height: 10px; border: 1.5px solid var(--orange); box-shadow: inset 0 0 0 2px var(--peach), inset 0 0 0 6px var(--orange); flex: none; }
+.tile.lead .h4, .tile.lead .body { color: var(--ink); }
+.tile.lead .body { color: var(--ink-body); }
+.tool-row { display: flex; align-items: center; justify-content: space-between; height: 54px; box-shadow: inset 0 -1px 0 rgb(47 22 2 / .12); font: 500 22px/1 "Geist"; letter-spacing: -.02em; color: var(--ink); }
+.tool-row .meta { color: var(--ink-body); }
+.tool-row:last-child { box-shadow: none; }
+
+/* People: each portrait in a glyph-framed tile (sanna.no's team cards) */
+.person { position: absolute; top: 448px; width: 260px; padding: 10px; border-radius: 18px; background: var(--card) center/cover; }
+.person .pic { position: relative; height: 290px; border-radius: 11px; overflow: hidden; background: var(--card); }
+.person .pic img, .person .pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.person .nb { margin-top: 10px; padding: 14px 14px 12px; border-radius: 11px; background: rgb(255 255 255 / .88); }
+.person .n { font: 500 20px/1.25 "Geist"; letter-spacing: -.018em; color: var(--ink); text-wrap: balance; }
+.person .rl { font: 400 16px/1.35 "Geist"; color: var(--ink-grey); margin-top: 3px; text-wrap: balance; }
+
+/* Week strip: five working days, Friday off (the four-day week) */
+.week { display: flex; gap: 10px; }
+.week > span { width: 76px; height: 76px; border-radius: 14px; display: grid; place-items: center; font: 500 22px/1 "Geist"; background: var(--card); color: var(--fg); }
+.week > span.off { background: transparent; box-shadow: inset 0 0 0 2px var(--orange); color: var(--orange); }
+
+/* Quote beside a portrait */
+.quote { font: 500 54px/1.1 "Geist"; letter-spacing: -.04em; margin: 0; text-wrap: pretty; }
+.portrait { position: absolute; border-radius: 18px; overflow: hidden; background: var(--card); }
+
+/* Timeline */
+.tl { position: absolute; height: 2px; background: var(--fg); }
+.tl.future { background: repeating-linear-gradient(90deg, var(--grey) 0 8px, transparent 8px 16px); }
+.ms { position: absolute; width: 300px; }
+.ms .dot { width: 20px; height: 20px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 2px var(--fg); margin: -9px 0 28px; }
+.ms .dot.now { background: var(--orange); box-shadow: none; }
+.ms .r { font-size: 24px; letter-spacing: -.02em; margin-top: 10px; text-wrap: balance; }
+
+/* Price */
+.unit { font: 500 40px/1 "Geist"; letter-spacing: -.03em; color: var(--grey); }
+.pbars { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; align-items: end; height: 110px; padding-top: 14px; box-shadow: inset 0 -1px 0 var(--paper-line); }
+.pbars::before { content: ""; position: absolute; left: 0; right: 0; top: 0; border-top: 1.5px dashed var(--orange); }
+.pbars > i { display: block; height: 100%; border-radius: 6px 6px 0 0; background: var(--paper-inset); }
+.pbars > i.now { background: var(--ink); }
+/* ─── Lists, frames and figures ─────────────────────────────────────────────
+   Lists that hold the grid. A marker never hangs left of the column: either it sits ON the column edge above the
+   text: .feats for grids of 3–6 items, .checks for a short vertical list.
+   ─────────────────────────────────────────────────────────────────────────── */
+/* The check marker: a small tinted tile holding a bold check, sanna.no's green, sitting ON
+   the column edge above the item. Use <span class="mk" data-icon="mk"></span>. */
+.mk { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 13px; background: var(--green-tint); color: #5F8A00; }
+.mk svg { width: 28px; height: 28px; display: block; }
+.slide[data-surface="night"] .mk { background: rgb(157 190 30 / .2); color: #C2DB4F; }
+
+/* Construction frame (.cframe, built by the engine): sanna.no's jobs card at slide scale. The picture inside is inset 12 px
+   and resolves out of glyphs; the dot grid and guides fade out round it, so it sits on the slide without a box. */
+.cframe { position: absolute; margin: 0; color: var(--fg); }
+.cframe > .photo { position: absolute; inset: 12px; border-radius: 10px; overflow: hidden; background: var(--card); }
+.cframe .cf-deco { position: absolute; inset: 0; pointer-events: none; }
+.cframe .cf-back { position: absolute; left: -96px; top: -96px; -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent); mask-image: radial-gradient(closest-side, #000 55%, transparent); }
+.cframe .cf-front { position: absolute; inset: 0; }
+.cframe .cf-h { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; background: var(--bg); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fg) 55%, transparent); z-index: 2; }
+.cframe .cf-label { position: absolute; left: 0; bottom: calc(100% + 14px); white-space: nowrap; }
+
+/* Chart bars stand 8 px above the baseline, so their frosted blur never smears the axis. */
+.chart .plot > i { margin-bottom: 8px; }
+/* A peach lead tile is a tile, not a lead paragraph: it must not inherit .lead's 30 px type. */
+.tile.lead { font: 400 22px/1.5 "Geist"; letter-spacing: normal; color: var(--fg); }
+.feats { display: grid; column-gap: 24px; row-gap: 64px; }
+.feat .mk { margin-bottom: 24px; }
+
+/* The line under a cover or closing statement (event, date, presenter): Geist, not mono. */
+.event { font: 400 22px/1.35 "Geist"; letter-spacing: -.01em; color: var(--body); margin: 0; }
+.feat .body { margin-top: 10px; }
+.checks { display: grid; row-gap: 36px; }
+.checks .mk { margin-bottom: 18px; }
+.checks .body { margin-top: 8px; }
+
+/* Ruled index (an agenda, a spec sheet, a comparison): a hairline across the column, the item under it. */
+.ruled > * { box-shadow: inset 0 1px 0 var(--line); padding-top: 22px; }
+.slide[data-surface="night"] .ruled > * { box-shadow: inset 0 1px 0 rgb(243 236 224 / .14); }
+.idx { font: 400 15px/1.3 "Geist Mono"; letter-spacing: .02em; color: var(--grey); font-variant-numeric: tabular-nums; }
+
+/* A figure that lives in its own page (hairline figures): a borderless frame on the grid. */
+.figframe { position: absolute; border: 0; background: transparent; display: block; }
+
+/* The type scale for figures: only these sizes for numbers. */
+.kpi   { font: 500 104px/1 "Geist"; letter-spacing: -.05em; margin: 0; }   /* proportional digits: a lone "1" in tabular figures looks mono at this size; counters reserve their width anyway */
+.kpi-s { font: 500 64px/1 "Geist"; letter-spacing: -.04em; margin: 0; }
+.display { font: 500 300px/.8 "Geist"; letter-spacing: -.065em; margin: 0; }
+/* The small check tile, for rows and table cells. */
+.mk.sm { width: 32px; height: 32px; border-radius: 9px; }
+.mk.sm svg { width: 18px; height: 18px; }
+/* A construction frame can hold something other than a photo: --cf-pad sets the inset. */
+.cframe > .photo, .cframe > .cf-body { inset: var(--cf-pad, 12px); }
+.cframe > .cf-body { position: absolute; }
+
+/* The chart gridline in milk on Night (the kit draws it in ink). */
+.slide[data-surface="night"] .chart .rule { background: rgb(243 236 224 / .2); }
+
+/* ── Bento ── */
+/* Bento: sanna.no's front-page bento as one slide. section.slide.bento.s-… with data-surface="night"
+   data-chrome="off"> holding a .b-grid of .b-tile cards (.b-inv = a milk card, .b-plain = no card). Inside a tile: .b-hd
+   (mono labels), .b-ft (number + caption at the foot), .b-title / .b-sub / .b-ct / .b-cb / .b-cap / .b-mono text,
+   .b-logo, .b-week (day chips) and .b-dots (data-bdots). Areas: t (title, 6 × 2), s1 (6 × 2), r1–r3 (4 each), s2–s4. */
+.bento { --b-card: #221813; --b-edge: rgb(243 236 224 / .055); --b-fg: #F3ECE0; --b-fg2: #ACA092; --b-fg3: #7A6D61;
+  --b-dot: rgb(243 236 224 / .46); --b-chip: rgb(243 236 224 / .1); }
+.bento .b-inv { --b-card: #F3ECE0; --b-edge: transparent; --b-fg: #2F1602; --b-fg2: #5E4F44; --b-fg3: #8D7E71; --b-dot: rgb(47 22 2 / .42); }
+.bento .b-grid { position: absolute; inset: 64px; display: grid; gap: 16px; grid-template-columns: repeat(12, 1fr); grid-template-rows: 1fr 1fr 230px 168px;
+  grid-template-areas: "t t t t t t s1 s1 s1 s1 s1 s1" "t t t t t t s1 s1 s1 s1 s1 s1" "r1 r1 r1 r1 r2 r2 r2 r2 r3 r3 r3 r3" "s2 s2 s2 s3 s3 s3 s4 s4 s4 s4 s4 s4"; }
+.bento .b-tile { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; color: var(--b-fg);
+  background: var(--b-card); border-radius: 14px; padding: 30px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--b-edge); }
+.bento .b-plain { background: none; box-shadow: none; padding: 0; border-radius: 0; }
+.bento .b-title { font: 500 100px/.93 "Geist"; letter-spacing: -.052em; margin: 0; text-wrap: balance; }
+.bento .b-sub { font: 400 22px/1.45 "Geist"; letter-spacing: -.01em; color: var(--b-fg2); margin: 22px 0 0; max-width: 640px; text-wrap: pretty; }
+.bento .b-mono { font: 400 15px/1.2 "Geist Mono"; letter-spacing: .02em; color: var(--b-fg3); margin: 0; white-space: nowrap; }
+.bento .b-ct { font: 500 28px/1.15 "Geist"; letter-spacing: -.024em; margin: 0; text-wrap: balance; }
+.bento .b-cb { font: 400 19px/1.48 "Geist"; color: var(--b-fg2); margin: 8px 0 0; text-wrap: pretty; }
+.bento .b-cap { font: 400 18px/1.3 "Geist"; color: var(--b-fg2); margin: 0; }
+.bento .b-hd { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.bento .b-ft { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.bento .b-logo { display: flex; gap: 15px; align-items: center; color: var(--b-fg); }
+.bento .b-week { display: flex; gap: 5px; }
+.bento .b-dots { flex: 1; min-height: 0; margin: 26px 0 30px; display: flex; align-items: flex-end; }
+
+/* ── Closings ── */
+/* Closing column. One layout for every closing's text, the statement in columns 1–5, the contact in 1–4:
+   .cl-head    a hairline on y 184 with the event line under it: what this was, placed where every title starts;
+   .cl-say     the statement («Takk.»), its bottom 64 px above the contact block;
+   .cl-contact a ruled row of contact cells in the language of 95: hairline, mono label, the value in .event size.
+   The contact block's bottom edge sits on the visual's bottom edge: set --cl-b on the section (default 896, the
+   cover statement's baseline line; a frame from y 184 to 896 shares it). */
+.cl-head { position: absolute; left: 120px; top: 184px; width: 544px; margin: 0; padding-top: 20px; box-shadow: inset 0 1px 0 var(--cl-rule); }
+.cl-say { position: absolute; left: 120px; width: 686px; bottom: calc(1080px - var(--cl-b, 896px) + 146px); margin: 0; }
+.cl-contact { position: absolute; left: 120px; top: calc(var(--cl-b, 896px) - 82px); display: grid; grid-template-columns: 260px 260px; column-gap: 24px; }
+.cl-contact > div { height: 82px; padding-top: 20px; box-shadow: inset 0 1px 0 var(--cl-rule); }
+.cl-contact .event { color: var(--fg); margin-top: 8px; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.cl-contact [data-icon] { width: 22px; height: 22px; display: block; flex: none; color: var(--fg); }
+.slide { --cl-rule: rgb(47 22 2 / .16); }
+.slide[data-surface="night"] { --cl-rule: rgb(243 236 224 / .16); }
+
+/* ── Equal card margins (data-fit) ── */
+/* data-fit: the card is a column and its body takes the spare height, so stretched cards stay one piece. */
+[data-fit] .app { display: flex; flex-direction: column; }
+[data-fit] .app-body { flex: 1; }
+
+/* ── Glyph figures (data-gfig) ── */
+/* Glyph figures (data-gfig): an object in glyph cells inside a construction frame.
+   Neutral cells are the surface's ink or milk at 56 %; the one lit cell is orange. */
+.cframe > .cf-body { position: absolute; inset: var(--cf-pad, 12px); }
+[data-gfig] svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+[data-gfig] use { fill: none; stroke: color-mix(in srgb, var(--fg) 56%, transparent); color: color-mix(in srgb, var(--fg) 56%, transparent); }
+[data-gfig] use.lit { stroke: var(--orange); color: var(--orange); }
+/* The cells fade in and then let go of their animation, so the figure at rest is drawn crisp, exactly like ?still and
+   print. (Held by fill-mode, Chrome keeps painting each cell from a soft cached raster, which reads as filled grey.) */
+.is-on [data-gfig] use[data-in] { opacity: 1; animation-fill-mode: backwards; }
+
+/* ── Glyph cells (data-ht, data-cells) ── */
+/* data-ht and data-cells: an absolutely placed box with the canvas filling it, and the bars' axis. */
+[data-ht], [data-cells] { position: absolute; }
+[data-ht] > canvas, [data-cells] > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cells-ax { position: absolute; }
+.cells-ax span { position: absolute; text-align: center; }
+.cells-ax b { display: block; font-weight: 400; color: var(--fg); margin-top: 6px; }
+.cells-ax .cells-v { color: var(--fg); }
+
+/* ── Hairline drawings ── */
+/* ─── Hairline figures as plain inline SVG ────────────────────────────────────
+   <svg class="hfig" viewBox="0 0 400 320" role="img" aria-label="…" style="left;top;width;height; --d:300ms; --hl-sw:.72; --da:1100ms">
+     <g> <g style="--i:0">…</g> <g style="--i:1">…</g> … </g></svg>
+   One <g> per part, back to front. Lines take the slide's own colour (currentColor: ink on Paper, milk on Night) in four
+   weights; plates are filled with the slide's surface, so a near part hides what is behind it. --hl-sw is the stroke in
+   viewBox units (1.5 px on the slide = 1.5 × 400 / width). On arrival each part rises 6 units and fades in, 35 ms apart;
+   the one [data-accent] path (orange) fades in last, at --da. ?still shows the rest pose; reduced motion only fades. */
+.hfig { position: absolute; display: block; overflow: visible; color: var(--fg); --hl-sw: .6; }
+.hfig path { fill: var(--bg); stroke: color-mix(in srgb, currentColor 32%, var(--bg)); stroke-width: var(--hl-sw);
+  stroke-linejoin: round; stroke-linecap: round; }
+.hfig .sil { stroke: color-mix(in srgb, currentColor 52%, var(--bg)); }
+.hfig .hi { stroke: currentColor; }
+.hfig .lo { stroke: color-mix(in srgb, currentColor 16%, var(--bg)); }
+.hfig .nf { fill: none; }
+.hfig .fo { stroke: none; }
+.hfig .dash { fill: none; stroke-dasharray: calc(var(--hl-sw) * 1.5) calc(var(--hl-sw) * 4); }
+.hfig [data-accent] { stroke: var(--orange); }
+.is-on .hfig > g > * { animation: hl-in .9s var(--ease) both; animation-delay: calc(var(--d, 0ms) + var(--i, 0) * 35ms); }
+.is-on .hfig [data-accent] { animation: hl-accent .8s var(--ease) both; animation-delay: calc(var(--d, 0ms) + var(--da, 600ms)); }
+@keyframes hl-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes hl-accent { from { opacity: 0; } to { opacity: 1; } }
+.reduced .is-on .hfig > g > * { animation-name: fade; }
+.still .hfig * { animation: none !important; opacity: 1 !important; transform: none !important; }
+
+/* ── Shared pieces ── */
+/* Small pieces that several slides share.
+   .dvh      the divider header (rule 6): a hairline on y 184 across columns 1–5 with the chapter number under it, in
+             ink on Paper and milk on Night. <div class="dvh" data-in="fade" style="--d:100ms"><p class="meta">02</p></div>
+   .tag-o    a status tag led by a small orange square: <span class="meta tag-o">Neste steg</span>. It is the slide's
+             orange element, so use one at most.
+   .online   a presence line in an app bar, led by a green dot: <span class="online">Ingrid er pålogget</span>
+   .wrow .tx the text column of a work row takes the free width and may shrink below its content, so the row keeps to its card. */
+.dvh { position: absolute; left: 120px; top: 184px; width: 686px; padding-top: 20px; box-shadow: inset 0 1px 0 rgb(47 22 2 / .16); }
+.slide[data-surface="night"] .dvh { box-shadow: inset 0 1px 0 rgb(243 236 224 / .16); }
+.dvh .meta { color: var(--fg); }
+.tag-o { display: inline-flex; align-items: center; gap: 10px; color: var(--fg); }
+.tag-o::before { content: ""; width: 10px; height: 10px; background: var(--orange); display: block; flex: none; }
+.online { display: inline-flex; align-items: center; gap: 8px; font: 400 16px/1 "Geist"; color: var(--ink-grey); }
+.online::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.wrow .tx { flex: 1; min-width: 0; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+  <!-- slides go here -->
+
+</div>
+<div class="hint" id="hint">← → · F · P = PDF</div>
+<div class="dl" id="dl"><button type="button" class="dl-btn">Last ned PDF</button><span class="dl-hint">Velg «Lagre som PDF»</span></div>
+<script>
+/* Content script (optional): slide data that is easier to write as data. */
+</script>
+<script>
+/* ═════════════════════════════════════════════════════════════════════════════
+   SANNA DECK KIT · engine. Navigation, choreography, numbers, typing and the
+   glyph renderer. No dependencies. Copied by scripts/assemble.py from the sanna-slides skill (assets/kit.html).
+   ═════════════════════════════════════════════════════════════════════════════ */
+
+/* ── Setup ──────────────────────────────────────────────────────────────── */
+const params = new URLSearchParams(location.search);
+const STILL = params.has("still");
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.classList.toggle("still", STILL);
+document.documentElement.classList.toggle("reduced", REDUCED && !STILL);
+
+const stage = document.getElementById("stage");
+const slides = [...stage.querySelectorAll(".slide")];
+const fit = () => stage.style.setProperty("--s", Math.min(innerWidth / 1920, innerHeight / 1080));
+addEventListener("resize", fit); fit();
+
+const BOLT = "M 11.667 0 C 12.178 0 12.596 0.411 12.558 0.917 C 12.457 2.22 12.146 3.499 11.634 4.705 C 11.403 5.249 11.132 5.776 10.825 6.282 C 10.472 6.86 10.296 7.15 10.402 7.336 C 10.508 7.523 10.833 7.523 11.483 7.523 L 19.074 7.523 C 19.49 7.523 19.841 7.794 19.958 8.168 C 19.985 8.254 20 8.345 20 8.44 L 20 11.472 C 20 11.978 19.584 12.383 19.076 12.444 C 15.566 12.866 12.8 15.607 12.374 19.085 C 12.313 19.588 11.904 20 11.393 20 L 8.333 20 C 7.822 20 7.404 19.589 7.441 19.083 C 7.587 17.12 8.2 15.218 9.23 13.534 C 9.584 12.956 9.76 12.667 9.654 12.48 C 9.548 12.294 9.223 12.294 8.573 12.294 L 0.926 12.294 C 0.415 12.294 0 11.883 0 11.376 L 0 8.417 C 0 7.91 0.416 7.505 0.924 7.445 C 1.616 7.363 2.294 7.189 2.94 6.928 C 3.869 6.553 4.716 6.001 5.432 5.303 C 6.143 4.609 6.709 3.782 7.097 2.87 C 7.362 2.245 7.539 1.587 7.624 0.915 C 7.687 0.412 8.096 0 8.607 0 L 11.667 0 Z";
+const WORDMARK = "M 0 7.988 L 3.103 7.988 C 3.154 8.326 3.303 8.623 3.549 8.879 C 3.804 9.125 4.148 9.314 4.578 9.448 C 5.008 9.581 5.515 9.647 6.099 9.647 C 6.908 9.647 7.548 9.54 8.019 9.325 C 8.49 9.11 8.726 8.797 8.726 8.388 C 8.726 8.08 8.587 7.839 8.311 7.666 C 8.044 7.491 7.538 7.363 6.79 7.282 L 4.609 7.067 C 3.042 6.923 1.905 6.57 1.198 6.007 C 0.502 5.433 0.154 4.655 0.154 3.672 C 0.154 2.883 0.379 2.217 0.83 1.674 C 1.29 1.121 1.936 0.707 2.765 0.43 C 3.605 0.143 4.588 0 5.715 0 C 6.811 0 7.784 0.158 8.633 0.476 C 9.483 0.783 10.16 1.224 10.661 1.797 C 11.163 2.36 11.44 3.021 11.491 3.779 L 8.403 3.779 C 8.362 3.492 8.224 3.246 7.988 3.042 C 7.763 2.827 7.451 2.662 7.051 2.55 C 6.662 2.427 6.196 2.366 5.653 2.366 C 4.906 2.366 4.311 2.468 3.871 2.673 C 3.441 2.877 3.226 3.169 3.226 3.549 C 3.226 3.835 3.354 4.066 3.61 4.24 C 3.866 4.404 4.332 4.527 5.008 4.609 L 7.343 4.839 C 8.429 4.951 9.294 5.136 9.939 5.392 C 10.595 5.638 11.066 5.981 11.353 6.421 C 11.64 6.851 11.783 7.394 11.783 8.05 C 11.783 8.838 11.542 9.535 11.061 10.139 C 10.59 10.733 9.924 11.194 9.064 11.521 C 8.203 11.849 7.195 12.013 6.037 12.013 C 4.86 12.013 3.82 11.849 2.919 11.521 C 2.028 11.184 1.326 10.712 0.814 10.108 C 0.31 9.514 0.023 8.767 0 7.988 Z M 14.852 9.494 L 14.852 7.051 L 22.809 7.051 L 22.809 9.494 Z M 20.874 0.246 L 26.158 11.767 L 22.917 11.767 L 18.446 1.536 L 19.337 1.536 L 14.868 11.767 L 11.626 11.767 L 16.895 0.246 L 20.874 0.246 Z M 37.805 9.663 L 36.853 9.847 L 36.853 0.246 L 39.802 0.246 L 39.802 11.767 L 35.977 11.767 L 29.141 2.166 L 30.078 1.997 L 30.078 11.767 L 27.129 11.767 L 27.129 0.246 L 31.077 0.246 Z M 52.504 9.663 L 51.551 9.847 L 51.551 0.246 L 54.501 0.246 L 54.501 11.767 L 50.676 11.767 L 43.84 2.166 L 44.777 1.997 L 44.777 11.767 L 41.827 11.767 L 41.827 0.246 L 45.775 0.246 Z M 58.691 9.494 L 58.691 7.051 L 66.649 7.051 L 66.649 9.494 Z M 64.713 0.246 L 69.998 11.767 L 66.756 11.767 L 62.286 1.536 L 63.177 1.536 L 58.707 11.767 L 55.465 11.767 L 60.735 0.246 Z";
+
+/* Chrome on every slide: logo; section, the example-figures flag and the page number in the footer */
+slides.forEach((s, i) => {
+  if (s.dataset.chrome === "off") return;
+  const c = document.createElement("div");
+  c.className = "chrome";
+  c.innerHTML = `${s.dataset.logo === "off" ? "" : `<div class="logo"><svg width="23" height="23" viewBox="0 0 20 20"><path fill="currentColor" d="${BOLT}"/></svg>
+      <svg width="82" height="14" viewBox="0 0 69.998 12.013"><path fill="currentColor" d="${WORDMARK}"/></svg></div>`}
+    ${s.dataset.foot === "off" ? "" : `<p class="meta foot-l">${s.dataset.section || ""}${s.hasAttribute("data-example") ? ((s.lang || document.documentElement.lang).startsWith("en") ? " · Example" : " · Eksempel") : ""}</p>
+    <p class="meta foot-r">${String(i + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}</p>`}`;
+  if (s.hasAttribute("data-photo")) c.querySelectorAll(".meta").forEach(m => m.style.color = "rgb(243 236 224 / .75)");
+  s.append(c);
+});
+
+/* ── Words: split into spans, <em> words light up orange after the line lands ── */
+document.querySelectorAll("[data-words]").forEach(root => {
+  let i = 0; const lit = [];
+  const walk = (node, isLit) => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(p => {
+        if (!p) return;
+        if (/^\s+$/.test(p)) { frag.append(" "); return; }
+        const w = document.createElement("span");
+        w.className = "w" + (isLit ? " lit" : ""); w.textContent = p; w.style.setProperty("--wi", i++);
+        if (isLit) lit.push(w);
+        frag.append(w);
+      });
+      n.replaceWith(frag);
+    } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n, isLit || n.tagName === "EM");
+  });
+  walk(root, false);
+  const landed = (i - 1) * 38 + 850 + 150;
+  lit.forEach((w, j) => w.style.setProperty("--litoff", (landed + j * 90) + "ms"));
+});
+
+/* ── Helpers ────────────────────────────────────────────────────────────── */
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const expoOut = p => (p >= 1 ? 1 : 1 - Math.pow(2, -10 * p));
+const delayOf = el => parseFloat(el.dataset.d || el.style.getPropertyValue("--d") || 0);
+const NB = new Intl.NumberFormat("nb-NO");
+
+/* A component starts when its slide becomes active and stops when it leaves. */
+class Comp {
+  constructor(el) { this.el = el; this.raf = 0; }
+  start() { this.stop(); this.t0 = performance.now() + delayOf(this.el); this.reset(); if (STILL) return this.final();
+    const loop = now => { if (this.frame((now - this.t0) / 1000) !== false) this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop); }
+  stop() { cancelAnimationFrame(this.raf); }
+  reset() {} final() {}
+}
+
+class Counter extends Comp {
+  // data-count="2100" counts to 2 100; data-count="9.4" keeps its decimals: 9,4 in Norwegian, 9.4 in English (lang="en")
+  fmt(n) {
+    if (!this.nf) {
+      const v = String(this.el.dataset.count), dp = (v.split(".")[1] || "").length, lang = this.el.closest("[lang]");
+      this.nf = new Intl.NumberFormat("nb-NO", { minimumFractionDigits: dp, maximumFractionDigits: dp });
+      this.en = !!lang && lang.lang.startsWith("en");
+    }
+    const s = this.nf.format(n); return this.en ? s.replace(",", ".") : s;
+  }
+  reset() {
+    this.to = +this.el.dataset.count; this.dur = (+this.el.dataset.dur || 1600) / 1000;
+    // reserve the final width so whatever follows the number doesn't slide as digits appear
+    Object.assign(this.el.style, { display: "inline-block", textAlign: "right", minWidth: "" });
+    this.el.textContent = this.fmt(this.to); this.el.style.minWidth = this.el.offsetWidth + "px";
+    this.el.textContent = this.fmt(0);
+  }
+  frame(t) { const p = clamp(t / this.dur); this.el.textContent = this.fmt(expoOut(p) * this.to); return p < 1; }
+  final() { this.el.textContent = this.fmt(+this.el.dataset.count); }
+}
+
+class Typer extends Comp {
+  reset() { this.text = this.el.dataset.type; this.el.textContent = ""; }
+  frame(t) { const n = clamp(Math.floor(t / .045), 0, this.text.length); this.el.textContent = this.text.slice(0, n); return n < this.text.length; }
+  final() { this.el.textContent = this.el.dataset.type; }
+}
+
+/* ── Glyphs: sanna.no's ▢▣▤▥▦▧▨▩■ cells, drawn as paths so they stay crisp ── */
+const BAYER = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21].map(v => v / 64);
+const LEVELS = [0, 1, 3, 6, 2, 5, 8, 9];   // glyph kinds from empty to solid
+const rgbOf = h => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+const mix = (a, b, p) => { const A = rgbOf(a), B = rgbOf(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * p)).join(",")})`; };
+const TONES = {
+  night: { bg: "#1A120D", n: [.16, .26, .38, .52, .7, .9].map(p => mix("#1A120D", "#F3ECE0", p)),
+           o: [.55, .8, 1].map(p => mix("#1A120D", "#FF4800", p)), g: [.45, .7, .95].map(p => mix("#1A120D", "#B3BF3E", p)) },
+  paper: { bg: "#FBF8F0", n: [.12, .2, .3, .45, .64, .88].map(p => mix("#FBF8F0", "#2F1602", p)),
+           o: [.4, .65, 1].map(p => mix("#FBF8F0", "#FF4800", p)), g: [.45, .7, 1].map(p => mix("#FBF8F0", "#8F9C22", p)) },
+};
+
+function drawGlyph(ctx, x, y, s, kind, color) {
+  if (kind <= 0) return;
+  const lw = Math.max(1, s * .1);
+  ctx.fillStyle = color; ctx.strokeStyle = color;
+  if (kind === 9) { ctx.fillRect(x, y, s, s); return; }
+  ctx.lineWidth = lw; const h = lw / 2; ctx.strokeRect(x + h, y + h, s - lw, s - lw);
+  const i = s * .28;
+  if (kind === 2) { ctx.fillRect(x + i, y + i, s - 2 * i, s - 2 * i); return; }
+  if (kind === 1) return;
+  ctx.save(); ctx.beginPath(); ctx.rect(x + lw, y + lw, s - 2 * lw, s - 2 * lw); ctx.clip();
+  ctx.lineWidth = lw * .8; ctx.beginPath();
+  const n = 3, st = s / (n + 1);
+  if (kind === 3 || kind === 5) for (let k = 1; k <= n; k++) { ctx.moveTo(x, y + k * st); ctx.lineTo(x + s, y + k * st); }
+  if (kind === 4 || kind === 5) for (let k = 1; k <= n; k++) { ctx.moveTo(x + k * st, y); ctx.lineTo(x + k * st, y + s); }
+  if (kind === 6 || kind === 8) for (let k = -n; k <= n; k++) { ctx.moveTo(x + k * st * 1.4, y + s); ctx.lineTo(x + k * st * 1.4 + s, y); }
+  if (kind === 7 || kind === 8) for (let k = -n; k <= n; k++) { ctx.moveTo(x + k * st * 1.4, y); ctx.lineTo(x + k * st * 1.4 + s, y + s); }
+  ctx.stroke(); ctx.restore();
+}
+
+/* Every (kind × colour) pre-drawn once; a frame is then just drawImage calls. */
+class Atlas {
+  constructor(tone, s) {
+    this.colors = [...tone.n, ...tone.o, ...tone.g]; this.s = s;
+    this.c = document.createElement("canvas"); this.c.width = s * 10; this.c.height = s * this.colors.length;
+    const x = this.c.getContext("2d");
+    this.colors.forEach((col, ci) => { for (let k = 1; k <= 9; k++) drawGlyph(x, k * s, ci * s, s, k, col); });
+  }
+  put(ctx, kind, ci, dx, dy) { const s = this.s; ctx.drawImage(this.c, kind * s, ci * s, s, s, dx, dy, s, s); }
+}
+const N = l => l, O = l => 6 + l, G = l => 9 + l;   // colour index: neutral 0–5, orange 6–8, green 9–11
+
+class GlyphGrid extends Comp {
+  constructor(el, cellCss) {
+    super(el);
+    this.cv = el.querySelector("canvas"); this.ctx = this.cv.getContext("2d");
+    this.tone = TONES[el.dataset.tone || "night"]; this.cellCss = cellCss;
+    const W = el.offsetWidth, H = el.offsetHeight, dpr = Math.min(2, devicePixelRatio || 1);
+    this.W = W; this.H = H; this.cv.width = Math.round(W * dpr); this.cv.height = Math.round(H * dpr);
+    this.cols = Math.ceil(W / cellCss); this.rows = Math.ceil(H / cellCss);
+    this.cell = cellCss * dpr; this.gs = Math.max(3, Math.round(this.cell * .78)); this.off = Math.round((this.cell - this.gs) / 2);
+    this.atlas = new Atlas(this.tone, this.gs);
+    this.rnd = Float32Array.from({ length: this.cols * this.rows }, (_, i) => ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1);
+  }
+  put(kind, ci, cx, cy) { this.atlas.put(this.ctx, kind, ci, Math.round(cx * this.cell) + this.off, Math.round(cy * this.cell) + this.off); }
+}
+
+/* data-glyph="art": an image redrawn as glyphs (the cover). "reveal": glyphs that resolve into the photo. */
+class GlyphImage extends GlyphGrid {
+  constructor(el) {
+    super(el, +el.dataset.cell || 5);   // small cells = a readable picture: art 5, photo resolve 5, portraits 4
+    this.mode = el.dataset.glyph; this.ok = false;
+    const im = new Image(); im.crossOrigin = "anonymous"; im.src = el.dataset.src;
+    this.ready = im.decode().then(() => { this.sample(im); this.ok = true; }).catch(() => { this.ok = false; });
+  }
+  sample(im) {
+    const { cols, rows, W, H } = this, k = 4, c = document.createElement("canvas");
+    c.width = cols * k; c.height = rows * k;
+    const x = c.getContext("2d"), sc = k / this.cellCss;
+    const [fx, fy] = (this.el.dataset.pos || "50% 50%").split(" ").map(v => parseFloat(v) / 100);
+    const s = Math.max(W / im.naturalWidth, H / im.naturalHeight), dw = im.naturalWidth * s, dh = im.naturalHeight * s;
+    x.fillStyle = this.tone.bg; x.fillRect(0, 0, c.width, c.height);
+    x.drawImage(im, (W - dw) * fx * sc, (H - dh) * fy * sc, dw * sc, dh * sc);
+    const d = x.getImageData(0, 0, c.width, c.height).data;   // throws if the host sends no CORS header
+    const n = cols * rows, pres = new Float32Array(n), fam = new Uint8Array(n);
+    const invert = this.mode === "reveal" && this.el.dataset.tone === "night", mono = this.mode === "reveal" || "mono" in this.el.dataset;
+    for (let cy = 0; cy < rows; cy++) for (let cx = 0; cx < cols; cx++) {
+      let r = 0, g = 0, b = 0;
+      for (let yy = 0; yy < k; yy++) for (let xx = 0; xx < k; xx++) { const o = ((cy * k + yy) * c.width + cx * k + xx) * 4; r += d[o]; g += d[o + 1]; b += d[o + 2]; }
+      r /= k * k; g /= k * k; b /= k * k;
+      const i = cy * cols + cx, mx = Math.max(r, g, b), mn = Math.min(r, g, b), sat = mx ? (mx - mn) / mx : 0;
+      const lum = (.2126 * r + .7152 * g + .0722 * b) / 255;
+      pres[i] = invert ? lum : 1 - lum;
+      let hue = 0;
+      if (mx !== mn) { hue = mx === r ? ((g - b) / (mx - mn)) % 6 : mx === g ? (b - r) / (mx - mn) + 2 : (r - g) / (mx - mn) + 4; hue = (hue * 60 + 360) % 360; }
+      fam[i] = mono ? 0 : sat > .3 && mx > 70 ? (hue <= 40 || hue >= 345 ? 1 : hue >= 50 && hue <= 120 ? 2 : 0) : 0;
+    }
+    const sorted = Float32Array.from(pres).sort(), lo = sorted[Math.floor(n * .04)], hi = sorted[Math.floor(n * .97)] || 1;
+    this.kind = new Uint8Array(n); this.ci = new Uint8Array(n); this.lv = new Uint8Array(n); this.th = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const p = clamp((pres[i] - lo) / Math.max(.05, hi - lo)), cx = i % cols, cy = (i / cols) | 0;
+      let L = p < .07 ? 0 : 1 + Math.min(6, Math.floor(p * 7));
+      if (fam[i]) L = Math.min(5, Math.max(L, 3));
+      this.lv[i] = L; this.kind[i] = LEVELS[L];
+      this.ci[i] = fam[i] === 1 ? O(Math.min(1, Math.floor(p * 2))) : fam[i] === 2 ? G(Math.min(2, Math.floor(p * 3))) : N(Math.min(5, Math.floor(p * 6)));
+      this.th[i] = .55 * (cx / cols) + .45 * BAYER[(cy % 8) * 8 + (cx % 8)];
+    }
+  }
+  reset() {
+    const { ctx, cv } = this;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    if (this.mode === "reveal") { ctx.fillStyle = this.tone.bg; ctx.fillRect(0, 0, cv.width, cv.height); }
+  }
+  final() { const f = () => this.mode === "reveal" ? this.ctx.clearRect(0, 0, this.cv.width, this.cv.height) : this.drawArt(1, null, 0);
+    this.ok ? f() : this.ready.then(f); }
+  frame(t) {
+    if (!this.ok) { if (this.mode === "reveal" && t > 0) { this.ctx.clearRect(0, 0, this.cv.width, this.cv.height); return false; } return true; }
+    if (REDUCED) { this.final(); return false; }
+    if (this.mode === "reveal") return this.drawReveal(clamp(t / ((+this.el.dataset.dur || 1700) / 1000)));
+    // art: builds in over 1.8 s, then rests (no light passes over it)
+    this.drawArt(clamp(t / 1.8), null, t);
+    return t < 1.8;
+  }
+  drawArt(p, band, t) {
+    const { ctx, cv, cols, rows } = this, step = Math.floor(t * 10);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    for (let i = 0, n = cols * rows; i < n; i++) {
+      const cx = i % cols, cy = (i / cols) | 0;
+      const a = clamp((p * 1.3 - this.th[i]) / .3);
+      if (a <= 0) continue;
+      let kind = this.kind[i], ci = this.ci[i];
+      if (band !== null && this.lv[i] > 0) {
+        const dx = cx / cols - band, f = dx < 0 ? Math.exp(-((dx / .09) ** 2)) : Math.exp(-((dx / .025) ** 2));
+        if (f > .15 && ((this.rnd[i] + step * .618) % 1) < f * .45) { kind = LEVELS[Math.min(6, this.lv[i] + 1)]; ci = f > .7 ? O(1) : O(0); }
+      }
+      if (!kind) continue;
+      if (a < 1) ctx.globalAlpha = a;
+      this.put(kind, ci, cx, cy);
+      if (a < 1) ctx.globalAlpha = 1;
+    }
+  }
+  drawReveal(p) {
+    const { ctx, cv, cols, rows, cell } = this, p1 = clamp(p / .5) * 1.05, p2 = clamp((p - .38) / .62) * 1.05;
+    ctx.fillStyle = this.tone.bg; ctx.fillRect(0, 0, cv.width, cv.height);
+    for (let i = 0, n = cols * rows; i < n; i++) {
+      const cx = i % cols, cy = (i / cols) | 0, th = this.th[i];
+      if (p2 > th) { ctx.clearRect(Math.round(cx * cell), Math.round(cy * cell), Math.ceil(cell) + 1, Math.ceil(cell) + 1); continue; }
+      if (p1 > th && this.kind[i]) this.put(this.kind[i], this.ci[i], cx, cy);
+    }
+    return p < 1;
+  }
+}
+
+/* data-waffle: 2 000 cells, one per company, filling in step with the counter beside it. */
+class Waffle extends GlyphGrid {
+  constructor(el) {
+    super(el, 16);
+    this.total = +el.dataset.total || 2000; this.dur = (+el.dataset.dur || 2200) / 1000;
+    const order = [...Array(this.cols * this.rows).keys()].map(i => {
+      const cx = i % this.cols, cy = (i / this.cols) | 0;
+      return [i, .62 * BAYER[(cy % 8) * 8 + (cx % 8)] + .38 * (1 - cy / this.rows)];
+    }).sort((a, b) => a[1] - b[1]);
+    this.rank = new Uint16Array(this.cols * this.rows); order.forEach(([i], r) => (this.rank[i] = r));
+  }
+  reset() { this.draw(0); }
+  final() { this.draw(this.total); }
+  frame(t) { const p = clamp(t / this.dur); this.draw(Math.round(expoOut(p) * this.total)); return p < 1; }
+  draw(n) {
+    const { ctx, cv, cols, rows } = this;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    for (let i = 0; i < cols * rows; i++) {
+      const r = this.rank[i], cx = i % cols, cy = (i / cols) | 0;
+      if (r >= this.total) continue;
+      if (r >= n) this.put(1, N(0), cx, cy);
+      else if (r >= n - 60 && n < this.total) this.put(2, O(2), cx, cy);
+      else if (n >= this.total && r >= this.total - 8) this.put(2, O(2), cx, cy);   // the newest 8 stay orange
+      else this.put(2, N(4), cx, cy);
+    }
+  }
+}
+
+/* data-field: a glyph pattern whispering in from one edge, tone-on-tone. data-pattern picks the shape (see
+   PATTERNS). Builds in over 2 s from the right, then rests. data-glint adds a slow milk glint every 12 s (the only
+   loop allowed in a deck, tone-on-tone, never orange). */
+TONES.whisper = { bg: "#1A120D", n: [.055, .08, .105, .135, .17, .215].map(p => mix("#1A120D", "#F3ECE0", p)),
+  o: [.35, .62, .95].map(p => mix("#1A120D", "#FF4800", p)), g: [.3, .5, .7].map(p => mix("#1A120D", "#B3BF3E", p)) };
+TONES.whisperPaper = { bg: "#FBF8F0", n: [.06, .09, .12, .16, .2, .25].map(p => mix("#FBF8F0", "#2F1602", p)),
+  o: [.35, .62, .95].map(p => mix("#FBF8F0", "#FF4800", p)), g: [.3, .5, .7].map(p => mix("#FBF8F0", "#8F9C22", p)) };
+const hash2 = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+const vnoise = (x, y) => {
+  const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  const a = hash2(xi, yi), b = hash2(xi + 1, yi), c = hash2(xi, yi + 1), d = hash2(xi + 1, yi + 1);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+};
+const fbm = (x, y) => .55 * vnoise(x, y) + .3 * vnoise(x * 2.1, y * 2.1) + .15 * vnoise(x * 4.3, y * 4.3);
+const sstep = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+
+/* Each pattern maps a cell (x, y in 0–1, k = width / height) to an intensity 0–1. Text goes where the pattern is empty. */
+const PATTERNS = {
+  // A hill rising toward the right edge. Text bottom-left. (Covers.)
+  ridge: (x, y) => {
+    const hy = .7 - .27 * Math.pow(x, 1.25) + .16 * (fbm(x * 2.4 + 3.7, 1.9) - .5) + .035 * Math.sin(x * 11 + .4);
+    const depth = clamp((y - hy) / .3);
+    return depth > 0 ? (.12 + .88 * depth) * sstep(.34, .92, x) * (.35 + .65 * fbm(x * 9, y * 9 * .56 * 1.8)) : 0;
+  },
+  // A low, wide horizon across the bottom. Text top-left, or centred above it. (Statements.)
+  horizon: (x, y) => {
+    const hy = .76 + .025 * Math.sin(x * 6.3 + 1) + .05 * (fbm(x * 3.1, 4.2) - .5);
+    const depth = clamp((y - hy) / .24);
+    return depth > 0 ? (.1 + .9 * depth) * (.4 + .6 * fbm(x * 12, y * 7)) : 0;
+  },
+  // Topographic contour lines on the right. Text left. (Section dividers, strategy, "the landscape".)
+  contour: (x, y, k) => {
+    const v = vnoise(x * 1.6 * k * .56 + 1.3, y * 1.6 + 7.1) * .8 + vnoise(x * 3.1 + 4, y * 3.1) * .2 + y * .55;
+    const d = Math.abs(((v * 16) % 1) - .5);
+    return d > .41 ? (.45 + .55 * (d - .41) / .09) * sstep(.42, .95, x) * (1 - sstep(.86, 1, y)) : 0;
+  },
+  // Stacked columns rising to the right: a quiet bar chart. Text left. (Growth, results, investor decks.)
+  columns: (x, y) => {
+    const n = 24, c = Math.floor(x * n), inCol = (x * n) % 1 < .7;
+    const h = .08 + .6 * Math.pow(c / (n - 1), 1.5) + .04 * (hash2(c, 3) - .5), top = 1 - h;
+    return inCol && y > top ? (.3 + .7 * ((y - top) / h)) * sstep(.35, .95, x) : 0;
+  },
+  // A sparse drift of single glyphs, densest at the right edge. Text anywhere. (Quotes, quiet backgrounds.)
+  drift: (x, y) => (hash2(Math.floor(x * 397), Math.floor(y * 211)) < .09 ? .3 + .6 * fbm(x * 6, y * 6) : 0) * sstep(.3, 1, x),
+  // An ordered-dither gradient rising from the right edge: halftone density, no shape. Text left. (Covers, closings.)
+  rise: (x, y, k, cx, cy) => {
+    const d = Math.pow(sstep(.46, 1.02, x), 1.7) * (.82 + .18 * fbm(x * 2.2 + 5, y * 2.2)) * (1 - .25 * sstep(.75, 1, y));
+    return BAYER[(cy % 8) * 8 + (cx % 8)] + .008 < d ? .18 + .82 * d : 0;
+  },
+  // A fine horizon line, the light gathering above it in dithered density and a short reflection below.
+  // Text bottom-left, under the line where it fades out. (Covers, closings, "what's next".)
+  haze: (x, y, k, cx, cy) => {
+    const hy = .6, b = BAYER[(cy % 8) * 8 + (cx % 8)] + .008, w = sstep(.25, .95, x), dy = y - hy;
+    if (Math.abs(dy) < .006) return (.55 + .45 * sstep(.45, .95, x)) * sstep(.32, .62, x);
+    const d = dy < 0 ? Math.exp(dy / .26) * .85 * w * w : Math.exp(-dy / .045) * .38 * w * w;
+    return b < d ? .15 + .7 * d : 0;
+  },
+};
+
+class Field extends GlyphGrid {
+  constructor(el) {
+    super(el, +el.dataset.cell || 7);
+    if (el.dataset.pattern === "dawn") return this.setupDawn();
+    const { cols, rows } = this, n = cols * rows, k = cols / rows, shape = PATTERNS[el.dataset.pattern] || PATTERNS.ridge;
+    this.lv = new Uint8Array(n); this.ci = new Uint8Array(n); this.th = new Float32Array(n); this.cells = [];
+    for (let i = 0; i < n; i++) {
+      const cx = i % cols, cy = (i / cols) | 0, x = cx / cols, y = cy / rows;
+      // a soft hollow around the footer labels (bottom-left and bottom-right) so they stay readable, with no hard edge
+      const hush = Math.max(Math.exp(-(((x - .14) / .12) ** 2 + ((y - .945) / .05) ** 2)), Math.exp(-(((x - .925) / .055) ** 2 + ((y - .945) / .05) ** 2)));
+      const p = clamp(shape(x, y, k, cx, cy)) * (1 - .85 * hush);
+      const L = p < .07 ? 0 : 1 + Math.min(5, Math.floor(p * 6.2));
+      this.lv[i] = L; this.ci[i] = N(Math.min(5, Math.max(0, L - 1)));
+      this.th[i] = .62 * (1 - x) + .38 * BAYER[(cy % 8) * 8 + (cx % 8)];
+      if (L) this.cells.push(i);
+    }
+    this.glint = "glint" in el.dataset;   // the light is opt-in and tone-on-tone; the still frame has none
+  }
+  /* data-pattern="dawn": a soft light rising out of a fine horizon line, drawn as dithered glyph density: milk at its
+     heart, a breath of peach, and one orange stretch of horizon line under the light. It rises on arrival (about 2.6 s)
+     and then rests: nothing shimmers. Text goes bottom-left. */
+  setupDawn() {
+    const { cols, rows } = this;
+    this.tone = { n: [.05, .08, .13, .22, .4, .78].map(p => mix("#1A120D", "#F3ECE0", p)),
+      o: [mix("#1A120D", "#FCE6DA", .3), mix("#1A120D", "#FCE6DA", .55), mix("#1A120D", "#FF4800", .9)], g: TONES.whisper.g };
+    this.atlas = new Atlas(this.tone, this.gs);
+    this.dawn = true; this.k = cols / rows;
+    this.sx = +(this.el.dataset.sunX || .74); this.sy = +(this.el.dataset.sunY || .52); this.R = +(this.el.dataset.sunR || .62);
+    this.hy = +(this.el.dataset.horizon || .52);
+  }
+  dawnFrame(p, sunY, t) {
+    const { ctx, cv, cols, rows, k, sx, R, hy } = this;
+    const ss = (a, b, v) => { const u = clamp((v - a) / (b - a)); return u * u * (3 - 2 * u); };
+    const lift = clamp(1 - (sunY - this.sy) / .5), hr = Math.round(hy * rows);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    for (let cy = 0; cy < rows; cy++) for (let cx = 0; cx < cols; cx++) {
+      const x = cx / cols, y = cy / rows, b = BAYER[(cy % 8) * 8 + (cx % 8)] + .008;
+      const a = clamp((p * 1.3 - (.62 * (1 - x) + .38 * b)) / .3);
+      if (a <= 0) continue;
+      const hush = 1 - .9 * Math.max(Math.exp(-(((x - .14) / .12) ** 2 + ((y - .945) / .05) ** 2)), Math.exp(-(((x - .925) / .055) ** 2 + ((y - .945) / .05) ** 2)));
+      const dx = (x - sx) * k, near = Math.exp(-((dx / (R * .55)) ** 2));
+      let kind = 0, ci = 0;
+      if (cy === hr) {                                   // the horizon: a fine line, warm and then orange under the light
+        const v = ss(.56, .74, x) * (.5 + .5 * near);
+        if (v < .08) continue;
+        kind = 2; ci = near * lift > .72 ? O(2) : near * lift > .3 ? O(1) : N(Math.min(5, 2 + Math.floor(v * 3)));
+      } else if (cy < hr) {                              // the light, gathering above the line
+        const dy = (y - sunY), r = Math.sqrt(dx * dx + dy * dy * 1.7) / R;
+        const g = Math.pow(clamp(1 - r), 2.4) * lift * ss(.25, .7, x);
+        if (b >= g * 1.15) continue;
+        kind = g > .62 ? 2 : g > .4 ? 8 : g > .2 ? 5 : 1;
+        ci = g > .7 ? N(5) : g > .52 ? O(1) : g > .36 ? O(0) : N(Math.min(4, 1 + Math.floor(g * 8)));
+      } else {                                           // a short reflection under the line, then the dark land
+        const dn = y - hy, g = Math.exp(-dn / .05) * Math.exp(-((dx / (R * .4)) ** 2)) * .55 * lift * ss(.25, .7, x) * hush;
+        if (b >= g) continue;
+        kind = g > .3 ? 5 : 1; ci = N(g > .3 ? 3 : 2);
+      }
+      if (a < 1) ctx.globalAlpha = a;
+      this.put(kind, ci, cx, cy);
+      if (a < 1) ctx.globalAlpha = 1;
+    }
+  }
+  reset() { this.ctx.clearRect(0, 0, this.cv.width, this.cv.height); this.idle = false; }
+  final() { if (this.dawn) return this.dawnFrame(1, this.sy, 0); this.draw(1, null, 0); }
+  frame(t) {
+    if (REDUCED) { this.final(); return false; }
+    if (this.dawn) { const u = clamp((t - .2) / 2.6), e = 1 - Math.pow(1 - u, 3); this.dawnFrame(clamp(t / 1.6), this.sy + (1 - e) * .5, t); return t < 2.9; }
+    if (!this.glint) { this.draw(clamp(t / 2), null, t); return t < 2.2; }
+    const c = t > 2.2 ? (t - 2.2) % 12 : -1, band = c >= 0 && c < 8 ? .2 + (c / 8) * .95 : null;
+    if (t <= 2.2 || band !== null || !this.idle) { this.draw(clamp(t / 2), band, t); this.idle = band === null && t > 2.2; }
+    return true;
+  }
+  draw(p, band, t, k = .55, w = .085, soft = false) {
+    const { ctx, cv, cols } = this, step = Math.floor(t * 9);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    for (const i of this.cells) {
+      const cx = i % cols, cy = (i / cols) | 0, a = clamp((p * 1.3 - this.th[i]) / .3);
+      if (a <= 0) continue;
+      let kind = LEVELS[this.lv[i]], ci = this.ci[i];
+      if (band !== null) {
+        const dx = cx / cols - band, f = dx < 0 ? Math.exp(-((dx / w) ** 2)) : Math.exp(-((dx / (w * .3)) ** 2));
+        if (f > .15 && ((this.rnd[i] + step * .618) % 1) < f * k * .6) { kind = LEVELS[Math.min(7, this.lv[i] + 1)]; ci = N(5); }
+      }
+      if (a < 1) ctx.globalAlpha = a;
+      this.put(kind, ci, cx, cy);
+      if (a < 1) ctx.globalAlpha = 1;
+    }
+  }
+}
+
+/* iframe.figframe: a figure in its own page. It gets {sannaSlide: "start" | "stop", still, d} (d = its delay in ms). */
+class Frame extends Comp {
+  start() { this.on = true; this.post("start"); }
+  stop() { this.on = false; this.post("stop"); }
+  post(m) { try { this.el.contentWindow.postMessage({ sannaSlide: m, still: STILL, d: delayOf(this.el) }, "*"); } catch (e) {} }
+}
+addEventListener("message", e => {
+  if (!e.data || !e.data.sannaFrameReady) return;
+  comps.forEach(cs => cs.forEach(c => { if (c instanceof Frame && c.el.contentWindow === e.source && (c.on || STILL)) c.post("start"); }));
+});
+
+/* data-icon: the few icons the product tiles use, drawn inline so slides stay short. */
+const ICONS = {
+  bolt: `<svg viewBox="0 0 20 20" width="100%" height="100%"><path fill="currentColor" d="${BOLT}"/></svg>`,
+  wordmark: `<svg viewBox="0 0 69.998 12.013" width="100%" height="100%"><path fill="currentColor" d="${WORDMARK}"/></svg>`,
+  dcheck: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" fill="#E9F0BF" stroke="#9DBE1E" stroke-width="1.5"/><path d="M7.7 12.4l2.9 2.9 5.7-6.1" fill="none" stroke="#5F8A00" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  tickbox: `<svg viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#2F1602"/><path d="M7 12.3l3.2 3.2L17 8.6" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  receipt: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2.5h10v15l-2.5-1.6L10 17.5l-2.5-1.6L5 17.5z"/><path d="M7.8 7h4.4M7.8 10.2h4.4"/></svg>`,
+  check: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>`,
+  mk: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.6l4.2 4.2 8.8-9.4"/></svg>`,
+  linkedin: `<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="currentColor"/><path fill="var(--bg, #FFF)" d="M6.9 9.6h2.6V18H6.9zM8.2 5.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.2 9.6h2.5v1.15h.04c.35-.66 1.2-1.36 2.47-1.36 2.64 0 3.13 1.74 3.13 4V18h-2.6v-4.06c0-.97-.02-2.22-1.35-2.22-1.36 0-1.57 1.06-1.57 2.15V18h-2.6z"/></svg>`,
+};
+document.querySelectorAll("[data-icon]").forEach(el => (el.innerHTML = ICONS[el.dataset.icon] || ""));
+/* ── Construction frames ─────────────────────────────────────────────────── */
+document.querySelectorAll(".cframe").forEach(f => {
+  const w = f.offsetWidth, h = f.offsetHeight, m = 96, r = 18, d = parseFloat(f.style.getPropertyValue("--d")) || 0;
+  const back = `<svg class="cf-back" width="${w + 2 * m}" height="${h + 2 * m}" viewBox="${-m} ${-m} ${w + 2 * m} ${h + 2 * m}" aria-hidden="true">
+    <defs><pattern id="cfdots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="currentColor" opacity=".16"/></pattern></defs>
+    <rect x="${-m}" y="${-m}" width="${w + 2 * m}" height="${h + 2 * m}" fill="url(#cfdots)"/>
+    <g stroke="currentColor" stroke-opacity=".28" stroke-width="1.2" stroke-dasharray=".1 5" stroke-linecap="round">
+      <path d="M${-m} 0H${w + m}M${-m} ${h}H${w + m}M0 ${-m}V${h + m}M${w} ${-m}V${h + m}"/></g></svg>`;
+  const front = `<svg class="cf-front" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">
+    <rect x=".75" y=".75" width="${w - 1.5}" height="${h - 1.5}" rx="${r}" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray=".1 7" stroke-linecap="round"/></svg>`;
+  const handles = [[0, 0], [w, 0], [0, h], [w, h]].map(([x, y], k) => `<i class="cf-h" data-in="pop" style="left:${x}px; top:${y}px; --d:${d + 120 + k * 50}ms"></i>`).join("");
+  f.insertAdjacentHTML("afterbegin", `<div class="cf-deco" data-in="fade" style="--d:${d}ms">${back}</div>`);
+  f.insertAdjacentHTML("beforeend", `<div class="cf-deco" data-in="fade" style="--d:${d + 60}ms">${front}</div>${handles}` +
+    (f.dataset.label ? `<span class="cf-label meta" data-in="fade" style="--d:${d + 200}ms">${f.dataset.label}</span>` : ""));
+});
+
+/* ── Wire components to slides ──────────────────────────────────────────── */
+const comps = new Map(slides.map(s => [s, []]));
+const own = el => comps.get(el.closest(".slide"));
+document.querySelectorAll("[data-count]").forEach(el => own(el).push(new Counter(el)));
+document.querySelectorAll("[data-type]").forEach(el => own(el).push(new Typer(el)));
+document.querySelectorAll("[data-glyph]").forEach(el => own(el).push(new GlyphImage(el)));
+document.querySelectorAll("[data-waffle]").forEach(el => own(el).push(new Waffle(el)));
+document.querySelectorAll("[data-field]").forEach(el => own(el).push(new Field(el)));
+document.querySelectorAll("iframe.figframe").forEach(el => own(el).push(new Frame(el)));
+
+
+/* ── Bento ── */
+/* ── Bento marks (data-bdots, data-bsquares) ───────────────────────────────────
+   Built after the fonts load, so the dot grid fits the space the type leaves. Animated with the kit's data-in fades.
+   <div class="b-dots" data-bdots="2100" data-bnew="8" data-bd="500">  one dot per company, filling the box in reading
+     order and fading in band by band from data-bd (ms); the last data-bnew dots (default 8) are orange and land last.
+     The box is dropped when the tile leaves it less than 60 × 110 px.
+   <svg data-bsquares="20">  one small square per person, in two rows.
+   Colours come from --b-dot (see the bento CSS). */
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.append(e); return e; };
+  const circ = (x, y, r) => `M${(x - r).toFixed(2)} ${y.toFixed(2)}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+  const rect = (x, y, w, h) => `M${x} ${y}h${w}v${h}h${-w}z`;
+  const build = () => {
+    document.querySelectorAll("[data-bdots]").forEach(el => {
+      const n = +el.dataset.bdots, w = el.clientWidth, h = el.clientHeight, d0 = +el.dataset.bd || 0, newest = +el.dataset.bnew || 8;
+      if (w < 60 || h < 110) { el.remove(); return; }
+      let p = Math.sqrt((w * h) / n), cols, rows;
+      for (; p > 2; p -= .05) { cols = Math.floor(w / p); rows = Math.ceil(n / cols); if (rows * p <= h) break; }
+      const svg = mk("svg", { width: cols * p, height: rows * p }, el), bands = 8, paths = Array(bands).fill("");
+      let fresh = "";
+      for (let i = 0; i < n; i++) {
+        const c = circ((i % cols) * p + p / 2, Math.floor(i / cols) * p + p / 2, p * .24);
+        if (i < n - newest) paths[Math.floor(i / (n - newest) * bands)] += c; else fresh += c;
+      }
+      paths.forEach((d, k) => mk("path", { d, "data-in": "fade", style: `fill:var(--b-dot); --d:${d0 + k * 90}ms; --dur:.6s` }, svg));
+      mk("path", { d: fresh, "data-in": "fade", style: `fill:var(--orange); --d:${d0 + bands * 90 + 300}ms; --dur:.6s` }, svg);
+    });
+    document.querySelectorAll("svg[data-bsquares]").forEach(svg => {
+      const n = +svg.dataset.bsquares, s = 9, g = 5, cols = Math.ceil(n / 2);
+      svg.setAttribute("width", cols * (s + g) - g); svg.setAttribute("height", 2 * (s + g) - g);
+      let d = ""; for (let i = 0; i < n; i++) d += rect((i % cols) * (s + g), Math.floor(i / cols) * (s + g), s, s);
+      mk("path", { d, style: "fill:var(--b-dot)" }, svg);
+    });
+  };
+  document.fonts.ready.then(build);
+})();
+
+/* ── Equal card margins (data-fit) ── */
+/* ── data-fit: equal margins for app cards ──────────────────────────────────
+   Put data-fit on the slide (or on one .tile / .inset). Every .inset inside it that holds an .app as its direct child
+   gets the same margin m on all four sides: the smallest margin that fits the tallest card. Card widths follow from m,
+   and shorter cards stretch (their .app-body grows) to the same height. Runs at load and again when the fonts are
+   ready. Afterwards the element carries data-m="<m>" and receives a "fitted" event, so a slide can place callouts. */
+(() => {
+  const fitOne = s => {
+    const ins = [...(s.matches(".inset") ? [s] : []), ...s.querySelectorAll(".inset")].filter(i => i.querySelector(":scope > .app"));
+    if (!ins.length) return;
+    const apps = ins.map(i => i.querySelector(":scope > .app"));
+    apps.forEach(a => { a.style.minHeight = ""; });
+    const gap = () => Math.floor(Math.min(...ins.map((i, j) => (i.clientHeight - apps[j].offsetHeight) / 2)));
+    const setW = m => ins.forEach((i, j) => { apps[j].style.width = (i.clientWidth - 2 * m) + "px"; });
+    let m = gap();
+    for (let k = 0; k < 14; k++) { setW(m); m = Math.floor((m + gap()) / 2); }   // settle: width follows m, height follows width
+    for (let k = 0; k < 6; k++) { setW(m); const g = gap(); if (g >= m) break; m = g; }   // the tallest card never exceeds its margin
+    ins.forEach((i, j) => { apps[j].style.width = (i.clientWidth - 2 * m) + "px"; apps[j].style.minHeight = (i.clientHeight - 2 * m) + "px"; });
+    s.dataset.m = m; s.dispatchEvent(new Event("fitted"));
+  };
+  const all = () => document.querySelectorAll("[data-fit]").forEach(fitOne);
+  all(); document.fonts && document.fonts.ready.then(all);
+})();
+
+/* ── Glyph figures (data-gfig) ── */
+/* ── Glyph figures (data-gfig) ───────────────────────────────────────────────
+   One object drawn from glyph cells (▣ ▨ ▦ ▤ ▩ ▧ ▥), like the figure on sanna.no's jobs card. Use it inside a construction
+   frame:  <figure class="cframe" data-label="neste-kollega.jpg" style="left;top;width;height;--d">
+             <div class="cf-body" data-gfig="person" aria-label="…"></div></figure>
+   Shapes: person, receipt, stack, bars, calendar, house, chat. Ink on Paper, milk on Night, exactly one orange cell
+   ('o' in the map). It builds row by row from the bottom on arrival and the orange cell lands last; ?still shows the
+   finished figure, reduced motion fades it in whole. data-pad (cells, default 6) sets the air round the figure. */
+(() => {
+  // Each shape is drawn on a fine grid (about 34–40 cells across): in(x, y) says whether a cell is part of the object,
+  // lit is the one orange cell. Coordinates are cells, origin top-left.
+  const box = (x, y, x0, y0, x1, y1) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
+  const DEF = {
+    person: [40, 44, [22, 2], (x, y) => (x - 19.5) ** 2 + ((y - 8.5) * 1.06) ** 2 <= 72 ||
+      (y >= 22 && Math.abs(x - 19.5) <= 4.6 + 15.5 * Math.sqrt(Math.min(1, (y - 21.5) / 15)))],
+    receipt: [26, 42, [20, 30], (x, y) => (y === 0 || y === 41 ? x % 4 < 2 : y > 0 && y < 41) &&
+      !(y === 7 && x >= 3 && x <= 15) && !(y === 11 && x >= 3 && x <= 11) && !(y === 15 && x >= 3 && x <= 17) &&
+      !(y === 21 && x >= 3 && x <= 13) && !(y === 30 && x >= 3 && x <= 11)],
+    stack: [37, 42, [22, 34], (x, y) => box(x, y, 0, 8, 28, 41) && !(y === 14 && x >= 3 && x <= 17) && !(y === 18 && x >= 3 && x <= 13) &&
+      !(y === 22 && x >= 3 && x <= 19) && !(y === 34 && x >= 3 && x <= 11) ||
+      box(x, y, 4, 4, 32, 4) || box(x, y, 32, 4, 32, 36) || box(x, y, 8, 0, 36, 0) || box(x, y, 36, 0, 36, 32)],
+    bars: [38, 40, [35, 3], (x, y) => y === 39 || (x % 8 < 6 && y >= 39 - [12, 20, 16, 26, 36][x >> 3])],
+    calendar: [34, 33, [12, 20], (x, y) => box(x, y, 6, 0, 8, 5) || box(x, y, 25, 0, 27, 5) ||
+      (y >= 3 && (x === 0 || x === 33 || y === 32 || y <= 9 ||
+        (y >= 12 && y <= 29 && x >= 4 && x <= 29 && (x - 4) % 4 < 2 && (y - 12) % 4 < 2 && !(y >= 28 && x >= 16) && !box(x, y, 12, 20, 13, 21))))],
+    house: [34, 36, [8, 21], (x, y) => (y <= 15 && Math.abs(x - 16.5) <= y + .5 && !(y >= 15 && (x < 1 || x > 32))) ||
+      box(x, y, 23, 2, 25, 9) || (box(x, y, 3, 16, 30, 35) && !box(x, y, 14, 25, 19, 35) && !box(x, y, 6, 19, 11, 24) && !box(x, y, 22, 19, 27, 24))],
+    chat: [40, 33, [19, 12], (x, y) => {
+      if (y <= 25) { const cx = Math.max(3 - x, x - 36, 0), cy = Math.max(3 - y, y - 22, 0);
+        return cx * cx + cy * cy <= 10 && !(box(x, y, 6, 7, 33, 18) && !box(x, y, 10, 11, 13, 14) && !box(x, y, 18, 11, 21, 14) && !box(x, y, 26, 11, 29, 14)); }
+      return x >= 6 && x <= 13 - (y - 26) * 1.2; }],
+  };
+  const SHAPES = {};
+  for (const k in DEF) { const [W, H, [lx, ly], inn] = DEF[k];
+    SHAPES[k] = Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => x === lx && y === ly ? "o" : inn(x, y) ? "#" : ".").join("")); }
+  const SEQ = [2, 6, 5, 3, 8, 7, 4];   // ▣ ▨ ▦ ▤ ▩ ▧ ▥ — the kit's glyph kinds (see drawGlyph)
+  const sym = k => {
+    const lw = 1.25, s = 10, h = lw / 2, i = 2.6, n = 3, st = s / (n + 1);
+    let d = `<rect x="${h}" y="${h}" width="${s - lw}" height="${s - lw}" stroke-width="${lw}"/>`;
+    if (k === 2) return d + `<rect x="${i}" y="${i}" width="${s - 2 * i}" height="${s - 2 * i}" fill="currentColor" stroke="none"/>`;
+    let p = "";
+    if (k === 3 || k === 5) for (let j = 1; j <= n; j++) p += `M0 ${j * st}H${s}`;
+    if (k === 4 || k === 5) for (let j = 1; j <= n; j++) p += `M${j * st} 0V${s}`;
+    if (k === 6 || k === 8) for (let j = -n; j <= n; j++) p += `M${j * st * 1.4} ${s}L${j * st * 1.4 + s} 0`;
+    if (k === 7 || k === 8) for (let j = -n; j <= n; j++) p += `M${j * st * 1.4} 0L${j * st * 1.4 + s} ${s}`;
+    return d + (p ? `<path d="${p}" stroke-width="1" clip-path="url(#gfclip)"/>` : "");
+  };
+  const boxes = document.querySelectorAll("[data-gfig]");
+  if (!boxes.length) return;
+  document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <clipPath id="gfclip"><rect x="1" y="1" width="8" height="8"/></clipPath>
+    ${[...new Set(SEQ)].map(k => `<symbol id="gfg${k}" viewBox="0 0 10 10" overflow="hidden">${sym(k)}</symbol>`).join("")}</defs></svg>`);
+  boxes.forEach(box => {
+    const rows = SHAPES[box.dataset.gfig] || SHAPES.person, H = rows.length, W = Math.max(...rows.map(r => r.length));
+    const frame = box.closest(".cframe");
+    const d0 = (frame ? parseFloat(frame.style.getPropertyValue("--d")) || 0 : 0) + 350 + (+box.dataset.d || 0);
+    const step = Math.min(55, 1100 / H);              // the whole figure stands in about 1.1 s, whatever its height
+    let cells = "", lit = "";
+    rows.forEach((row, r) => [...row].forEach((ch, c) => {
+      if (ch !== "#" && ch !== "o") return;
+      const k = SEQ[(c * 3 + r * 5 + ((c * r) % 4)) % 7];
+      const on = ch === "o", d = REDUCED ? d0 : on ? d0 + H * step + 450 : d0 + (H - 1 - r) * step + ((c * 7) % 5) * 14;
+      const u = `<use${on ? ' class="lit"' : ""} href="#gfg${on ? 2 : k}" x="${c * 6 + (on ? .1 : .6)}" y="${r * 6 + (on ? .1 : .6)}" width="${on ? 5.8 : 4.8}" height="${on ? 5.8 : 4.8}" data-in="fade" style="--d:${d}ms; --dur:${on ? .7 : .45}s"/>`;
+      if (on) lit = u; else cells += u;
+    }));
+    const pad = 6 * (+box.dataset.pad || 6);
+    box.setAttribute("role", "img");
+    if (!box.hasAttribute("aria-label")) box.setAttribute("aria-label", "En figur tegnet i glyphs");
+    box.innerHTML = `<svg viewBox="${-pad} ${-pad} ${W * 6 + 2 * pad} ${H * 6 + 2 * pad}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${cells}${lit}</svg>`;
+  });
+})();
+
+/* ── Glyph cells (data-ht, data-cells) ── */
+/* ── Glyph cells on a canvas: data-ht (a dithered raster) and data-cells (a chart) ─────────────────────────────
+   Both draw sanna.no's ▢ ▤ ▥ ▧ ▣ ▦ ▩ ■ cells in one tone of the slide (ink on Paper, milk on Night), build in once when
+   their slide starts and then rest. ?still and reduced motion draw the final frame. The element is absolutely placed
+   with left/top/width/height in its style; the part adds the canvas. data-d delays the build (ms).
+
+   data-ht="right-top | right | numeral": a halftone field of cells, densest where the shape is, built left → right.
+     right-top  dense at the right edge and the top, fading left and down (divider on Night, columns 7–12, full bleed)
+     right      a strip along the right edge, thinning toward the top and bottom (statement slide)
+     numeral    data-numeral="02": the digits set in Geist and sampled into cells, denser at the foot of each stroke
+     Optional: data-cell (px, default 9), data-fill (glyph size / cell), data-a0 / data-a1 (alpha of the lightest / densest cell),
+     data-dur (ms). The defaults suit each shape.
+
+   data-cells="waffle | bars" or data-cells (custom): a chart of cells.
+     waffle  data-n="2100" data-cols="60" data-lit="8": n ▣ cells in reading order; the last data-lit are orange and
+             land last. data-cell (16), data-fill (.78), data-tone (.5), data-dur (2200).
+     bars    data-values="60,120,…" data-per="10": one ▣ per data-per, bars two cells wide with a one-cell gap, stacked
+             from the bottom; the last bar is orange. data-rows (default max ÷ per), data-tone (.42), data-dur (2000).
+             data-labels="sep 2025,okt,…" writes the month axis 23 px under the box (a second word goes on a second
+             line); data-tag puts the last value above the last bar. The axis fades in 400 ms after data-d.
+     custom  a fragment script sets el.cellData = { cells: [[col, row, kind, colour, order], …], cell, cellH, fill, dur }
+             before the kit runs. kind is a glyph (0 empty, 1 ▢, 2 ▣, 3 ▤, 4 ▥, 5 ▦, 6 ▧, 8 ▩, 9 ■); colour is a
+             number 0–1 (a tone of the slide's ink or milk), "orange", or any CSS colour; order 0–1 is when it lands. */
+(() => {
+  const ORANGE = "#FF4800";
+  const BAY = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21].map(v => v / 64);
+  const KINDS = [0, 1, 3, 4, 6, 2, 5, 8, 9];          // by ink: empty → ▢ ▤ ▥ ▧ ▣ ▦ ▩ ■
+  const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const hex = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
+  const tone = (night, p) => { const A = hex(night ? "#1A120D" : "#FBF8F0"), B = hex(night ? "#F3ECE0" : "#2F1602");
+    return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * p)).join(",")})`; };
+  const isNight = el => el.closest(".slide").dataset.surface === "night";
+  const num = (el, k, d) => (el.dataset[k] !== undefined && el.dataset[k] !== "" ? +el.dataset[k] : d);
+
+  // one glyph cell at (x, y), size s; inner = the ▣ core's inset
+  const glyph = (c, x, y, s, k, inner) => {
+    const lw = Math.max(1, s * .09), h = lw / 2;
+    if (k === 9) { c.fillRect(x, y, s, s); return; }
+    c.lineWidth = lw; c.strokeRect(x + h, y + h, s - lw, s - lw);
+    if (k === 1) return;
+    if (k === 2) { const i = s * inner; c.fillRect(x + i, y + i, s - 2 * i, s - 2 * i); return; }
+    c.save(); c.beginPath(); c.rect(x + lw, y + lw, s - 2 * lw, s - 2 * lw); c.clip(); c.lineWidth = lw * .8; c.beginPath();
+    const st = s / 4;
+    if (k === 3 || k === 5) for (let j = 1; j <= 3; j++) { c.moveTo(x, y + j * st); c.lineTo(x + s, y + j * st); }
+    if (k === 4 || k === 5) for (let j = 1; j <= 3; j++) { c.moveTo(x + j * st, y); c.lineTo(x + j * st, y + s); }
+    if (k === 6 || k === 8) for (let j = -3; j <= 3; j++) { c.moveTo(x + j * st * 1.4, y + s); c.lineTo(x + j * st * 1.4 + s, y); }
+    if (k === 8) for (let j = -3; j <= 3; j++) { c.moveTo(x + j * st * 1.4, y); c.lineTo(x + j * st * 1.4 + s, y + s); }
+    c.stroke(); c.restore();
+  };
+
+  // A canvas that builds in once per visit. draw(p) paints progress p (0–1); ease maps time to p.
+  class CellCanvas extends Comp {
+    constructor(el, dur, ease) {
+      super(el);
+      this.cv = el.querySelector(":scope > canvas") || el.appendChild(document.createElement("canvas"));
+      this.ctx = this.cv.getContext("2d");
+      this.W = parseFloat(el.style.width) || el.offsetWidth; this.H = parseFloat(el.style.height) || el.offsetHeight;
+      this.cv.width = this.W * 2; this.cv.height = this.H * 2; this.ctx.scale(2, 2);
+      this.dur = dur; this.ease = ease; this.ready = true;
+    }
+    reset() { this.draw(0); }
+    frame(t) {
+      if (REDUCED) { this.draw(1); return false; }
+      const p = clamp(t * 1000 / this.dur); this.draw(this.ease(p)); return p < 1;
+    }
+    final() { this.draw(1); }
+    draw() {}
+    // content that arrives late (after the fonts): redraw the slide's current state
+    arrive() { this.ready = true; if (STILL) this.final(); else if (this.el.closest(".slide").classList.contains("is-on")) this.start(); }
+  }
+
+  /* data-ht */
+  const SHAPES = {
+    "right-top": (u, v) => ss(0, 1, u) ** 1.5 * (1 - ss(.6, .9, v)),
+    right: (u, v) => ss(.1, 1, u) ** 1.6 * ss(.08, .3, v) * (1 - ss(.78, .9, v)),
+  };
+  class HT extends CellCanvas {
+    constructor(el) {
+      const numeral = el.dataset.ht === "numeral";
+      super(el, num(el, "dur", numeral ? 1500 : 1400), p => 1 - Math.pow(2, -9 * p));
+      this.opt = { cell: num(el, "cell", 9), fill: num(el, "fill", numeral ? .8 : .76),
+        a0: num(el, "a0", numeral ? .22 : .05), a1: num(el, "a1", numeral ? .92 : .2), rgb: isNight(el) ? "243 236 224" : "47 22 2" };
+      this.cells = [];
+      if (!numeral) return this.layout(SHAPES[el.dataset.ht] || SHAPES.right);
+      this.ready = false;
+      const { W, H } = this, txt = el.dataset.numeral || "";
+      document.fonts.load('500 700px "Geist"').then(() => {
+        const c = document.createElement("canvas"); c.width = W; c.height = H;
+        const x = c.getContext("2d"); let fs = 760;
+        x.font = `500 ${fs}px Geist`; x.letterSpacing = "-40px";
+        const w = x.measureText(txt).width; if (w > W) { fs *= W / w; x.font = `500 ${fs}px Geist`; }
+        x.textAlign = "right"; x.textBaseline = "alphabetic"; x.fillText(txt, W, H - 6);
+        const a = x.getImageData(0, 0, W, H).data, at = (u, v) => a[((Math.min(H - 1, v * H | 0)) * W + Math.min(W - 1, u * W | 0)) * 4 + 3] / 255;
+        this.layout((u, v) => (at(u, v) < .5 ? 0 : .5 + .5 * v));
+        this.arrive();
+      });
+    }
+    layout(shape) {
+      const { W, H } = this, { cell, fill, a0, a1 } = this.opt, s = Math.round(cell * fill);
+      const cols = Math.floor(W / cell), rows = Math.floor(H / cell), ox = (W - cols * cell) / 2 + (cell - s) / 2, oy = (H - rows * cell) / 2 + (cell - s) / 2;
+      this.s = s; this.cells = [];
+      for (let cy = 0; cy < rows; cy++) for (let cx = 0; cx < cols; cx++) {
+        const u = cols > 1 ? cx / (cols - 1) : 0, v = rows > 1 ? cy / (rows - 1) : 0, b = BAY[(cy % 8) * 8 + (cx % 8)];
+        const L = Math.max(0, Math.min(8, Math.floor(shape(u, v, cx, cy) * 8.6 + b - .5)));
+        if (L) this.cells.push([ox + cx * cell, oy + cy * cell, KINDS[L], a0 + (a1 - a0) * (L - 1) / 7, .6 * u + .4 * b]);
+      }
+    }
+    draw(p) {
+      const { ctx, W, H, s } = this, col = `rgb(${this.opt.rgb})`;
+      ctx.clearRect(0, 0, W, H);
+      for (const [x, y, k, a, th] of this.cells) {
+        const q = Math.min(1, Math.max(0, (p * 1.35 - th) / .35));
+        if (q <= 0) continue;
+        ctx.globalAlpha = a * q; ctx.fillStyle = ctx.strokeStyle = col; glyph(ctx, x, y, s, k, .3);
+      }
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  /* data-cells */
+  const PRESETS = {
+    waffle(el) {
+      const n = num(el, "n", 100), cols = num(el, "cols", 10), lit = num(el, "lit", 0), ink = num(el, "tone", .5), cells = [];
+      for (let i = 0; i < n; i++) {
+        const cx = i % cols, cy = (i / cols) | 0, fresh = i >= n - lit;
+        cells.push([cx, cy, 2, fresh ? "orange" : ink, fresh ? .9 + (i - n + lit) * .008 : .82 * i / n + .06 * BAY[(cy % 8) * 8 + (cx % 8)]]);
+      }
+      return { cells, cell: num(el, "cell", 16), fill: num(el, "fill", .78), dur: num(el, "dur", 2200) };
+    },
+    bars(el) {
+      const V = el.dataset.values.split(",").map(Number), per = num(el, "per", 1), n = V.length;
+      const W = parseFloat(el.style.width), H = parseFloat(el.style.height), rows = num(el, "rows", Math.ceil(Math.max(...V) / per));
+      const cw = W / (n * 3 - 1), ink = num(el, "tone", .42), cells = [];
+      V.forEach((v, b) => {
+        const h = v / per, last = b === n - 1;
+        for (let r = 0; r < h; r++) for (let k = 0; k < 2; k++)
+          cells.push([b * 3 + k, rows - 1 - r, 2, last ? "orange" : ink, (last ? .8 : .7 * b / (n - 1)) + .16 * r / rows]);
+      });
+      if (el.dataset.labels) {   // the axis: one label under each bar, the year on a second line; the last value above its bar
+        const L = el.dataset.labels.split(","), ax = document.createElement("div"), v = V[n - 1];
+        ax.className = "cells-ax"; ax.dataset.in = "fade"; ax.setAttribute("aria-hidden", "true");
+        ax.style.cssText = `left:${parseFloat(el.style.left)}px; top:${parseFloat(el.style.top) + H + 23}px; width:${W}px; --d:${delayOf(el) + 400}ms`;
+        ax.innerHTML = L.map((s, b) => { const [m, y] = s.trim().split(/\s+/); return `<span class="meta" style="left:${b * 3 * cw}px; width:${2 * cw}px">${m}<b>${y || "&nbsp;"}</b></span>`; }).join("") +
+          ("tag" in el.dataset ? `<span class="meta cells-v" style="left:${(n - 1) * 3 * cw - 20}px; width:${2 * cw + 40}px; top:${-23 - v / per * (H / rows) - 30}px">${NB.format(v)}</span>` : "");
+        el.after(ax);
+      }
+      return { cells, cell: cw, cellH: H / rows, fill: num(el, "fill", .78), dur: num(el, "dur", 2000) };
+    },
+  };
+  class Cells extends CellCanvas {
+    constructor(el) {
+      const d = PRESETS[el.dataset.cells] ? PRESETS[el.dataset.cells](el) : el.cellData || { cells: [] };
+      super(el, d.dur || 1600, p => (p < 1 ? 1 - Math.pow(1 - p, 2.2) : 1));
+      const night = isNight(el), cw = d.cell, ch = d.cellH || cw, s = Math.round(Math.min(cw, ch) * (d.fill || .76));
+      const colour = c => (typeof c === "number" ? tone(night, c) : c === "orange" ? ORANGE : c);
+      Object.assign(this, { cw, ch, s, ox: (cw - s) / 2, oy: (ch - s) / 2, cells: d.cells.map(([x, y, k, c, o]) => [x, y, k, colour(c), o]) });
+    }
+    draw(p) {
+      const { ctx, W, H, cw, ch, s, ox, oy } = this;
+      ctx.clearRect(0, 0, W, H);
+      for (const [cx, cy, k, col, ord] of this.cells) {
+        const q = Math.min(1, Math.max(0, (p * 1.2 - ord) / .2));
+        if (q <= 0 || !k) continue;
+        ctx.globalAlpha = q; ctx.fillStyle = ctx.strokeStyle = col; glyph(ctx, cx * cw + ox, cy * ch + oy, s, k, .28);
+      }
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  document.querySelectorAll("[data-ht]").forEach(el => { const c = new HT(el); c.draw(0); own(el).push(c); });
+  document.querySelectorAll("[data-cells]").forEach(el => { const c = new Cells(el); c.draw(0); own(el).push(c); });
+})();
+
+/* ── Navigation ─────────────────────────────────────────────────────────── */
+let cur = -1;
+function go(i) {
+  i = clamp(i, 0, slides.length - 1);
+  if (i === cur) return;
+  const prev = slides[cur];
+  if (prev) {
+    slides.forEach(x => x.classList.remove("is-leaving"));
+    prev.classList.remove("is-active"); prev.classList.add("is-leaving");
+    comps.get(prev).forEach(c => c.stop());
+    setTimeout(() => { prev.classList.remove("is-leaving"); if (slides[cur] !== prev) prev.classList.remove("is-on"); }, 520);
+  }
+  const s = slides[i];
+  s.classList.remove("is-on"); void s.offsetWidth;          // restart the choreography on every visit
+  s.classList.add("is-active", "is-on");
+  comps.get(s).forEach(c => c.start());
+  cur = i;
+  history.replaceState(null, "", location.pathname + location.search + "#" + (i + 1));
+}
+addEventListener("keydown", e => {
+  if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  else if (e.key === "Home") go(0);
+  else if (e.key === "End") go(slides.length - 1);
+  else if (e.key === "f" || e.key === "F") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  else if ((e.key === "p" || e.key === "P") && !e.metaKey && !e.ctrlKey) { e.preventDefault(); print(); }
+});
+
+/* Download: «Last ned PDF» opens the print dialog (choose «Lagre som PDF»). Shown at first, near the bottom edge, on focus. */
+const dl = document.getElementById("dl");
+if (STILL || navigator.webdriver || /Headless/.test(navigator.userAgent)) dl.classList.add("off");
+if (document.documentElement.lang.startsWith("en")) { dl.firstChild.textContent = "Download PDF"; dl.lastChild.textContent = "Choose “Save as PDF”"; }
+dl.addEventListener("click", e => { e.stopPropagation(); if (e.target.closest(".dl-btn")) print(); });
+dl.classList.add("show");
+setTimeout(() => dl.classList.remove("show"), 5000);
+addEventListener("mousemove", e => dl.classList.toggle("show", e.clientY > innerHeight - 120));
+addEventListener("afterprint", () => {   // back from the print dialog: the deck animates again from the current slide
+  if (STILL) return;
+  document.documentElement.classList.remove("still");
+  slides.forEach(s => s.classList.remove("is-on"));
+  const c = cur; cur = -1; go(c);
+});
+addEventListener("click", e => go(cur + (e.clientX < innerWidth / 3 ? -1 : 1)));
+let tx = null;
+addEventListener("touchstart", e => (tx = e.touches[0].clientX), { passive: true });
+addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); tx = null; });
+addEventListener("hashchange", () => go((parseInt(location.hash.slice(1)) || 1) - 1));
+/* Print (⌘P on ?still): every slide shows its final frame. Chrome prints a canvas by replaying what was drawn on it
+   since printing began, so each glyph canvas is then flattened into one picture of itself: the PDF gets one image per
+   canvas instead of thousands of tiny ones (which macOS Preview draws with holes). */
+addEventListener("beforeprint", () => {
+  document.documentElement.classList.add("still"); slides.forEach(s => s.classList.add("is-on"));
+  comps.forEach(cs => cs.forEach(c => { c.stop(); c.final(); }));
+  stage.querySelectorAll("canvas").forEach(cv => {
+    if (!cv.width || !cv.height) return;
+    const t = document.createElement("canvas"); t.width = cv.width; t.height = cv.height;
+    const x = cv.getContext("2d");
+    try { t.getContext("2d").drawImage(cv, 0, 0); } catch (e) { return; }
+    x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = "copy"; x.drawImage(t, 0, 0); x.restore();
+  });
+});
+
+if (STILL) { slides.forEach(s => s.classList.add("is-on")); comps.forEach(cs => cs.forEach(c => c.final())); }
+document.fonts.ready.then(() => go((parseInt(location.hash.slice(1)) || 1) - 1));
+setTimeout(() => document.getElementById("hint").classList.add("gone"), 5000);
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "sanna-design-skills",
+  "owner": {
+    "name": "Sanna"
+  },
+  "description": "Sanna's design skills: slides, social posts, documents and emails, on brand.",
+  "plugins": [
+    {
+      "name": "sanna-slides",
+      "source": "./plugins/sanna-slides",
+      "description": "On-brand Sanna presentations: decks, single slides, event and TV screens as HTML with PDF export."
+    },
+    {
+      "name": "sanna-social",
+      "source": "./plugins/sanna-social",
+      "description": "On-brand Sanna LinkedIn and Instagram posts: feed posts, carousels and stories with PNG, MP4 and PDF downloads."
+    },
+    {
+      "name": "sanna-docs",
+      "source": "./plugins/sanna-docs",
+      "description": "On-brand Sanna A4 documents: agreements, proposals, letters and reports as HTML that prints to PDF."
+    },
+    {
+      "name": "sanna-email",
+      "source": "./plugins/sanna-email",
+      "description": "Sanna's transactional email house style (Horizon), built with React Email for Resend."
+    }
+  ]
+}

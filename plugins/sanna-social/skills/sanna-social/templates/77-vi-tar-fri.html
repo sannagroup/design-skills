@@ -1,0 +1,28 @@
+<!-- @meta {"family": "Milepæler og sesong", "name": "Åpningstider · vi tar fri", "note": "Når dere har stengt i høytiden: to uker som en kalender, åpne dager i blekk, stengte i grått, og dagen dere er tilbake i oransje.", "swap": "Datoene (regn ut ukedagene, ikke skriv dem fra hukommelsen), hvilke dager som er grå, tilbakedagen og de tre feltene under. Datoene her er julen 2026: 21. desember er en mandag.", "max": "Tittel 2 linjer × 26 tegn · felt 2 linjer × 22 tegn", "instead": "75-jul-hairline for selve julehilsenen; bruk samme mal til påske og fellesferie"} -->
+<style>
+/* Title at 200. A week of seven columns across columns 1–12 (x 72, pitch 133.7: the outer edges on the grid).
+   Weekday labels at 488; three week rules at 536, 696, 856; dates (kpi-s 72) 28 px under each rule. The whole calendar is the poster
+   (there at t = 0, all in ink); then the closed days dim to grey one by one, and the day we are back pops in orange. Three ruled fields on the thirds,
+   anchored by their bottom at 120. */
+.p-mil-hours .wk { position:absolute; left:72px; width:936px; display:grid; grid-template-columns:repeat(7, 1fr); }
+.p-mil-hours .days { top:488px; }
+.p-mil-hours .rw { height:160px; padding-top:28px; box-shadow:inset 0 1px 0 var(--rule); }
+.p-mil-hours .rw .kpi-s { color:var(--fg); }
+.p-mil-hours .rw .off { color:color-mix(in srgb, var(--grey) 55%, var(--bg)); }
+.p-mil-hours.is-on .rw .off { animation:p-mil-off .7s var(--ease) var(--d) both; }
+@keyframes p-mil-off { from { color:var(--fg); } }
+.p-mil-hours .rw .back { color:var(--orange); }
+.p-mil-hours .facts { left:72px; bottom:120px; width:936px; grid-template-columns:repeat(3, 296px); }
+</style>
+<article class="post p-mil-hours" data-surface="paper" aria-label="Vi tar fri i jula. Tilbake mandag 4. januar.">
+  <h1 class="title abs" data-words style="left:72px; top:200px; width:776px; --d:100ms">Vi tar fri i jula. <span class="grey line">Tilbake mandag 4. januar.</span></h1>
+  <div class="wk days meta"><span>man</span><span>tir</span><span>ons</span><span>tor</span><span>fre</span><span>lør</span><span>søn</span></div>
+  <div class="wk rw" style="top:536px"><p class="kpi-s">21</p><p class="kpi-s">22</p><p class="kpi-s">23</p><p class="kpi-s off" style="--d:700ms">24</p><p class="kpi-s off" style="--d:775ms">25</p><p class="kpi-s off" style="--d:850ms">26</p><p class="kpi-s off" style="--d:925ms">27</p></div>
+  <div class="wk rw" style="top:696px"><p class="kpi-s">28</p><p class="kpi-s">29</p><p class="kpi-s">30</p><p class="kpi-s off" style="--d:1000ms">31</p><p class="kpi-s off" style="--d:1075ms">1</p><p class="kpi-s off" style="--d:1150ms">2</p><p class="kpi-s off" style="--d:1225ms">3</p></div>
+  <div class="wk rw" style="top:856px"><p class="kpi-s back" data-in="pop" style="--d:1600ms">4</p></div>
+  <div class="facts abs">
+    <div data-in="fade" style="--d:1100ms"><span class="meta">Åpent</span><p class="v">Mandag til onsdag, begge ukene</p></div>
+    <div data-in="fade" style="--d:1175ms"><span class="meta">Stengt</span><p class="v">Torsdag til søndag, begge ukene</p></div>
+    <div data-in="fade" style="--d:1250ms"><span class="meta">Haster det?</span><p class="v">hei@sanna.co</p></div>
+  </div>
+</article>
