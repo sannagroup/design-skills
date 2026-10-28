@@ -21,16 +21,18 @@ Fonts: `shared/fonts/` is the canonical copy of Geist and Geist Mono; the builds
 
 1. Rebuild the skill. Every build runs its checks (SKILL.md under 500 lines, valid front matter, every referenced file exists, no local paths, templates round-trip, renders). Don't ship a build with a failing check.
 2. Bump the version line in the skill (slides: the top entry of `tools/guide/references/changelog.md`).
-3. Commit and push:
+3. Open a PR and merge it:
    ```sh
-   cd ~/sanna-design-skills && git add -A && git commit -m "sanna-slides 4.4: …" && git push
+   cd ~/sanna-design-skills && git checkout -b slides-4.4 && git add -A && git commit -m "sanna-slides 4.4: …"
+   git push -u origin slides-4.4 && gh pr create --fill
    ```
-   Terminal users with auto-update get it on their next start; others run `/plugin marketplace update sanna-design-skills`.
-4. Publish the zips for Claude app users:
-   ```sh
-   scripts/package.sh --release
-   ```
-   Then tell the team which skill changed. App users delete the old skill and upload the new zip.
+   Merging into `main` is the release. Every merge ships to everyone, so the PR is the quality gate.
+4. What happens next, by itself:
+   - **Claude Code plugin users** with auto-update get it on their next start; others run `/plugin marketplace update sanna-design-skills`.
+   - **`npx skills` users** run `npx skills update`.
+   - **Claude app users:** the *Release skill zips* GitHub Action zips all four skills and publishes them as the latest release whenever a merge changes `plugins/`. Tell the team which skill changed; they delete the old skill and upload the new zip from Releases.
+
+   To publish zips by hand (e.g. after a README-only change), run the action from the Actions tab, or `scripts/package.sh --release` locally.
 
 ## Testing a change
 

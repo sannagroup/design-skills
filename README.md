@@ -17,9 +17,9 @@ No GitHub account is needed for any of the ways below.
 
 Paste this into Claude:
 
-> Install the Sanna skills from https://github.com/sannagroup/sanna-design-skills
+> Install the Sanna skills from https://github.com/sannagroup/sanna-design-skills as Claude Code plugins, and turn on auto-update for that marketplace in my settings.
 
-- **In Claude Code** (terminal), Claude installs them for you. Restart Claude Code afterwards.
+- **In Claude Code** (terminal), Claude installs them for you and you get every update automatically from then on. Restart Claude Code afterwards.
 - **In the Claude app** (claude.ai or desktop), Claude can't install skills into your account itself. It downloads them and gives you a zip per skill; then do the upload steps below.
 
 ## Claude app: upload the zip
@@ -33,7 +33,7 @@ Do this once per skill.
 
 Skills you upload in the app also appear in Claude Code automatically when you're signed in with the same account.
 
-**Updating:** when a new version is announced, delete the old skill in **Customize → Skills** and upload the new zip.
+**Updating:** the [latest release](https://github.com/sannagroup/sanna-design-skills/releases/latest) always has the current zips. When a new version is announced, delete the old skill in **Customize → Skills** and upload the new zip.
 
 ## Claude Code: one command
 
@@ -53,7 +53,11 @@ or Claude Code's plugin system, which can update by itself:
 /plugin install sanna-email@sanna-design-skills
 ```
 
-Install only the lines you need, then restart Claude Code. To get updates automatically: run `/plugin`, open **Marketplaces**, select **sanna-design-skills**, choose **Enable auto-update**.
+Install only the lines you need, then restart Claude Code.
+
+**Turn on auto-update once**, or you won't get new versions: Claude Code switches it off by default for marketplaces that aren't Anthropic's. Run `/plugin`, open **Marketplaces**, select **sanna-design-skills**, choose **Enable auto-update**. From then on every update arrives by itself when Claude Code starts.
+
+`npx skills` installs never update by themselves: run `npx skills update` now and then.
 
 **Use one route, not both.** If a skill is installed twice (app upload and plugin, or CLI and plugin), Claude sees two copies. Remove one.
 
