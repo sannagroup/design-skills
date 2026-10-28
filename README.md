@@ -33,7 +33,7 @@ Do this once per skill.
 
 Skills you upload in the app also appear in Claude Code automatically when you're signed in with the same account.
 
-**Updating:** when a new version is announced, delete the old skill in **Customize → Skills** and upload the new zip.
+**Updating:** the [latest release](https://github.com/sannagroup/sanna-design-skills/releases/latest) always has the current zips. When a new version is announced, delete the old skill in **Customize → Skills** and upload the new zip.
 
 ## Claude Code: one command
 
