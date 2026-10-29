@@ -1,0 +1,17 @@
+<!-- @meta {"shows": "The split bookend as a seasonal greeting: the post is Paper, a Night pane covers the last 40 % (the bottom band, y 810–1350), the event line and statement anchored 72 px above it, one glyph-textured drawing centred in the pane, there at t=0 (data-poster) with only its accent, the one orange, arriving. The season is one object, no props."} -->
+<style>
+/* Portrait 1080 × 1350. Pane from y 810 (60 / 40), edge to edge. The words on Paper, columns 1–11, their bottom 72 px above
+   the pane (bottom 612). The candle, 256 wide (about 450 tall), centred in the 1080 × 540 pane by its ink: left 412, top 46. The
+   whole candle is the poster (data-poster on the drawing: there at t=0); only the flame, the one orange, arrives (300 + 1300 = 1600). */
+.p-split .say { left:72px; bottom:612px; width:856px; }
+.p-split .event { margin-bottom:28px; }
+</style>
+<article class="post p-split" data-surface="paper" aria-label="God jul og godt nytt år. Takk for i år.">
+  <div class="pane" data-surface="night" style="left:0; right:0; top:810px; bottom:0;">
+    <svg data-drawing="candle" data-texture data-poster style="left:412px; top:46px; width:256px; --d:300ms; --da:1300ms" aria-label="Et tent lys i en lysestake"></svg>
+  </div>
+  <div class="abs say">
+    <p class="event" data-in="fade" style="--d:100ms">Fra alle oss i Sanna</p>
+    <h1 class="statement" data-words style="--d:250ms">God jul og godt nytt år. <span class="grey line">Takk for i år.</span></h1>
+  </div>
+</article>

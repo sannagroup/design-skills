@@ -1,39 +1,53 @@
 # Maintaining the skills
 
-How a skill must be built (folder layout, rules, checks): [shared/skill-spec.md](shared/skill-spec.md).
+How a skill must be built (folder layout, the three tiers, checks): [shared/skill-spec.md](shared/skill-spec.md).
 
-## Where each skill comes from
+## One plugin, four skills
 
-| Skill | Source you edit | Rebuild (writes straight into this repo) |
+Everything ships as one Claude Code plugin, `sanna-design-skills`, at `plugins/sanna-design-skills/`. Each skill is a folder under `plugins/sanna-design-skills/skills/`. For the Claude app, each skill is also zipped on its own.
+
+The plugin has one version, in `plugins/sanna-design-skills/.claude-plugin/plugin.json` (now **2.0.0**). Claude Code offers an update only when that version changes, so every change to a skill bumps it: the patch number for a fix, the minor for a new feature or rule, the major when the approach changes. Each skill also keeps its own version line in its SKILL.md, for people reading it. Never put a version in `marketplace.json`.
+
+| Skill | Version | Check a change with |
 |---|---|---|
-| sanna-slides | `~/Desktop/Prototypes/2026-10-28-sanna-slide-library/`: `slides/*.html`, `tools/guide/` (SKILL.md, facts.md, references), `tools/make_kit.py` sources, `tools/scripts/` | `python3 tools/make_guide.py` (`--no-render` offline) |
-| sanna-social | `~/Desktop/Prototypes/2026-10-28-sanna-social-skill/`: `posts/*.html`, `tools/guide/`, kit sources in `tools/` | `python3 tools/make_skill.py` |
-| sanna-docs | `~/Desktop/Prototypes/2026-10-28-sanna-docs/`: `src/*.html`, `kit/kit.src.html`, `tools/skill/` | `python3 build.py && python3 tools/make_skill.py` |
-| sanna-email | this repo: `plugins/sanna-email/skills/sanna-email/` (hand-written) | nothing to build; render one email from `project/` to check |
+| sanna-slides | 5.1 | `python3 scripts/assemble.py study.html --examples`, then `node scripts/render.mjs study.html --strict` |
+| sanna-social | 2.1 | build an example with `python3 scripts/new_post.py` (`--list` names them), then `node scripts/sanna-shoot.mjs post.html --check` |
+| sanna-docs | 2.1 | `python3 scripts/assemble.py examples/komponenter.html -o k.html`, then `node scripts/render.mjs k.html` |
+| sanna-email | 2.0 | render one email from `project/` |
 
-The generated folders (`plugins/sanna-slides|social|docs/skills/…`) are overwritten on every build. Never edit them by hand.
+**The skill folders in this repo are the source.** Edit them here, by hand. (Up to slides 4.3, social 1.2 and docs 1.2, slides, social and docs were generated from prototype projects on the design owner's machine. Those build scripts write the old template-catalogue layout to the old `plugins/sanna-<skill>/` paths. Don't run them against this repo any more.)
 
-The facts (customers, team, prices, approved lines) have one source: `tools/guide/facts.md` in the slide library. sanna-docs reads it from there at build time.
+Fonts: `shared/fonts/` is the canonical copy of Geist and Geist Mono. Each skill keeps its own copy in `assets/fonts/`, because a skill zip must work on its own.
 
-Fonts: `shared/fonts/` is the canonical copy of Geist and Geist Mono; the builds copy it into each skill.
+Facts (customers, team, prices, approved lines, quotes) live in each skill's `references/facts.md`. When a fact changes, change it in every skill that has it: `grep -rn "2 100" plugins/sanna-design-skills/skills`.
+
+## What goes in a skill, and what doesn't
+
+The skills teach a system and leave the composition to Claude. When someone reports output that is off-brand, fix it in this order:
+
+1. **A check** in the render script, if a script can detect it (orange count, text size, zones, overflow).
+2. **A rule** in SKILL.md: one sentence with its why, said once.
+3. **An example**, only if the craft can't be said in words. Each skill keeps at most about eight.
+
+Don't add templates back to fill in. A catalogue of finished layouts makes every deck look the same.
 
 ## Releasing an update
 
-1. Rebuild the skill. Every build runs its checks (SKILL.md under 500 lines, valid front matter, every referenced file exists, no local paths, templates round-trip, renders). Don't ship a build with a failing check.
-2. Bump the version line in the skill (slides: the top entry of `tools/guide/references/changelog.md`).
+1. Make the change and run the skill's checks (see the table above), then `python3 scripts/check.py`: the plugin version, SKILL.md under 500 lines, valid front matter, every path it mentions exists, no local paths. The release action runs `check.py` too and won't publish zips while it fails.
+2. Bump the plugin's `version` in `plugin.json`, and the skill's version line in its SKILL.md (slides: also add a line to `references/changelog.md`). A pull request that changes `plugins/` without a higher plugin version fails its check, because nobody would get the update.
 3. Open a PR and merge it:
    ```sh
-   cd ~/sanna-design-skills && git checkout -b slides-4.4 && git add -A && git commit -m "sanna-slides 4.4: …"
-   git push -u origin slides-4.4 && gh pr create --fill
+   git checkout -b slides-5.1 && git add -A && git commit -m "sanna-slides 5.1: …"
+   git push -u origin slides-5.1 && gh pr create --fill
    ```
    Merging into `main` is the release. Every merge ships to everyone, so the PR is the quality gate.
 4. What happens next, by itself:
    - **Claude Code plugin users** with auto-update get it on their next start; others run `/plugin marketplace update sanna-design-skills`.
    - **`npx skills` users** run `npx skills update`.
-   - **Claude app users:** the *Release skill zips* GitHub Action zips all four skills and publishes them as the latest release whenever a merge changes `plugins/`. Tell the team which skill changed; they delete the old skill and upload the new zip from Releases.
+   - **Claude app users:** the *Release skill zips* GitHub Action zips every skill and publishes them as the latest release whenever a merge changes `plugins/`. Tell the team which skill changed; they delete the old skill and upload the new zip from Releases.
 
    To publish zips by hand (e.g. after a README-only change), run the action from the Actions tab, or `scripts/package.sh --release` locally.
 
 ## Testing a change
 
-The best test is a fresh agent that has only the skill folder: give it a realistic request (in Norwegian), let it follow SKILL.md, and ask for a report of every guess, failed command and file it read. Run it on a smaller model too; unclear instructions show up there first.
+The best test is a fresh agent that has only the skill folder. Give it a realistic request (in Norwegian), let it follow SKILL.md, and ask for a report of every guess, every failed command and every file it read. Run it on a smaller model too, because unclear instructions show up there first. Give two agents the same brief: if their results look alike, the skill is still steering composition too hard.

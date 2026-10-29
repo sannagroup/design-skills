@@ -1,0 +1,33 @@
+# Runs on every pull request that touches the plugin: the static checks, and a guard that the plugin's version moved.
+# Claude Code only offers an update when plugin.json's version changes, so a skill change without a bump never reaches anyone.
+name: Check the plugin
+
+on:
+  pull_request:
+    paths: ['plugins/**', 'scripts/**', '.claude-plugin/**']
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check the skills
+        run: python3 scripts/check.py
+
+      - name: The plugin version moved
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          manifest=plugins/sanna-design-skills/.claude-plugin/plugin.json
+          if git diff --quiet "$BASE" HEAD -- plugins/; then echo "No change under plugins/: no bump needed."; exit 0; fi
+          version() { python3 -c 'import json,sys; print(json.load(sys.stdin).get("version", "0.0.0"))'; }
+          old=$(git show "$BASE:$manifest" 2>/dev/null | version || echo "0.0.0")
+          new=$(version < "$manifest")
+          echo "plugin.json version: $old → $new"
+          if [ "$old" = "$new" ] || [ "$(printf '%s\n%s\n' "$old" "$new" | sort -V | tail -1)" != "$new" ]; then
+            echo "::error file=$manifest::The skills changed but the plugin version did not go up ($old). Bump \"version\" in $manifest, or nobody gets the update."
+            exit 1
+          fi

@@ -9,7 +9,7 @@ Skills that make Claude produce on-brand Sanna work without anyone from design i
 | **sanna-docs** | A4 documents: agreements, proposals, letters, reports. HTML that prints to a perfect PDF. |
 | **sanna-email** | Transactional emails in the Horizon house style (React Email, Resend). |
 
-Install only the ones you need. Once a skill is installed you just ask, for example: *«Lag en LinkedIn-post om at vi har fått 50 nye kunder i oktober»* or *«Make a 10-slide deck for the partner meeting on Thursday»*. Claude picks the skill by itself.
+In Claude Code they come as **one plugin, `sanna-design-skills`**, with all four skills inside. In the Claude app you upload the skills you need, one zip each. Once a skill is installed you just ask, for example: *«Lag en LinkedIn-post om at vi har fått 50 nye kunder i oktober»* or *«Make a 10-slide deck for the partner meeting on Thursday»*. Claude picks the skill by itself.
 
 No GitHub account is needed for any of the ways below.
 
@@ -17,9 +17,9 @@ No GitHub account is needed for any of the ways below.
 
 Paste this into Claude:
 
-> Install the Sanna skills from https://github.com/sannagroup/sanna-design-skills as Claude Code plugins, and turn on auto-update for that marketplace in my settings.
+> Install the Sanna plugin from https://github.com/sannagroup/sanna-design-skills in Claude Code, and turn on auto-update for that marketplace in my settings.
 
-- **In Claude Code** (terminal), Claude installs them for you and you get every update automatically from then on. Restart Claude Code afterwards.
+- **In Claude Code** (terminal), Claude installs the plugin for you and you get every update automatically from then on. Restart Claude Code afterwards.
 - **In the Claude app** (claude.ai or desktop), Claude can't install skills into your account itself. It downloads them and gives you a zip per skill; then do the upload steps below.
 
 ## Claude app: upload the zip
@@ -47,15 +47,21 @@ or Claude Code's plugin system, which can update by itself:
 
 ```text
 /plugin marketplace add sannagroup/sanna-design-skills
-/plugin install sanna-slides@sanna-design-skills
-/plugin install sanna-social@sanna-design-skills
-/plugin install sanna-docs@sanna-design-skills
-/plugin install sanna-email@sanna-design-skills
+/plugin install sanna-design-skills@sanna-design-skills
 ```
 
-Install only the lines you need, then restart Claude Code.
+That one plugin holds all four skills. Restart Claude Code afterwards.
 
-**Turn on auto-update once**, or you won't get new versions: Claude Code switches it off by default for marketplaces that aren't Anthropic's. Run `/plugin`, open **Marketplaces**, select **sanna-design-skills**, choose **Enable auto-update**. From then on every update arrives by itself when Claude Code starts.
+**Had the four separate plugins before?** Remove them first, or Claude sees every skill twice:
+
+```text
+/plugin uninstall sanna-slides@sanna-design-skills
+/plugin uninstall sanna-social@sanna-design-skills
+/plugin uninstall sanna-docs@sanna-design-skills
+/plugin uninstall sanna-email@sanna-design-skills
+```
+
+**Turn on auto-update once**, or you won't get new versions: Claude Code switches it off by default for marketplaces that aren't Anthropic's. Run `/plugin`, open **Marketplaces**, select **sanna-design-skills**, choose **Enable auto-update**. From then on every update arrives by itself when Claude Code starts. To check which version you have, open `/plugin`, then **Installed** (the current one is 2.0.0); to update right away, choose **Update marketplace** in the **Marketplaces** tab.
 
 `npx skills` installs never update by themselves: run `npx skills update` now and then.
 
