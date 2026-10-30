@@ -2,8 +2,10 @@
 /* Sanna posts → PNG, MP4 and PDF. Node 22+, a Chromium browser (CHROME=/path to choose one), ffmpeg for video.
      node scripts/sanna-shoot.mjs post.html                       → post.png (a carousel: post-1.png, post-2.png …), 1080 wide
      node scripts/sanna-shoot.mjs post.html --frames 300,900,1600  → also post-t300.png …: the motion at those moments, for QA
-     node scripts/sanna-shoot.mjs post.html --check                → also post-check.png and a summary: the zones, text under 22 px, the orange count and area
-     node scripts/sanna-shoot.mjs post.html --check --strict       → the same, and exit with an error when a rule is broken
+     node scripts/sanna-shoot.mjs post.html --check                → also post-check.png and a summary. Errors (✗): the orange count and area, text under
+                                                                     22 px, text outside the margin frame, text on a mosaic field, shadows, lit words in a quote.
+                                                                     Hints («consider»): layout findings, never errors
+     node scripts/sanna-shoot.mjs post.html --check --strict       → the same, and exit with an error when an error is found (hints never fail)
      node scripts/sanna-shoot.mjs post.html --video                → also post.mp4: plays once at 30 fps and holds the end (≥ 6 s)
      node scripts/sanna-shoot.mjs post.html --video --join         → a carousel's clips joined into one post.mp4 (LinkedIn takes one video)
      node scripts/sanna-shoot.mjs post.html --pdf                  → a carousel as post.pdf, one frame per page (a LinkedIn document)
@@ -173,11 +175,12 @@ try {
       line("orange", `${o.total}${o.canvas ? ` (${o.css} in CSS/SVG, ${o.canvas} drawn on a canvas)` : ""}${o.pct ? `, ${o.pct} % of the canvas` : ""}${o.total > 1 ? "  ✗ more than one orange thing" : ""}` +
         `${o.big ? "  ✗ a field, not a mark: make it a dot, a line, a word or one cell (under 1.5 %)" : ""}  (photos are not counted: look at them)`);
       line("< 22 px", r.small.length ? `✗ ${r.small.join(" · ")}` : "none");
-      line("zones", r.outside.length ? `✗ ${r.outside.join(" · ")}` : `everything inside ${r.zone}`);
-      if (r.band) line("empty band", `! ${r.band.gap} px between the title (ends y ${r.band.from}) and the content (y ${r.band.to}, ${r.band.h} px tall): move the content up, scale it up, or anchor the title at the bottom`);
-      if (r.glyph && r.glyph.length) line("glyph", `! ${r.glyph.join(", ")} is the subject or the background: glyphs are a drawing's texture (data-texture) or a photo's arrival. Show a photo, a drawing, the product or the number in type on a plain surface`);
-      if (r.seps && r.seps.length) line("separators", `! ${r.seps.length} hairline${r.seps.length > 1 ? "s" : ""} (${r.seps.slice(0, 3).join(", ")}): if space already groups them, take the lines out`);
-      r.lines.forEach(l => line(l.cls, `${l.n} line${l.n > 1 ? "s" : ""}${l.over ? `  ✗ ${l.over}` : ""}  «${l.text}»`));
+      line("frame", r.outside.length ? `✗ text outside ${r.zone}: ${r.outside.join(" · ")}` : `all text inside ${r.zone}`);
+      if (r.mosaic && r.mosaic.length) line("on a field", `✗ ${r.mosaic.join(" · ")}`);
+      if (r.shadow && r.shadow.length) line("shadow", `✗ ${r.shadow.slice(0, 3).join(", ")}: no shadows; only a white card standing on a mosaic gets the kit's soft shadow, by itself`);
+      if (r.lit && r.lit.length) line("lit", `✗ ${r.lit.join(", ")}: lit words close a statement or a title's ink line, never inside a quote or the grey line`);
+      line("lines", r.lines.map(l => `${l.cls} ${l.n}`).join(" · ") || "no headings");
+      (r.hints || []).forEach(h => line("consider", h));
       if (budgets[i]) line("budget", budgets[i]);
       // a stale aria-label: its words (and every number in it) should be on the post
       const lb = await t.ev(`(() => { const p = document.querySelector(".post"), label = p.getAttribute("aria-label") || "";

@@ -192,6 +192,9 @@ def fragment(path):
     if not n:
         die(f"{p} holds no slides: write each one as <section class=\"slide s-name\" data-surface=\"paper|night\" …>.")
     warnings = css_warnings(t, p.name)
+    for attr, v in re.findall(r'data-(tint|mosaic)="([^"]*)"', strip_svg(t)):
+        if v not in ("sand", "peach", "green"):
+            warnings.append(f"{p.name}: data-{attr}=\"{v}\" is not a mosaic tint: sand (calm), peach (people, the one thing that needs you) or green (done, verified).")
     t, used = expand(t, p.parent)
     return f"\n<!-- ═══ {p.name} ═══ -->\n{t}\n", warnings, used
 
@@ -241,16 +244,18 @@ def summary(html, path, extra=()):
         for c in r["scope"]:
             counts[c] = counts.get(c, 0) + 1
     warn += [f"scope class .{c} is used by {k} slides: rename it in one copy's <style> and <section>" for c, k in counts.items() if k > 1]
-    run = 1
+    hints, run = [], 1
     for i in range(1, len(rows)):
         run = run + 1 if rows[i]["surface"] == rows[i - 1]["surface"] else 1
         if run == 4:
-            warn.append(f"slides {i - 2}–{i + 1} are all on {rows[i]['surface']}: change surface at least every three slides")
+            hints.append(f"slides {i - 2}–{i + 1} are all on {rows[i]['surface']}: a change of surface may help the rhythm")
     flagged = [str(i) for i, r in enumerate(rows, 1) if r["example"]]
     if flagged:
         print(f"  «Eksempel» on slide {', '.join(flagged)}: confirm those facts or cut them before the deck is shown outside Sanna.")
     for w in warn:
         print("  ⚠ " + w)
+    for h in hints:
+        print("  · consider: " + h)
     print(f"  {len(warn)} warning{'' if len(warn) == 1 else 's'}")
 
 

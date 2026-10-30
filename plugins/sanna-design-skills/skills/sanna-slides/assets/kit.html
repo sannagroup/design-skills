@@ -10,10 +10,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 /* ─────────────────────────────────────────────────────────────────────────────
-   SANNA DECK KIT v5.1 · tokens, grid, type, motion
-   Grid: 1920 × 1080, 12 columns, 120 margins, 24 gutters (column 118, pitch 142).
-   Column n starts at x = 120 + (n − 1) × 142. Span k is 142k − 24 wide.
-   Rhythm: logo y 64 · title y 184 · content y 448 · content ends ≤ 960 · footer bottom 56.
+   SANNA DECK KIT v6.0 · tokens, grid, type, motion
+   Frame: 1920 × 1080 with 96 px padding on all four sides; text stays inside x 96–1824, y 96–984.
+   Grid: 12 columns inside the frame, 24 gutters (column 122, pitch 146).
+   Column n starts at x = 96 + (n − 1) × 146. Span k is 146k − 24 wide.
+   Chrome: logo at left 96, top 96 · footer at bottom 96, left and right 96. Everything else is composition.
+   Surfaces: Paper and Night, panes of either, and sand, peach or green mosaic fields (sanna.no's glyph landscapes).
+   A white card on a mosaic is the one thing with a soft shadow.
    ───────────────────────────────────────────────────────────────────────────── */
 :root {
   --paper: #FBF8F0; --paper-card: #F3EEE4; --paper-inset: #E9E2D5; --paper-line: #E6DFD2;
@@ -22,6 +25,11 @@
   --milk: #F3ECE0; --milk-body: #CDBFAE; --milk-grey: #8E7F71;
   --orange: #FF4800; --peach: #FCE6DA;
   --green: #9DBE1E; --green-deep: #4F7300; --green-tint: #E9F0BF;   /* done, included, passing (brighter than sanna.no's #9EAB29) */
+  --mz-sand: #E1D8CA; --mz-peach: #FFD1BB; --mz-green: #D9DCB7;      /* each mosaic art's average: the field before its picture loads */
+  /* sanna.no's soft card shadow (0 2px 6px #2f16020f, 0 32px 64px -30px #2f160273) at ×2.2 for the slide: only on a white card on a mosaic */
+  /* The surface's barely-there top light, like sanna.no's buttons: lighter at the top. The flat tokens stay the colour. */
+  --paper-top: #FDFBF6; --paper-bot: #F7F3E9; --night-top: #2E2017; --night-bot: #150D09;
+  --lift: 0 4.4px 13.2px rgb(47 22 2 / .06), 0 70.4px 140.8px -66px rgb(47 22 2 / .45);
   --ease: cubic-bezier(.22, 1, .36, 1);
   --ease-move: cubic-bezier(.65, 0, .35, 1);
   --stagger: 38ms;
@@ -34,28 +42,32 @@ body { font-family: "Geist", system-ui, sans-serif; -webkit-font-smoothing: anti
 .stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 50% 50%;
   transform: translate(-50%, -50%) scale(var(--s, .5)); }
 .slide { position: absolute; inset: 0; overflow: hidden; background: var(--bg); color: var(--fg);
-  opacity: 0; visibility: hidden; transition: opacity .5s var(--ease), visibility 0s linear .5s; }
-.slide.is-active { opacity: 1; visibility: visible; z-index: 2; transition: opacity .5s var(--ease); }
+  opacity: 0; visibility: hidden; transition: opacity .3s var(--ease), visibility 0s linear .3s; }
+.slide.is-active { opacity: 1; visibility: visible; z-index: 2; transition: opacity .3s var(--ease); }
 .slide.is-leaving { opacity: 1; visibility: visible; z-index: 1; transition: none; }
 
-:is(.slide, .pane)[data-surface="paper"] { --bg: var(--paper); --fg: var(--ink); --body: var(--ink-body); --grey: var(--ink-grey);
+:is(.slide, .pane)[data-surface="paper"], .pane[data-mosaic] { --bg: var(--paper); --fg: var(--ink); --body: var(--ink-body); --grey: var(--ink-grey);
   --card: var(--paper-card); --inset: var(--paper-inset); --line: var(--paper-line); --ui: #FFFFFF;
   --ui-edge: rgb(47 22 2 / .1); --bar: rgb(47 22 2 / .065); }
 :is(.slide, .pane)[data-surface="night"] { --bg: var(--night); --fg: var(--milk); --body: var(--milk-body); --grey: var(--milk-grey);
   --card: var(--night-card); --inset: var(--night-inset); --line: var(--night-line); --ui: var(--night-card);
   --ui-edge: rgb(243 236 224 / .1); --bar: rgb(243 236 224 / .14); }
+/* The kit's own barely-there surface gradient on Paper and Night slides and panes (never on mosaic panes, cards or tiles). */
+:is(.slide, .pane)[data-surface="paper"] { background-image: linear-gradient(var(--paper-top), var(--paper-bot)); }
+:is(.slide, .pane)[data-surface="night"] { background-image: linear-gradient(var(--night-top), var(--night-bot)); }
 
 .abs { position: absolute; }
 /* A pane: one side of a split slide in the other surface, full height, edge to edge. It sets its own tokens, so
    whatever it holds (a drawing, a photo, a field, a frame) takes its colours. Covers and closings split at x 1152: 60 % Paper, 40 % Night. */
-.pane { position: absolute; top: 0; bottom: 0; overflow: hidden; background: var(--bg); color: var(--fg); }
+.pane { position: absolute; top: 0; bottom: 0; overflow: hidden; background-color: var(--bg); color: var(--fg); }
 
 /* Chrome: logo alone top-left on the margin; section and page number at the foot, in mono */
 .chrome { position: absolute; inset: 0; pointer-events: none; z-index: 5; color: var(--fg); }
-.chrome .logo { position: absolute; left: 120px; top: 64px; display: flex; gap: 11px; align-items: center; }
-.chrome .foot-l { position: absolute; left: 120px; bottom: 56px; }
-.chrome .foot-r { position: absolute; right: 120px; bottom: 56px; }
+.chrome .logo { position: absolute; left: 96px; top: 96px; display: flex; gap: 11px; align-items: center; }
+.chrome .foot-l { position: absolute; left: 96px; bottom: 96px; }
+.chrome .foot-r { position: absolute; right: 96px; bottom: 96px; }
 .slide[data-photo] .chrome { color: var(--milk); }
+.slide[data-photo] .grey { color: var(--milk-body); }   /* the grey line over a photo stays readable */
 
 /* Type. One family, two weights; size and grey do the hierarchy. */
 .statement { font: 500 104px/1 "Geist"; letter-spacing: -.05em; margin: 0; text-wrap: balance; }
@@ -64,7 +76,7 @@ body { font-family: "Geist", system-ui, sans-serif; -webkit-font-smoothing: anti
 .h3        { font: 500 28px/1.2 "Geist"; letter-spacing: -.022em; margin: 0; }
 .lead      { font: 400 30px/1.4 "Geist"; letter-spacing: -.016em; color: var(--body); margin: 0; text-wrap: pretty; }
 .body      { font: 400 22px/1.5 "Geist"; letter-spacing: -.008em; color: var(--body); margin: 0; text-wrap: pretty; }
-.meta      { font: 400 15px/1.3 "Geist Mono"; letter-spacing: .02em; color: var(--grey); margin: 0; font-variant-numeric: tabular-nums; }
+.meta      { font: 400 16px/1.3 "Geist Mono"; letter-spacing: .02em; color: var(--grey); margin: 0; font-variant-numeric: tabular-nums; }
 .grey { color: var(--grey); }
 .line { display: block; }
 em { font-style: normal; }
@@ -74,8 +86,8 @@ em { font-style: normal; }
    A warm .tile holds an .inset (the sand glyph hills from sanna.no, or a darkened copy on Night) and an optional
    caption; a white .app card (a Sanna screen) floats on the inset. Inside the app: a bar with the bolt, the screen's
    name and a tinted status pill; a two-tone heading; white rows with tinted icon tiles; green duotone checks.
-   UI text 18–20 px, headings 24–26 px. No shadows: hairlines only. */
-.tile { position: absolute; border-radius: 22px; background: var(--card); padding: 12px; display: flex; flex-direction: column; }
+   UI text 20–24 px, headings 30 px (×1.2 sanna.no, so it reads across a room). Radii are concentric. No shadows: hairlines only, except a card on a mosaic (see Mosaic fields). */
+.tile { position: absolute; border-radius: 26px; background: var(--card); padding: 12px; display: flex; flex-direction: column; }
 .inset { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 14px; background: var(--inset); display: grid; place-items: center; }
 .inset > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .inset.wide { background-repeat: repeat-x; background-size: 820px auto; background-position: 0 0; }   /* wide insets: the art at its natural scale, repeated */
@@ -86,47 +98,47 @@ em { font-style: normal; }
 .cap .h4 { font: 500 26px/1.25 "Geist"; letter-spacing: -.03em; color: var(--fg); margin: 0; }
 .cap .body { font-size: 20px; margin-top: 6px; }
 
-.app { position: relative; z-index: 1; background: #FFFFFF; border-radius: 18px; padding: 9px; color: var(--ink); text-align: left;
+.app { position: relative; z-index: 1; background: #FFFFFF; border-radius: 25px; padding: 11px; color: var(--ink); text-align: left;
   box-shadow: 0 0 0 1px rgb(47 22 2 / .07); }
-.app-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 7px 12px 13px; }
-.app-bar .nm { display: flex; align-items: center; gap: 10px; font: 500 17px/1 "Geist"; letter-spacing: -.005em; color: var(--ink-grey); }
-.app-bar .nm .bolt { width: 16px; height: 16px; color: var(--ink); display: inline-flex; }
-.app-body { background: var(--paper); border-radius: 12px; padding: 22px 24px 20px; box-shadow: inset 0 0 0 1px var(--paper-line); }
-.t1, .t2 { font: 500 26px/1.22 "Geist"; letter-spacing: -.025em; margin: 0; }
+.app-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 14px 16px; }
+.app-bar .nm { display: flex; align-items: center; gap: 12px; font: 500 20px/1 "Geist"; letter-spacing: -.005em; color: var(--ink-grey); }
+.app-bar .nm .bolt { width: 19px; height: 19px; color: var(--ink); display: inline-flex; }
+.app-body { background: var(--paper); border-radius: 14px; padding: 26px 28px 24px; box-shadow: inset 0 0 0 1px var(--paper-line); }
+.t1, .t2 { font: 500 30px/1.22 "Geist"; letter-spacing: -.028em; margin: 0; }
 .t1 { color: var(--ink); } .t2 { color: var(--ink-grey); }
-.r { font: 500 20px/1.3 "Geist"; letter-spacing: -.012em; color: var(--ink); margin: 0; }
-.s { font: 400 18px/1.4 "Geist"; letter-spacing: -.004em; color: var(--ink-grey); margin: 0; }
-.xs { font: 400 16px/1.35 "Geist"; color: var(--ink-grey); margin: 0; }
-.sep { height: 1px; background: var(--paper-line); margin: 18px 0; }
+.r { font: 500 24px/1.3 "Geist"; letter-spacing: -.012em; color: var(--ink); margin: 0; }
+.s { font: 400 21px/1.4 "Geist"; letter-spacing: -.004em; color: var(--ink-grey); margin: 0; }
+.xs { font: 400 20px/1.35 "Geist"; color: var(--ink-grey); margin: 0; }
+.sep { height: 1px; background: var(--paper-line); margin: 22px 0; }
 
-.spill { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 13px; border-radius: 99px; white-space: nowrap;
-  font: 500 16px/1 "Geist"; background: var(--green-tint); color: var(--green-deep); }
-.spill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.spill { display: inline-flex; align-items: center; gap: 9px; height: 36px; padding: 0 16px; border-radius: 99px; white-space: nowrap;
+  font: 500 20px/1 "Geist"; background: var(--green-tint); color: var(--green-deep); }
+.spill::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
 .spill.o { background: rgb(255 72 0 / .1); color: #C2430F; }
 .spill.o::before { background: var(--orange); }
 
-.wrow { display: flex; align-items: center; gap: 16px; padding: 13px 16px; background: #FFFFFF; border-radius: 13px; box-shadow: inset 0 0 0 1px var(--paper-line); }
+.wrow { display: flex; align-items: center; gap: 18px; padding: 16px 19px; background: #FFFFFF; border-radius: 15px; box-shadow: inset 0 0 0 1px var(--paper-line); }
 .wrow.flag { background: var(--peach); box-shadow: none; }
-.itile { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; flex: none; }
-.itile svg { width: 19px; height: 19px; }
+.itile { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+.itile svg { width: 23px; height: 23px; }
 .itile.o { background: rgb(255 72 0 / .12); color: #D24F17; }
 .itile.ink { background: var(--ink); color: #FFFFFF; }
 .itile.c { background: var(--paper-card); color: var(--ink-body); }
-.av { width: 44px; height: 44px; border-radius: 50%; background: var(--paper-card); display: grid; place-items: center; flex: none; font: 500 16px/1 "Geist"; color: var(--ink); }
+.av { width: 52px; height: 52px; border-radius: 50%; background: var(--paper-card); display: grid; place-items: center; flex: none; font: 500 20px/1 "Geist"; color: var(--ink); }
 .dcheck, .tickbox { display: inline-flex; flex: none; }
-.dcheck svg { width: 26px; height: 26px; }
-.tickbox svg { width: 26px; height: 26px; }
-.btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 11px; background: var(--ink); color: #FFFFFF; font: 500 17px/1 "Geist"; white-space: nowrap; }
+.dcheck svg { width: 30px; height: 30px; }
+.tickbox svg { width: 30px; height: 30px; }
+.btn { display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 13px; background: var(--ink); color: #FFFFFF; font: 500 20px/1 "Geist"; white-space: nowrap; }
 .mini { background: #FFFFFF; border-radius: 12px; padding: 14px 16px; box-shadow: inset 0 0 0 1px var(--paper-line); }
-.mini .v { font: 500 24px/1.1 "Geist"; letter-spacing: -.03em; color: var(--ink); margin: 8px 0 4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mini .v { font: 500 29px/1.1 "Geist"; letter-spacing: -.03em; color: var(--ink); margin: 8px 0 4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hl { background: rgb(255 105 46 / .18); color: #B83C0B; padding: 1px 5px; border-radius: 5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.qb { width: fit-content; max-width: 86%; margin-left: auto; padding: 14px 18px; border-radius: 16px 16px 5px 16px; background: var(--ink); color: #FFFFFF; font: 400 20px/1.4 "Geist"; letter-spacing: -.01em; }
-.ab { width: fit-content; max-width: 92%; padding: 14px 18px; border-radius: 16px 16px 16px 5px; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--paper-line); font: 400 20px/1.45 "Geist"; letter-spacing: -.01em; color: var(--ink); }
+.qb { width: fit-content; max-width: 86%; margin-left: auto; padding: 14px 18px; border-radius: 16px 16px 5px 16px; background: var(--ink); color: #FFFFFF; font: 400 24px/1.4 "Geist"; letter-spacing: -.01em; }
+.ab { width: fit-content; max-width: 92%; padding: 14px 18px; border-radius: 16px 16px 16px 5px; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--paper-line); font: 400 24px/1.45 "Geist"; letter-spacing: -.01em; color: var(--ink); }
 .conf { display: block; width: 110px; height: 6px; border-radius: 99px; background: var(--paper-inset); overflow: hidden; }
 .conf > i { display: block; height: 100%; width: var(--w); border-radius: 99px; background: var(--green); }
 .conf.low > i { background: var(--orange); }
 .who { display: flex; align-items: center; gap: 14px; }
-.crow { display: flex; align-items: center; gap: 14px; height: 46px; }
+.crow { display: flex; align-items: center; gap: 16px; height: 54px; }
 .krow { display: flex; justify-content: space-between; align-items: baseline; padding: 11px 0; }
 .krow + .krow { box-shadow: inset 0 1px 0 var(--paper-line); }
 .prow { display: grid; grid-template-columns: 270px 170px 140px 200px 1fr; align-items: center; column-gap: 20px; position: relative; }
@@ -147,13 +159,13 @@ em { font-style: normal; }
 .is-on [data-in="rise"] { animation-name: rise; }
 .is-on [data-in="lift"] { animation-name: lift; --dur: .7s; }
 .is-on [data-in="fade"] { animation-name: fade; }
-.is-on [data-in="pop"]  { animation-name: pop; --dur: .5s; }
+.is-on [data-in="pop"]  { animation-name: pop; --dur: .4s; }
 .is-on [data-in="draw"] { animation-name: draw; --dur: 1.1s; transform-origin: var(--origin, left center); }
 .is-on [data-in="grow"] { animation-name: grow; --dur: 1s; transform-origin: center bottom; }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes lift { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes pop  { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes pop  { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: none; } }
 @keyframes draw { from { opacity: 1; transform: scaleX(0); } to { opacity: 1; transform: none; } }
 @keyframes grow { from { opacity: 1; transform: scaleY(0); } to { opacity: 1; transform: none; } }
 
@@ -240,12 +252,12 @@ em { font-style: normal; }
 .tool-row:last-child { box-shadow: none; }
 
 /* People: each portrait in a glyph-framed tile (sanna.no's team cards) */
-.person { position: absolute; top: 448px; width: 260px; padding: 10px; border-radius: 18px; background: var(--card) center/cover; }
+.person { position: absolute; top: 448px; width: 260px; padding: 10px; border-radius: 21px; background: var(--card) center/cover; }
 .person .pic { position: relative; height: 290px; border-radius: 11px; overflow: hidden; background: var(--card); }
 .person .pic img, .person .pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .person .nb { margin-top: 10px; padding: 14px 14px 12px; border-radius: 11px; background: rgb(255 255 255 / .88); }
-.person .n { font: 500 20px/1.25 "Geist"; letter-spacing: -.018em; color: var(--ink); text-wrap: balance; }
-.person .rl { font: 400 16px/1.35 "Geist"; color: var(--ink-grey); margin-top: 3px; text-wrap: balance; }
+.person .n { font: 500 24px/1.25 "Geist"; letter-spacing: -.018em; color: var(--ink); text-wrap: balance; }
+.person .rl { font: 400 20px/1.35 "Geist"; color: var(--ink-grey); margin-top: 3px; text-wrap: balance; }
 
 /* Week strip: five working days, Friday off (the four-day week) */
 .week { display: flex; gap: 10px; }
@@ -253,8 +265,11 @@ em { font-style: normal; }
 .week > span.off { background: transparent; box-shadow: inset 0 0 0 2px var(--orange); color: var(--orange); }
 
 /* Quote beside a portrait */
-.quote { font: 500 54px/1.1 "Geist"; letter-spacing: -.04em; margin: 0; text-wrap: pretty; }
+.quote { font: 500 54px/1.14 "Geist"; letter-spacing: -.032em; margin: 0; text-wrap: pretty; }
 .portrait { position: absolute; border-radius: 18px; overflow: hidden; background: var(--card); }
+/* The opening guillemet hangs outside the quote, so every line's text starts on the column: <span class="hang">«</span>.
+   The « advance is .533 em, less the quote's tracking. */
+.hang { margin-left: -.49em; }
 
 /* Timeline */
 .tl { position: absolute; height: 2px; background: var(--fg); }
@@ -289,6 +304,9 @@ em { font-style: normal; }
 .cframe .cf-front { position: absolute; inset: 0; }
 .cframe .cf-h { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; background: var(--bg); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fg) 55%, transparent); z-index: 2; }
 .cframe .cf-label { position: absolute; left: 0; bottom: calc(100% + 14px); white-space: nowrap; }
+/* A photo on the grid gets a clean edge: a 1 px inset outline, pure black (or white on Night) at 10 % (not full-bleed or pane photos). */
+.cframe > .photo, .portrait, .person .pic { outline: 1px solid rgb(0 0 0 / .1); outline-offset: -1px; }
+:is(.slide, .pane)[data-surface="night"] :is(.cframe > .photo, .portrait, .person .pic) { outline-color: rgb(255 255 255 / .1); }
 
 /* Chart bars stand 8 px above the baseline, so their frosted blur never smears the axis. */
 .chart .plot > i { margin-bottom: 8px; }
@@ -307,7 +325,7 @@ em { font-style: normal; }
 /* Ruled index (an agenda, a spec sheet, a comparison): a hairline across the column, the item under it. */
 .ruled > * { box-shadow: inset 0 1px 0 var(--line); padding-top: 22px; }
 :is(.slide, .pane)[data-surface="night"] .ruled > * { box-shadow: inset 0 1px 0 rgb(243 236 224 / .14); }
-.idx { font: 400 15px/1.3 "Geist Mono"; letter-spacing: .02em; color: var(--grey); font-variant-numeric: tabular-nums; }
+.idx { font: 400 16px/1.3 "Geist Mono"; letter-spacing: .02em; color: var(--grey); font-variant-numeric: tabular-nums; }
 
 /* A figure that lives in its own page (hairline figures): a borderless frame on the grid. */
 .figframe { position: absolute; border: 0; background: transparent; display: block; }
@@ -316,9 +334,13 @@ em { font-style: normal; }
 .kpi   { font: 500 104px/1 "Geist"; letter-spacing: -.05em; margin: 0; }
 /* Tabular figures on every number that counts or lines up: each digit the same width, so a counter never shifts the
    layout while it runs, and figures in rows and columns scan like a table. */
-.kpi, .kpi-s, .display, [data-count], td, th { font-variant-numeric: tabular-nums; }
+td, th, .counting { font-variant-numeric: tabular-nums; }
 .kpi-s { font: 500 64px/1 "Geist"; letter-spacing: -.04em; margin: 0; }
 .display { font: 500 300px/.8 "Geist"; letter-spacing: -.065em; margin: 0; }
+/* At rest a big number sets like a word: proportional figures, so
+   «2 100» reads as one number. While it counts (.counting, set by the engine) it is tabular, so it never shifts. */
+.display, .hero, .kpi, .kpi-s { font-variant-numeric: proportional-nums; }
+.counting { font-variant-numeric: tabular-nums !important; }
 /* The small check tile, for rows and table cells. */
 .mk.sm { width: 32px; height: 32px; border-radius: 9px; }
 .mk.sm svg { width: 18px; height: 18px; }
@@ -344,7 +366,7 @@ em { font-style: normal; }
 .bento .b-plain { background: none; box-shadow: none; padding: 0; border-radius: 0; }
 .bento .b-title { font: 500 100px/.93 "Geist"; letter-spacing: -.052em; margin: 0; text-wrap: balance; }
 .bento .b-sub { font: 400 22px/1.45 "Geist"; letter-spacing: -.01em; color: var(--b-fg2); margin: 22px 0 0; max-width: 640px; text-wrap: pretty; }
-.bento .b-mono { font: 400 15px/1.2 "Geist Mono"; letter-spacing: .02em; color: var(--b-fg3); margin: 0; white-space: nowrap; }
+.bento .b-mono { font: 400 16px/1.2 "Geist Mono"; letter-spacing: .02em; color: var(--b-fg3); margin: 0; white-space: nowrap; }
 .bento .b-ct { font: 500 28px/1.15 "Geist"; letter-spacing: -.024em; margin: 0; text-wrap: balance; }
 .bento .b-cb { font: 400 19px/1.48 "Geist"; color: var(--b-fg2); margin: 8px 0 0; text-wrap: pretty; }
 .bento .b-cap { font: 400 18px/1.3 "Geist"; color: var(--b-fg2); margin: 0; }
@@ -356,15 +378,15 @@ em { font-style: normal; }
 
 /* ── Closings ── */
 /* Closing column. One layout for every closing's text, the statement in columns 1–5, the contact in 1–4:
-   .cl-head    the event line on y 184: what this was, placed where every title starts;
+   .cl-head    the event line on y 216: what this was, placed where every title starts;
    .cl-say     the statement («Takk.»), its bottom 64 px above the contact block;
    .cl-contact a row of contact cells grouped by space: a mono label over the value in .event size.
    The contact block's bottom edge sits on the visual's bottom edge: set --cl-b on the section (default 896, the
    cover statement's baseline line; a frame from y 184 to 896 shares it). */
-.cl-head { position: absolute; left: 120px; top: 184px; width: 544px; margin: 0; }
-.cl-say { position: absolute; left: 120px; width: 686px; bottom: calc(1080px - var(--cl-b, 896px) + 146px); margin: 0; }
+.cl-head { position: absolute; left: 96px; top: 216px; width: 544px; margin: 0; }
+.cl-say { position: absolute; left: 96px; width: 686px; bottom: calc(1080px - var(--cl-b, 896px) + 146px); margin: 0; }
 .slide:not(:has(.cl-contact)) .cl-say { bottom: 184px; }   /* an internal closing with no contact: the statement sits where the cover's does */
-.cl-contact { position: absolute; left: 120px; top: calc(var(--cl-b, 896px) - 82px); display: grid; grid-template-columns: 260px 260px; column-gap: 24px; }
+.cl-contact { position: absolute; left: 96px; top: calc(var(--cl-b, 896px) - 82px); display: grid; grid-template-columns: 260px 260px; column-gap: 24px; }
 .cl-contact > div { height: 82px; padding-top: 20px; }
 .cl-contact .event { color: var(--fg); margin-top: 8px; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .cl-contact [data-icon] { width: 22px; height: 22px; display: block; flex: none; color: var(--fg); }
@@ -424,19 +446,74 @@ em { font-style: normal; }
 
 /* ── Shared pieces ── */
 /* Small pieces that several slides share.
-   .dvh      the divider header (rule 6): the chapter number on y 184 across columns 1–5, no hairline, in
+   .dvh      the divider header: the chapter number on y 216 across columns 1–5, no hairline, in
              ink on Paper and milk on Night. <div class="dvh" data-in="fade" style="--d:100ms"><p class="meta">02</p></div>
    .tag-o    a status tag led by a small orange square: <span class="meta tag-o">Neste steg</span>. It is the slide's
              orange element, so use one at most.
    .online   a presence line in an app bar, led by a green dot: <span class="online">Ingrid er pålogget</span>
    .wrow .tx the text column of a work row takes the free width and may shrink below its content, so the row keeps to its card. */
-.dvh { position: absolute; left: 120px; top: 184px; width: 686px; }
+.dvh { position: absolute; left: 96px; top: 216px; width: 686px; }
 .dvh .meta { color: var(--fg); }
 .tag-o { display: inline-flex; align-items: center; gap: 10px; color: var(--fg); }
 .tag-o::before { content: ""; width: 10px; height: 10px; background: var(--orange); display: block; flex: none; }
-.online { display: inline-flex; align-items: center; gap: 8px; font: 400 16px/1 "Geist"; color: var(--ink-grey); }
-.online::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.online { display: inline-flex; align-items: center; gap: 9px; font: 400 20px/1 "Geist"; color: var(--ink-grey); }
+.online::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
 .wrow .tx { flex: 1; min-width: 0; }
+
+/* ── Mosaic fields ── */
+/* sanna.no's glyph landscapes as a surface, usually in one of these places:
+     <div class="pane" data-mosaic="green" style="left:1152px; right:0"></div>   a split pane; holds one white card, centred, or nothing
+     <div class="mosaic" data-tint="peach" style="left;top;width;height"></div>   the band a white card stands on; it may bleed off the edge
+     <div class="inset" data-tint="sand">                                         a Flate tile's inset, tinted (leave out its <img>)
+     .tcard                                                                       a team card's frame (below)
+   Tints by meaning: sand (default) calm and everyday; peach people, a customer, the one thing that needs you; green done,
+   included, verified, statsautorisert. The engine picks the wide art (w/h > 1.1) or the tall one by the element's shape and
+   sets it as a cover background; the tint's colour sits under it, so a render without sanna.no still reads. A mosaic pane is
+   a Paper surface: whatever it holds takes Paper's colours. Never behind text, never the whole canvas, one field per slide. */
+.mosaic { position: absolute; overflow: hidden; display: grid; place-items: center; }
+.pane[data-mosaic] { display: grid; place-items: center; }
+.mosaic, .pane[data-mosaic], :is(.slide, .pane) .inset[data-tint], .tcard { background: var(--mz, var(--mz-sand)) center / cover no-repeat; }
+[data-tint="peach"], [data-mosaic="peach"] { --mz: var(--mz-peach); }
+[data-tint="green"], [data-mosaic="green"] { --mz: var(--mz-green); }
+
+/* A white card on a mosaic (an app card, a status card, a team card) carries the site's soft shadow: on a busy field a
+   flat card loses its edge. The shadow is its own layer so it can arrive 150 ms after the card has landed. Everywhere else a
+   card stays a fill and a hairline. */
+:is(.mosaic, .pane[data-mosaic], .inset[data-tint]) .app::before, .tc-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--lift); pointer-events: none; }
+.is-on :is(.mosaic, .pane[data-mosaic], .inset[data-tint]) .app::before, .is-on .tc-card::before {
+  animation: fade .9s var(--ease) both; animation-delay: calc(var(--d, 0ms) + 150ms); }
+.still :is(.mosaic, .pane[data-mosaic], .inset[data-tint]) .app::before, .still .tc-card::before { animation: none !important; opacity: 1 !important; }
+
+/* ── Team cards (.tcard) ── */
+/* sanna.no/om-oss's card: a mosaic frame (24 px) → a white card (radius 14, padding 8) → the photo (radius 6), then the
+   name over the role, and the green «Statsautorisert» pill on the right of that row when it applies. Radii are concentric
+   (6 + 8 = 14, 14 + 24 = 38). Frame by meaning: green statsautorisert, peach a customer, sand everyone else.
+     <figure class="tcard" data-tint="green" data-in="rise" style="left:830px; top:350px; width:400px; --d:600ms">
+       <div class="tc-card"><div class="tc-photo" style="height:383px"><img src="https://www.sanna.no/opco/team/hege.webp" alt="Hege"></div>
+         <figcaption class="tc-name"><div><p class="tc-n">Hege</p><p class="tc-r">Regnskap</p></div><span class="spill">Statsautorisert</span></figcaption></div>
+     </figure>
+   It lifts in 24 px on the deck's curve (data-in="rise"); its shadow follows 150 ms later; a row staggers 80 ms. */
+.tcard { position: absolute; margin: 0; padding: 24px; border-radius: 38px; overflow: hidden; }
+.tc-card { position: relative; background: #FFFFFF; border-radius: 14px; padding: 8px; color: var(--ink); }
+.tc-photo { position: relative; height: 383px; border-radius: 6px; overflow: hidden; background: var(--paper-card); }
+.tc-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.tc-photo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; outline: 1px solid rgb(0 0 0 / .1); outline-offset: -1px; pointer-events: none; }
+.tc-name { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 18px 10px 10px; }
+.tc-n, .tc-r { font: 500 28px/1.2 "Geist"; letter-spacing: -.025em; margin: 0; color: var(--ink); white-space: nowrap; }
+.tc-r { color: var(--ink-grey); }
+.tc-name .spill { height: 34px; padding: 0 14px; font-size: 18px; margin-bottom: 2px; }   /* the kit pill, a step smaller, so it fits a 400 px card beside the role */
+
+/* ── Lit words (.lit) ── */
+/* sanna.no's hero move: the closing words of a statement or a title's ink line arrive in ink and turn orange last.
+     <p class="statement">Neste steg: <span class="lit">et møte med regnskapsføreren din.</span></p>
+   It lights at --lit (default: the block's --d + 1.4 s); inside data-words its words light one by one, like <em>. It is the
+   slide's one orange thing: never inside a quote, never in the grey line. ?still shows it lit; reduced motion keeps the
+   colour change, which is not movement. */
+.lit:not(.w) { color: var(--fg); }
+.is-on .lit:not(.w) { animation: lightUp .9s var(--ease) both; animation-delay: var(--lit, calc(var(--d, 0ms) + 1400ms)); }
+.is-on [data-words] .lit:not(.w) { animation: none; }   /* its words light instead (.w.lit) */
+.still .lit:not(.w) { animation: none !important; color: var(--orange); }
 </style>
 </head>
 <body>
@@ -484,7 +561,7 @@ slides.forEach((s, i) => {
   s.append(c);
 });
 
-/* ── Words: split into spans, <em> words light up orange after the line lands ── */
+/* ── Words: split into spans, <em> and .lit words light up orange after the line lands ── */
 document.querySelectorAll("[data-words]").forEach(root => {
   let i = 0; const lit = [];
   const walk = (node, isLit) => [...node.childNodes].forEach(n => {
@@ -499,7 +576,7 @@ document.querySelectorAll("[data-words]").forEach(root => {
         frag.append(w);
       });
       n.replaceWith(frag);
-    } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n, isLit || n.tagName === "EM");
+    } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n, isLit || n.tagName === "EM" || n.classList.contains("lit"));
   });
   walk(root, false);
   const landed = (i - 1) * 38 + 850 + 150;
@@ -535,12 +612,15 @@ class Counter extends Comp {
   reset() {
     this.to = +this.el.dataset.count; this.dur = (+this.el.dataset.dur || 1600) / 1000;
     // reserve the final width so whatever follows the number doesn't slide as digits appear
+    // tabular while it counts, so the digits never shift; proportional again at rest (see .counting)
+    this.el.classList.add("counting");
     Object.assign(this.el.style, { display: "inline-block", textAlign: "right", minWidth: "" });
     this.el.textContent = this.fmt(this.to); this.el.style.minWidth = this.el.offsetWidth + "px";
     this.el.textContent = this.fmt(0);
   }
-  frame(t) { const p = clamp(t / this.dur); this.el.textContent = this.fmt(expoOut(p) * this.to); return p < 1; }
-  final() { this.el.textContent = this.fmt(+this.el.dataset.count); }
+  frame(t) { const p = clamp(t / this.dur); this.el.textContent = this.fmt(expoOut(p) * this.to); if (p >= 1) this.rest(); return p < 1; }
+  final() { this.el.textContent = this.fmt(+this.el.dataset.count); this.rest(); }
+  rest() { this.el.classList.remove("counting"); this.el.style.minWidth = ""; }
 }
 
 class Typer extends Comp {
@@ -651,14 +731,18 @@ class GlyphImage extends GlyphGrid {
   reset() {
     const { ctx, cv } = this;
     ctx.clearRect(0, 0, cv.width, cv.height);
-    if (this.mode === "reveal") { ctx.fillStyle = this.tone.bg; ctx.fillRect(0, 0, cv.width, cv.height); }
+    this.t1 = false;
+    if (this.mode !== "reveal") return;
+    ctx.fillStyle = this.tone.bg; ctx.fillRect(0, 0, cv.width, cv.height);
+    // the glyph portrait is there at t=0 (the frame is never an empty box); the photo resolves out of it from --d
+    if (!STILL) this.ok ? this.drawReveal(.38) : this.ready.then(() => this.ok && !this.t1 && this.drawReveal(.38));
   }
   final() { const f = () => this.mode === "reveal" ? this.ctx.clearRect(0, 0, this.cv.width, this.cv.height) : this.drawArt(1, null, 0);
     this.ok ? f() : this.ready.then(f); }
   frame(t) {
     if (!this.ok) { if (this.mode === "reveal" && t > 0) { this.ctx.clearRect(0, 0, this.cv.width, this.cv.height); return false; } return true; }
     if (REDUCED) { this.final(); return false; }
-    if (this.mode === "reveal") return this.drawReveal(clamp(t / ((+this.el.dataset.dur || 1700) / 1000)));
+    if (this.mode === "reveal") { this.t1 = t > 0; return this.drawReveal(.38 + .62 * clamp(t / ((+this.el.dataset.dur || 1100) / 1000))); }
     // art: builds in over 1.8 s, then rests (no light passes over it)
     this.drawArt(clamp(t / 1.8), null, t);
     return t < 1.8;
@@ -893,6 +977,18 @@ const ICONS = {
   linkedin: `<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="currentColor"/><path fill="var(--bg, #FFF)" d="M6.9 9.6h2.6V18H6.9zM8.2 5.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.2 9.6h2.5v1.15h.04c.35-.66 1.2-1.36 2.47-1.36 2.64 0 3.13 1.74 3.13 4V18h-2.6v-4.06c0-.97-.02-2.22-1.35-2.22-1.36 0-1.57 1.06-1.57 2.15V18h-2.6z"/></svg>`,
 };
 document.querySelectorAll("[data-icon]").forEach(el => (el.innerHTML = ICONS[el.dataset.icon] || ""));
+/* ── Mosaic fields ──────────────────────────────────────────────────────────
+   .mosaic, .pane[data-mosaic], .inset[data-tint] and .tcard get sanna.no's glyph landscape in their tint (sand, peach,
+   green): the wide art when the element is wider than 1.1 : 1, the tall one otherwise, a team card always its frame art.
+   The CSS puts the tint's colour under it, so a missing picture still reads as the field. An inline background wins. */
+const MOSAIC = { sand: ["inset-0", "panel-sand", "frame-3"], peach: ["inset-0-peach", "panel-peach", "frame-0"], green: ["inset-2-green", "panel-green", "frame-1"] };
+document.querySelectorAll(".mosaic, .pane[data-mosaic], .inset[data-tint], .tcard").forEach(el => {
+  if (el.style.backgroundImage) return;
+  const [wide, tall, frame] = MOSAIC[el.dataset.tint || el.dataset.mosaic] || MOSAIC.sand;
+  const file = el.classList.contains("tcard") ? frame : el.offsetWidth / Math.max(1, el.offsetHeight) > 1.1 ? wide : tall;
+  el.style.backgroundImage = `url("https://www.sanna.no/opco/flate/${file}.webp")`;
+});
+
 /* ── Construction frames ─────────────────────────────────────────────────── */
 document.querySelectorAll(".cframe").forEach(f => {
   const w = f.offsetWidth, h = f.offsetHeight, m = 96, r = 18, d = parseFloat(f.style.getPropertyValue("--d")) || 0;

@@ -21,7 +21,19 @@ Every picture loads from www.sanna.no, which sends CORS headers, so glyph render
 
 ## Team portraits
 
-`https://www.sanna.no/opco/team/{name}.webp`, 720 × 792: petter (Daglig leder), truls and hege (Statsautorisert regnskapsfører), tom and martin (Regnskap), andrea and hallvard (Teknologi), konstantin (Teknologi og design), aurora (Forretningsutvikling), camilla.
+`https://www.sanna.no/opco/team/{name}.webp`, 720 × 792:
+
+| Name | Role on a team card | Frame |
+|---|---|---|
+| Petter | Daglig leder | sand |
+| Truls, Hege | Regnskap, with the «Statsautorisert» pill (both are statsautoriserte regnskapsførere) | green |
+| Tom, Martin | Regnskap | sand |
+| Andrea, Hallvard | Teknologi | sand |
+| Konstantin | Teknologi og design | sand |
+| Aurora | Forretningsutvikling | sand |
+| Camilla | (no confirmed role: ask) | sand |
+
+Only Truls and Hege get the green frame and the pill.
 
 The team goes by first name. Write only facts about a person that are in `references/facts.md` or that the person confirmed. Never put a real person's photo under an invented name: for the example accountant (Ingrid Hansen) or a new hire, use initials in an `.av`, a drawing of their desk, or no picture.
 
@@ -30,9 +42,15 @@ The team goes by first name. Write only facts about a person that are in `refere
 - **Duotone portraits** of the quoted customers: `https://www.sanna.no/opco/flate/qs-{karen,mathias,mats,kjetil,peder,engevik,schirmer}.webp`. One tone per slide.
 - **Logos:** `https://www.sanna.no/opco/flate/logos/customers/{audun,feelm,heist,stoud}.svg`, `…/logos/customers/{saro,youwell}.png` and `https://www.sanna.no/opco/flate/logos/{kvist,sensorita}.svg`. Render them in ink, optically the same size, in a calm row or grid held by space, not lines.
 
-## Product art
+## Mosaic art
 
-The glyph insets for Flate tiles: `https://www.sanna.no/opco/flate/inset-0.webp` to `inset-3.webp`, and `panel-peach.webp`, `panel-sand.webp`, `panel-green.webp`.
+The glyph landscapes behind Flate tiles, mosaic panes, bands and team-card frames, at `https://www.sanna.no/opco/flate/{file}.webp`. The kit picks the file from `data-tint` (or `data-mosaic`) and the element's shape, so you rarely name one; the colour is what shows if the picture doesn't load.
+
+| Tint | Means | Wide (w/h > 1.1), 1000 × 700 | Tall, 900 × 1100 | Team-card frame, 700 × 960 | Colour |
+|---|---|---|---|---|---|
+| `sand` | calm, everyday, the default | `inset-0` (also `inset-1`, `inset-2`, `inset-3`) | `panel-sand` | `frame-3` | #E1D8CA |
+| `peach` | people, a customer, the one thing that needs you | `inset-0-peach` | `panel-peach` | `frame-0` | #FFD1BB |
+| `green` | done, included, verified, statsautorisert | `inset-2-green` | `panel-green` | `frame-1` | #D9DCB7 |
 
 ## Drawings
 

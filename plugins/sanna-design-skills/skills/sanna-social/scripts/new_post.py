@@ -20,9 +20,10 @@ A drawing: write <svg data-drawing="receipt-stack" style="left:72px; top:488px; 
 --photo PATH: replaces the first photo of the office or the team (www.sanna.no/opco/foto/…, /opco/team/…) in every option.
 --photo NAME=PATH: replaces every picture whose file name is NAME (dsc04478, qs-kjetil, hege …).
   The photo goes in as a JPEG data: URL, at most 2160 px on the long side, so the page and its downloads work anywhere.
-Every build and every --edit prints the checks: scope classes, the kit's own class names, raw colours, shadows and
-gradients, italics and caps, an empty data-type, URLs and emoji on the post, weekdays that don't match their date,
-and numbers that are not in references/facts.md.
+Every build and every --edit prints the checks. Errors (✗): scope classes, the kit's own class names, raw colours, shadows
+and gradients, two orange things, lit words in a quote, italics, caps and heavy weights, fonts, text under 22 px, an empty
+data-type, URLs and emoji on the post, weekdays that don't match their date. Hints («consider»): layout, never errors.
+Numbers that are not in references/facts.md print as a list to confirm.
 Run it from the folder where the post should go. Standard library only; Pillow or macOS sips resize photos when present.
 """
 import argparse, base64, datetime, html, io, json, pathlib, re, shutil, subprocess, sys, tempfile
@@ -200,8 +201,10 @@ def shadows_with_blur(css):
 # the kit's script gives an element. The post's parts are meant to be used; the rest belong to the page and the engine,
 # and a fragment that reuses one of those names (.bar, .frame, .w …) gets the kit's styles too.
 PARTS = set("ab abs app app-bar app-body av bars body btn cap cframe crow dcheck display drift event facts field grey h2 h3 "
-            "hfig idx inset is-on itile kpi kpi-s krow lead lead-rule line lmark meta mini mk num numcol o-bar pane photo post qb quote "
-            "r rule s scrim-b scrim-t sep spill statement t1 t2 tag tag-o tickbox tile title track unit who wrow xs".split())
+            "hang hfig idx inset is-on itile kpi kpi-s krow lead lead-rule line lit lmark meta mini mk mosaic num numcol o-bar pane photo "
+            "post qb quote r rule s scrim-b scrim-t sep spill statement t1 t2 tag tag-o tc-card tc-name tc-photo tcard tickbox tile "
+            "title track unit who wrow xs".split())
+TINTS = ("sand", "peach", "green")
 _KIT_CLASSES = None
 
 
@@ -225,8 +228,8 @@ def kit_classes():
 
 
 def check(fr, label, scopes_seen, today=None):
-    """Print what this option breaks, and return how many warnings it printed."""
-    warn = []
+    """Print what this option breaks (errors) and what to consider (layout hints); return the number of errors."""
+    warn, hint = [], []
     arts = articles(fr)
     own = re.sub(r"<svg\b[^>]*data-drawing[\s\S]*?</svg>", "", fr)   # placed drawings bring their own scoped CSS
     styles = "\n".join(re.findall(r"<style[^>]*>([\s\S]*?)</style>", own))
@@ -246,7 +249,7 @@ def check(fr, label, scopes_seen, today=None):
     if len({fmt_of(a) for a in arts}) > 1:
         warn.append("the frames of one carousel have different formats: a carousel keeps one format")
     if len(arts) > 5:
-        warn.append(f"{len(arts)} frames: a carousel has 2–5")
+        hint.append(f"{len(arts)} frames: a carousel reads best at 2–5")
     # every rule scoped: outside @keyframes, each selector names one of this option's scope classes
     flat = re.sub(r"@keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}", "", css)
     for sel in re.findall(r"([^{}@]+)\{[^{}]*\}", re.sub(r"@media[^{]*\{", "", flat)):
@@ -272,9 +275,30 @@ def check(fr, label, scopes_seen, today=None):
     if raw or re.search(r"\b(?:rgba?|hsla?|oklch)\(", both):
         warn.append(f"raw colour {' '.join(raw) or 'rgb()/hsl()'}: use the kit's tokens (var(--orange), var(--fg), var(--grey) …)")
     if re.search(r"(?:linear|radial|conic)-gradient", both):
-        warn.append("a gradient: the only gradient is the kit's photo scrim (.scrim-b, .scrim-t)")
+        warn.append("a gradient: a post adds only the kit's photo scrim (.scrim-b, .scrim-t); the surfaces' barely-there top light is the kit's own")
     if shadows_with_blur(both) or "drop-shadow" in both:
-        warn.append("a drop shadow: no shadows; a card is a fill and a 1 px hairline")
+        warn.append("a drop shadow: no shadows; a card is a fill and a 1 px hairline (a white card standing on a mosaic gets the kit's soft shadow by itself)")
+    if "--shadow-mosaic" in both:
+        warn.append("--shadow-mosaic in your CSS: the kit puts the soft shadow under a white card on a mosaic by itself; nowhere else")
+    # mosaic fields: a pane, a band (.mosaic or a tinted inset), a team card's frame. One field per post; tint by meaning.
+    for i, body in enumerate(re.findall(r"<article\b[\s\S]*?</article>", own), 1):
+        where = f"frame {i}: " if len(arts) > 1 else ""
+        fields = 0
+        for tag in re.findall(r"<[a-zA-Z][\w-]*\b[^>]*>", body):
+            at = attrs_of(tag)
+            cls = (at.get("class") or "").split()
+            tint = at.get("data-mosaic") if "data-mosaic" in at else at.get("data-tint")
+            if ("mosaic" in cls or ("pane" in cls and "data-mosaic" in at) or ("inset" in cls and "data-tint" in at)):
+                fields += 1
+            if tint is not None and ("data-mosaic" in at or {"mosaic", "inset", "tcard"} & set(cls)) and tint not in TINTS:
+                warn.append(f'{where}data-{"mosaic" if "data-mosaic" in at else "tint"}="{tint}": a mosaic is sand, peach or green (by meaning: calm, people, done)')
+        if fields > 1:
+            hint.append(f"{where}{fields} mosaic fields: one usually reads stronger")
+        if re.search(r'class="[^"]*\blit\b', body) and re.search(r"<em\b", body):
+            warn.append(f"{where}a lit word and an <em>: two orange things; keep one")
+        if re.search(r'<blockquote\b(?:(?!</blockquote>)[\s\S])*class="[^"]*\blit\b', body) or \
+           re.search(r'class="[^"]*\b(?:grey|quote)\b[^"]*"[^>]*>(?:(?!</(?:span|p|h\d|blockquote)>)[\s\S])*class="[^"]*\blit\b', body):
+            warn.append(f"{where}a lit word inside a quote or the grey line: lit words close a statement or a title's ink line")
     if re.search(r"font-style\s*:\s*(?:italic|oblique)|<i>[^<]|text-transform\s*:\s*uppercase|font-variant(?:-caps)?\s*:\s*[^;]*caps", both + own):
         warn.append("italics or caps: Geist roman only, sentence case")
     if re.search(r"font-weight\s*:\s*(?:[6-9]00|bold)", both):
@@ -316,7 +340,8 @@ def check(fr, label, scopes_seen, today=None):
     new = sorted(n for n in nums if len(n) >= 2 and n not in facts_numbers())
     lines = [f"  {label}: {len(arts)} frame{'s' if len(arts) != 1 else ''}, {fmt_of(arts[0]) if arts else '?'}"
              + (f", .{' .'.join(sorted(scopes))}" if scopes else "")]
-    lines += [f"    ! {w}" for w in dict.fromkeys(warn)]
+    lines += [f"    ✗ {w}" for w in dict.fromkeys(warn)]
+    lines += [f"    · consider: {h}" for h in dict.fromkeys(hint)]
     if new:
         lines.append(f"    ? numbers not in facts.md: {', '.join(new[:12])}{' …' if len(new) > 12 else ''} (from the brief, or on the confirm list)")
     print("\n".join(lines))

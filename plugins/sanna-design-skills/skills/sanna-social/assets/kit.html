@@ -10,7 +10,10 @@
 <style>
 /* ─────────────────────────────────────────────────────────────────────────────
    SANNA SOCIAL KIT · tokens, grid, type, motion for LinkedIn and Instagram posts
-   sanna-social 2.1 · 29 October 2026 (panes for the split bookend, faint glyph texture on drawings and no glyph backgrounds, teardown line weights, facts grouped by space, tabular figures). The Sanna slides kit, re-scaled for a feed: same surfaces, same parts, same motion.
+   sanna-social 3.0 · 30 October 2026 (essence + techniques + free composition; glyph fields allowed; mosaic fields in sand, peach and green; team cards; lit words; a barely-there surface gradient). 2.1: (panes for the split bookend, faint glyph texture on drawings and no glyph backgrounds, teardown line weights, facts grouped by space, tabular figures). The Sanna slides kit, re-scaled for a feed: same surfaces, same parts, same motion.
+   From sanna.no: mosaic fields (.mosaic, a pane's data-mosaic, a tinted inset) in sand, peach or green; the soft shadow
+   under a white card on a mosaic, and nowhere else; team cards in a mosaic frame (.tcard); lit words (.lit); and the
+   Paper and Night surfaces' barely-there top light.
 
    Canvas  portrait 1080 × 1350 (default, 4:5) · square 1080 × 1080 · story 1080 × 1920 · landscape 1200 × 627
            · banner 1584 × 396 (LinkedIn page cover)
@@ -28,32 +31,41 @@
   --milk: #F3ECE0; --milk-body: #CDBFAE; --milk-grey: #8E7F71;
   --orange: #FF4800; --peach: #FCE6DA;
   --green: #9DBE1E; --green-deep: #4F7300; --green-tint: #E9F0BF;
+  --mosaic-sand: #E1D8CA; --mosaic-peach: #FFD1BB; --mosaic-green: #D9DCB7;   /* each mosaic picture's average: the colour under it */
+  --shadow-mosaic: 0 4px 12px rgb(47 22 2 / .06), 0 64px 128px -60px rgb(47 22 2 / .45);   /* sanna.no's card shadow × 2: white cards on a mosaic only */
   --ease: cubic-bezier(.22, 1, .36, 1);
   --ease-move: cubic-bezier(.65, 0, .35, 1);
   --stagger: 38ms;
 }
 
-.post { position: relative; overflow: hidden; width: 1080px; height: 1350px; background: var(--bg); color: var(--fg);
+.post { position: relative; overflow: hidden; width: 1080px; height: 1350px; background-color: var(--bg); background-image: var(--surface-light); color: var(--fg);
   font-family: "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   font-synthesis: none; font-kerning: normal; text-rendering: geometricPrecision; flex: none; }
 .post *, .post *::before, .post *::after { box-sizing: border-box; }
 /* A pane: part of a post in the other surface, edge to edge, with its own tokens: whatever it holds takes its colours.
    The split bookend puts Night on the post's last 40 %: the bottom band on portrait, square and story, the right side on
    landscape. Positions inside it are relative to the pane. */
-.pane { position: absolute; overflow: hidden; background: var(--bg); color: var(--fg); }
+.pane { position: absolute; overflow: hidden; background-color: var(--bg); background-image: var(--surface-light); color: var(--fg); }
 /* Tabular figures on every number that counts or lines up: a counter never shifts the layout while it runs. */
 .post :is([data-count], .num, .display, .kpi, .kpi-s, td, th) { font-variant-numeric: tabular-nums; }
+/* Big numbers at rest set like a word: proportional figures (Geist's tabular one carries ~31 px of air at 300 px), so
+   «2 100» keeps its group space and the trim puts the first digit's ink on the column. Tabular only while they count. */
+.post :is(.display, .kpi, .kpi-s), .post :is(.display, .kpi, .kpi-s) * { font-variant-numeric: proportional-nums; }
+.post .counting { font-variant-numeric: tabular-nums !important; }
 .post[data-format="square"]    { height: 1080px; }
 .post[data-format="story"]     { height: 1920px; }
 .post[data-format="landscape"] { width: 1200px; height: 627px; }
 .post[data-format="banner"]    { width: 1584px; height: 396px; }   /* LinkedIn page cover: keep content right of x 420 (the profile picture sits bottom-left) */
 
+/* The surface's own top light: Paper and Night carry a barely-there vertical gradient of their own colour, lighter at
+   the top, like sanna.no's buttons but quieter. background-color stays the flat token (--bg) for anything that must
+   match the surface. Mosaic fields, cards, tiles and photos stay flat. */
 :is(.post, .pane)[data-surface="paper"] { --bg: var(--paper); --fg: var(--ink); --body: var(--ink-body); --grey: var(--ink-grey);
   --card: var(--paper-card); --inset: var(--paper-inset); --line: var(--paper-line); --rule: rgb(47 22 2 / .16);
-  --ui: #FFFFFF; --bar: rgb(47 22 2 / .065); }
+  --ui: #FFFFFF; --bar: rgb(47 22 2 / .065); --surface-light: linear-gradient(#FDFBF6, #F7F3E9); }
 :is(.post, .pane)[data-surface="night"] { --bg: var(--night); --fg: var(--milk); --body: var(--milk-body); --grey: var(--milk-grey);
   --card: var(--night-card); --inset: var(--night-inset); --line: var(--night-line); --rule: rgb(243 236 224 / .16);
-  --ui: var(--night-card); --bar: rgb(243 236 224 / .14); }
+  --ui: var(--night-card); --bar: rgb(243 236 224 / .14); --surface-light: linear-gradient(#2E2017, #150D09); }
 
 .abs { position: absolute; margin: 0; }
 
@@ -70,16 +82,19 @@
 .statement { font: 500 88px/1 "Geist"; letter-spacing: -.05em; margin: 0; text-wrap: balance; }
 .title     { font: 500 64px/1.04 "Geist"; letter-spacing: -.045em; margin: 0; text-wrap: balance; }
 .h2        { font: 500 48px/1.08 "Geist"; letter-spacing: -.04em; margin: 0; text-wrap: balance; }
-.quote     { font: 500 56px/1.1 "Geist"; letter-spacing: -.04em; margin: 0; text-wrap: pretty; }
+.quote     { font: 500 56px/1.14 "Geist"; letter-spacing: -.032em; margin: 0; text-wrap: pretty; }
 .h3        { font: 500 34px/1.2 "Geist"; letter-spacing: -.028em; margin: 0; text-wrap: balance; }
 .lead      { font: 400 34px/1.38 "Geist"; letter-spacing: -.02em; color: var(--body); margin: 0; text-wrap: pretty; }
 .body      { font: 400 28px/1.45 "Geist"; letter-spacing: -.012em; color: var(--body); margin: 0; text-wrap: pretty; }
 .event     { font: 400 28px/1.35 "Geist"; letter-spacing: -.012em; color: var(--body); margin: 0; }
+/* <span class="hang">«</span> opens a quote: the guillemet hangs in the margin, so the words' left edge stays on the
+   column (« is 0.533 em wide, less the quote's tracking). A span, not text-indent, so data-words keeps working. */
+.hang      { margin-left: -.49em; }
 .meta      { font: 400 22px/1.3 "Geist Mono"; letter-spacing: .01em; color: var(--grey); margin: 0; font-variant-numeric: tabular-nums; }
 /* Numbers: only these sizes. */
 .display   { font: 500 300px/.82 "Geist"; letter-spacing: -.065em; margin: 0; }   /* the engine cancels the first digit's side bearing: the ink starts on the column */
-.kpi       { font: 500 120px/1 "Geist"; letter-spacing: -.05em; margin: 0; }
-.kpi-s     { font: 500 72px/1 "Geist"; letter-spacing: -.04em; margin: 0; }
+.kpi       { font: 500 120px/1 "Geist"; letter-spacing: -.055em; margin: 0; }
+.kpi-s     { font: 500 72px/1 "Geist"; letter-spacing: -.046em; margin: 0; }
 .unit      { font: 500 .32em/1 "Geist"; letter-spacing: -.02em; color: var(--grey); margin-left: .14em; }
 .grey { color: var(--grey); }
 .line { display: block; }
@@ -101,8 +116,9 @@ em { font-style: normal; }
 
 /* ─── Flate tiles: sanna.no's front-page bento at feed scale ─────────────────
    A warm .tile holds an .inset (the glyph hills) and an optional caption; a white .app card (a Sanna screen)
-   floats on the inset. data-fit gives the card equal margins on all four sides. UI text 22–34 px. No shadows. */
-.tile { position: absolute; border-radius: 26px; background: var(--card); padding: 12px; display: flex; flex-direction: column; }
+   floats on the inset. data-fit gives the card equal margins on all four sides. UI text 22–34 px. No shadows, except a
+   card on a tinted inset (data-tint: a mosaic), which gets the soft shadow below. */
+.tile { position: absolute; border-radius: 28px; background: var(--card); padding: 12px; display: flex; flex-direction: column; }
 .inset { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 16px; background: var(--inset); display: grid; place-items: center; }
 .inset > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 :is(.post, .pane)[data-surface="night"] .inset { background: #2B1F17; }
@@ -111,7 +127,7 @@ em { font-style: normal; }
 .cap .h4 { font: 500 30px/1.2 "Geist"; letter-spacing: -.03em; color: var(--fg); margin: 0; }
 .cap .body { font-size: 24px; margin-top: 6px; }
 
-.app { position: relative; z-index: 1; background: #FFFFFF; border-radius: 22px; padding: 10px; color: var(--ink); text-align: left;
+.app { position: relative; z-index: 1; background: #FFFFFF; border-radius: 24px; padding: 10px; color: var(--ink); text-align: left;
   box-shadow: 0 0 0 1px rgb(47 22 2 / .07); }
 .app-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 14px 14px; }
 .app-bar .nm { display: flex; align-items: center; gap: 12px; font: 500 22px/1 "Geist"; letter-spacing: -.005em; color: var(--ink-grey); white-space: nowrap; }
@@ -158,15 +174,61 @@ em { font-style: normal; }
 [data-fit] .app { display: flex; flex-direction: column; }
 [data-fit] .app-body { flex: 1; }
 
+/* ─── Mosaic fields: sanna.no's glyph landscapes as a surface ─────────────────
+   Three places only: a split pane (<div class="pane" data-mosaic="green">), the band a white card stands on
+   (<div class="mosaic" data-tint="peach" style="left; top; width; height">, or a tinted Flate inset, .inset[data-tint]),
+   and a team card's frame (.tcard). Never behind text, never the whole canvas, one field per post (frames don't count).
+   The tint is the meaning: sand calm (the default), peach people or the one thing that needs you, green done/verified.
+   The engine picks the wide or the tall picture by the element's aspect and sets it as a cover background; the colour
+   under it is the picture's average, so a render without www.sanna.no still reads. A field is Paper-family: whatever it
+   holds takes the Paper tokens. Its children are placed relative to it, like a pane's. */
+.mosaic { position: absolute; overflow: hidden; }
+:is(.mosaic, .pane[data-mosaic], .inset[data-tint], .tcard) { background-color: var(--mosaic-sand); background-size: cover; background-position: center;
+  --bg: var(--paper); --fg: var(--ink); --body: var(--ink-body); --grey: var(--ink-grey); --card: var(--paper-card); --inset: var(--paper-inset);
+  --line: var(--paper-line); --rule: rgb(47 22 2 / .16); --ui: #FFFFFF; --bar: rgb(47 22 2 / .065); --surface-light: none; }
+:is(.mosaic, .pane, .inset, .tcard):is([data-tint="peach"], [data-mosaic="peach"]) { background-color: var(--mosaic-peach); }
+:is(.mosaic, .pane, .inset, .tcard):is([data-tint="green"], [data-mosaic="green"]) { background-color: var(--mosaic-green); }
+.pane[data-mosaic] { color: var(--ink); }
+/* A tinted inset outside a tile is a band: straight edges, and it may bleed off the canvas like a photo. */
+:is(.post, .pane) > .inset[data-tint] { position: absolute; border-radius: 0; }
+:is(.mosaic, .pane) > .app { position: absolute; }
+/* A white card on a mosaic (and only there) gets sanna.no's soft shadow at feed scale (the site's values × 2): on a busy
+   field a flat card loses its edge. It is its own layer (::after), so it can arrive 150 ms after the card. */
+:is(.mosaic, .pane[data-mosaic], .inset[data-tint]) > .app::after, .tcard > .tc-card::after { content: ""; position: absolute; inset: 0;
+  border-radius: inherit; pointer-events: none; box-shadow: var(--shadow-mosaic); }
+
+/* Team card (sanna.no/om-oss): a mosaic frame → a white card → the portrait → the name over the role, and an optional
+   green pill. Frame tint: green statsautorisert, peach a customer, sand everyone else. On a mosaic field the field is
+   the frame, so the card stands on it alone. Radii are concentric: frame 36 = card 16 + 20 padding; photo 6 = 16 − 10.
+   <figure class="tcard" data-tint="green" style="left; top; width"><div class="tc-card"><div class="tc-photo"><img …></div>
+     <figcaption class="tc-name"><p>Truls<span>Regnskap</span></p><span class="spill">Statsautorisert</span></figcaption></div></figure> */
+.tcard { position: absolute; margin: 0; padding: 20px; border-radius: 36px; overflow: hidden; }
+:is(.mosaic, .pane[data-mosaic], .inset[data-tint]) > .tcard { padding: 0; border-radius: 16px; overflow: visible; background: none !important; }
+.tc-card { position: relative; background: #FFFFFF; border-radius: 16px; padding: 10px; color: var(--ink); }
+.tc-photo { position: relative; overflow: hidden; border-radius: 6px; aspect-ratio: 10 / 11; background: var(--paper-card); }
+.tc-photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tc-photo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; outline: 1px solid rgb(0 0 0 / .1); outline-offset: -1px; pointer-events: none; }
+.tc-name { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 22px 10px 10px; }
+.tc-name p { margin: 0; font: 500 30px/1.2 "Geist"; letter-spacing: -.025em; color: var(--ink); }
+.tc-name p span { display: block; color: var(--ink-grey); }
+.tc-name .spill { flex: none; }
+
 /* Charts: frosted bars on a track, lifted 8 px off the axis; the latest bar is the orange lead. */
 .bars { position: absolute; display: flex; align-items: flex-end; gap: 14px; box-shadow: inset 0 -2px 0 var(--fg); }
 .bars > i { flex: 1; display: block; margin-bottom: 10px; border-radius: 6px 6px 0 0; background: var(--bar); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 .bars > i.now { background: rgb(255 72 0 / .86); }
 
-/* Photos: 14 px corners on the grid, or full bleed with a Night scrim under the text (the only gradient allowed). */
+/* Photos: 14 px corners on the grid, or full bleed with a Night scrim under the text (the one gradient a post adds; the
+   surfaces' own top light is the kit's). */
 .photo { position: absolute; overflow: hidden; }
 .photo img, .photo canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .photo.r { border-radius: 14px; }
+/* A photo on the grid or in a frame gets a 1 px inset edge, pure black (white on Night) at 10 %: a light picture keeps
+   its corner on Paper. Not on full-bleed or pane photos. */
+.photo.r, .cframe > .photo { outline: 1px solid rgb(0 0 0 / .1); outline-offset: -1px; }
+:is(.post, .pane)[data-surface="night"] :is(.photo.r, .cframe > .photo) { outline-color: rgb(255 255 255 / .1); }
+/* The grey half of a title over a photo is milk-body, not milk-grey: on a bright patch of the picture it would vanish. */
+.post[data-photo] .grey { color: var(--milk-body); }
 .scrim-b { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none;
   background: linear-gradient(180deg, rgb(26 18 13 / 0) 0%, rgb(26 18 13 / .05) 16%, rgb(26 18 13 / .16) 32%, rgb(26 18 13 / .32) 47%, rgb(26 18 13 / .52) 62%, rgb(26 18 13 / .72) 76%, rgb(26 18 13 / .9) 89%, #1A120D 100%); }
 .scrim-t { position: absolute; left: 0; right: 0; top: 0; height: 280px; pointer-events: none;
@@ -202,11 +264,12 @@ em { font-style: normal; }
    <svg class="hfig" viewBox="0 0 400 320" style="left;top;width;height; --d:300ms; --hl-sw:.8; --da:1100ms">
      <g> <g style="--i:0">…</g> <g style="--i:1">…</g> … </g></svg>
    One <g> per part, back to front. Lines take the post's colour at full strength, in the teardowns' three weights:
-   outline (.sil, .hi) 1.6 px, edge 1.1 px, crease (.lo) 1 px on the post. Plates are filled with the surface, so a near
-   part hides what is behind it. --hl-sw is 1.5 px on the post in viewBox units (1.5 × viewBox width ÷ width).
+   outline (.sil, .hi) 1.6, edge 1.1 and crease (.lo) 1 × the base. The base is the drawing's data-stroke (1.5–2 px)
+   ÷ 1.15, about 1.3–1.75 px on the post, so the lines still read at a third of the size. Plates are filled with the
+   surface, so a near part hides what is behind it. --hl-sw is the data-stroke in viewBox units (stroke × viewBox width ÷ width).
    Each part rises 6 units and fades in, 35 ms apart; the one [data-accent] path (orange) fades in last, at --da. */
 .hfig { position: absolute; display: block; overflow: visible; color: var(--fg); --hl-sw: .6; }
-.hfig { --hl-px: calc(var(--hl-sw) * 1px / 1.5); }   /* one post pixel in viewBox units */
+.hfig { --hl-px: calc(var(--hl-sw) * 1px / 1.15); }   /* the base weight in viewBox units: about 2 px on the post, so lines hold at a third of the size */
 .hfig path { fill: var(--bg); stroke: currentColor; stroke-width: calc(var(--hl-px) * 1.1); stroke-linejoin: round; stroke-linecap: round; }
 .hfig .sil, .hfig .hi { stroke-width: calc(var(--hl-px) * 1.6); }
 .hfig .lo { stroke-width: var(--hl-px); }
@@ -223,14 +286,14 @@ em { font-style: normal; }
 .is-on [data-in="rise"] { animation-name: rise; }
 .is-on [data-in="lift"] { animation-name: lift; --dur: .7s; }
 .is-on [data-in="fade"] { animation-name: fade; }
-.is-on [data-in="pop"]  { animation-name: pop; --dur: .5s; }
+.is-on [data-in="pop"]  { animation-name: pop; --dur: .4s; }
 .is-on [data-in="draw"] { animation-name: draw; --dur: 1.1s; transform-origin: var(--origin, left center); }
 .is-on [data-in="grow"] { animation-name: grow; --dur: 1s; transform-origin: center bottom; }
 .is-on [data-in="plate"] { animation-name: plate; }   /* tiles, cards, frames: opaque after the first fifth, so nothing shows through */
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes lift { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes pop  { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes pop  { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: none; } }
 @keyframes draw { from { opacity: 1; transform: scaleX(0); } to { opacity: 1; transform: none; } }
 @keyframes grow { from { opacity: 1; transform: scaleY(0); } to { opacity: 1; transform: none; } }
 @keyframes plate { 0% { opacity: 0; transform: translateY(24px); } 22% { opacity: 1; } 100% { opacity: 1; transform: none; } }
@@ -250,11 +313,23 @@ em { font-style: normal; }
 @keyframes hl-in { from { stroke-opacity: 0; transform: translateY(6px); } to { stroke-opacity: 1; transform: none; } }   /* fills stay solid: no x-ray */
 @keyframes hl-accent { from { opacity: 0; } to { opacity: 1; } }
 
+/* data-in="settle": a white card on a mosaic that is part of the poster: there at t=0, 16 px low, it settles into place;
+   its shadow (the ::after layer) arrives 150 ms after the card starts. */
+[data-in="settle"] { opacity: 1; }
+.is-on [data-in="settle"] { animation-name: settle; }
+@keyframes settle { from { transform: translateY(16px); } to { transform: none; } }
+.is-on :is(:is(.mosaic, .pane[data-mosaic], .inset[data-tint]) > .app, .tcard > .tc-card)::after { animation: fade .6s var(--ease) both; animation-delay: calc(var(--d, 0ms) + 150ms); }
+/* Lit words: <span class="lit"> on the closing words of a statement or a title's ink line, sanna.no's hero move. They
+   arrive in ink and turn orange last: inside data-words when the line has landed (like <em>), elsewhere at --lit (1600). */
+.is-on .lit:not([data-words] .lit, use) { animation: lightUp .9s var(--ease) both; animation-delay: var(--lit, 1600ms); }
+
 .reduced .is-on [data-in], .reduced .is-on [data-words] .w { animation-name: fade !important; }
+.reduced .is-on [data-in="settle"] { animation-name: none !important; }
 .reduced .is-on [data-words] .w.lit { animation-name: fade, lightUp !important; }
 .reduced .is-on .drift { animation: none !important; }
 .still [data-in], .still [data-words] .w, .still .drift, .still .hfig * { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
-.still [data-words] .w.lit { color: var(--orange); }
+.still [data-words] .w.lit, .still .lit:not(use) { color: var(--orange); }
+.still .lit, .still :is(.mosaic, .pane, .inset, .tcard) *::after { animation: none !important; }
 
 /* ─── v2.1 shared parts (round-1 reports: rebuilt per post, now in the kit) ───────────────────────────────────
    .facts       fact cells grouped by space: a mono label over the value. <div class="facts abs" style="grid-template-columns:…">
@@ -394,12 +469,13 @@ class Counter extends Comp {
     this.to = +this.el.dataset.count;
     // reserve the final width so whatever follows the number doesn't slide as digits appear
     Object.assign(this.el.style, { display: "inline-block", textAlign: "right", minWidth: "" });
+    this.el.classList.add("counting");   // tabular while it counts: the digits don't shift
     this.el.textContent = NB.format(this.to); this.el.style.minWidth = this.el.offsetWidth + "px";
     this.el.textContent = NB.format(0);
   }
   frame(t) { if (this.to < 10) { this.final(); return false; }   // single digits don't count: they just are
-    const p = clamp(t / (this.dur / 1000)); this.el.textContent = NB.format(Math.round(expoOut(p) * this.to)); return p < 1; }
-  final() { this.el.textContent = NB.format(+this.el.dataset.count); }
+    const p = clamp(t / (this.dur / 1000)); if (p >= 1) { this.final(); return false; } this.el.textContent = NB.format(Math.round(expoOut(p) * this.to)); return true; }
+  final() { this.el.classList.remove("counting"); this.el.style.minWidth = ""; this.el.textContent = NB.format(+this.el.dataset.count); }   // at rest: proportional, set like a word
 }
 
 class Typer extends Comp {   // data-type="…", data-speed = ms per character (default 38)
@@ -419,9 +495,9 @@ const TONES = {
            o: [.55, .8, 1].map(p => mix("#1A120D", "#FF4800", p)), g: [.45, .7, .95].map(p => mix("#1A120D", "#B3BF3E", p)) },
   paper: { bg: "#FBF8F0", n: [.12, .2, .3, .45, .64, .88].map(p => mix("#FBF8F0", "#2F1602", p)),
            o: [.4, .65, 1].map(p => mix("#FBF8F0", "#FF4800", p)), g: [.45, .7, 1].map(p => mix("#FBF8F0", "#8F9C22", p)) },
-  whisper: { bg: "#1A120D", n: [.055, .08, .105, .135, .17, .215].map(p => mix("#1A120D", "#F3ECE0", p)),
+  whisper: { bg: "#1A120D", n: [.1, .14, .18, .23, .29, .36].map(p => mix("#1A120D", "#F3ECE0", p)),
            o: [.35, .62, .95].map(p => mix("#1A120D", "#FF4800", p)), g: [.3, .5, .7].map(p => mix("#1A120D", "#B3BF3E", p)) },
-  whisperPaper: { bg: "#FBF8F0", n: [.06, .09, .12, .16, .2, .25].map(p => mix("#FBF8F0", "#2F1602", p)),
+  whisperPaper: { bg: "#FBF8F0", n: [.1, .15, .2, .26, .33, .4].map(p => mix("#FBF8F0", "#2F1602", p)),
            o: [.35, .62, .95].map(p => mix("#FBF8F0", "#FF4800", p)), g: [.3, .5, .7].map(p => mix("#FBF8F0", "#8F9C22", p)) },
 };
 
@@ -478,7 +554,7 @@ class GlyphImage extends GlyphGrid {
   constructor(el) {
     super(el, +el.dataset.cell || 6);
     this.mode = el.dataset.glyph; this.ok = false;
-    this.dur = this.mode === "reveal" ? (+el.dataset.dur || 1700) : 1800;
+    this.dur = this.mode === "reveal" ? (+el.dataset.dur || 1100) : 1800;
     const src = el.dataset.src || (el.querySelector("img") || {}).src;
     const im = new Image(); im.crossOrigin = "anonymous";
     const loaded = new Promise((res, rej) => { im.onload = res; im.onerror = rej; });
@@ -515,12 +591,14 @@ class GlyphImage extends GlyphGrid {
     const { ctx, cv } = this;
     ctx.clearRect(0, 0, cv.width, cv.height);
     if (this.mode === "reveal") { ctx.fillStyle = this.tone.bg; ctx.fillRect(0, 0, cv.width, cv.height); }
+    // the glyph portrait is the poster: there at t=0 (once the picture is in), the photo resolves out of it from --d
+    if (this.mode === "reveal") { if (this.ok) this.drawReveal(.38); else this.ready.then(() => { if (this.ok && !this.t0) this.drawReveal(.38); }); }
   }
   final() { this.ready.then(() => this.mode === "reveal" ? this.ctx.clearRect(0, 0, this.cv.width, this.cv.height) : this.drawArt(1)); }
   frame(t) {
     if (!this.ok) { if (this.mode === "reveal" && t > 0) { this.ctx.clearRect(0, 0, this.cv.width, this.cv.height); return false; } return true; }
     if (REDUCED) { this.final(); return false; }
-    if (this.mode === "reveal") return this.drawReveal(clamp(t / (this.dur / 1000)));
+    if (this.mode === "reveal") return this.drawReveal(.38 + .62 * clamp(t / (this.dur / 1000)));
     this.drawArt(clamp(t / 1.8));
     return t < 1.8;
   }
@@ -547,8 +625,10 @@ class GlyphImage extends GlyphGrid {
   }
 }
 
-/* data-field: a glyph pattern whispering in from one edge, tone-on-tone, then resting. data-pattern picks the shape:
-   rise (halftone density from the right edge, no shape: the default), horizon (a low band along the bottom),
+/* data-field: a glyph pattern, tone-on-tone, there at t=0 in a lighter form (so the thumbnail has it) while its detail
+   settles in from one edge over 2.2 s, then resting. data-pattern picks the shape:
+   rise (halftone density from the right edge, no shape: the default), horizon (a landscape whose ridge runs about a
+   third down its box, densest at the bottom),
    contour (topographic lines on the right), columns (a quiet bar chart rising right), drift (sparse single glyphs).
    Text goes where the pattern is empty. data-tone whisper (Night) or whisperPaper (Paper). */
 const hash2 = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -565,9 +645,9 @@ const PATTERNS = {
     return BAYER[(cy % 8) * 8 + (cx % 8)] + .008 < d ? .18 + .82 * d : 0;
   },
   horizon: (x, y) => {
-    const hy = .76 + .025 * Math.sin(x * 6.3 + 1) + .05 * (fbm(x * 3.1, 4.2) - .5);
-    const depth = clamp((y - hy) / .24);
-    return depth > 0 ? (.1 + .9 * depth) * (.4 + .6 * fbm(x * 12, y * 7)) : 0;
+    const hy = .3 + .06 * Math.sin(x * 6.3 + 1) + .14 * (fbm(x * 3.1, 4.2) - .5);
+    const depth = clamp((y - hy) / .55);
+    return depth > 0 ? (.2 + .8 * depth) * (.5 + .5 * fbm(x * 12, y * 7)) : 0;
   },
   contour: (x, y, k) => {
     const v = vnoise(x * 1.6 * k * .56 + 1.3, y * 1.6 + 7.1) * .8 + vnoise(x * 3.1 + 4, y * 3.1) * .2 + y * .55;
@@ -597,17 +677,18 @@ class Field extends GlyphGrid {
       if (L) this.cells.push(i);
     }
   }
-  reset() { this.ctx.clearRect(0, 0, this.cv.width, this.cv.height); }
+  reset() { this.draw(0); }   // the poster: every cell there, two steps lighter
   final() { this.draw(1); }
   frame(t) { if (REDUCED) { this.final(); return false; } this.draw(clamp(t / 2)); return t < 2.2; }
   draw(p) {
     const { ctx, cv, cols } = this;
     ctx.clearRect(0, 0, cv.width, cv.height);
     for (const i of this.cells) {
-      const a = clamp((p * 1.3 - this.th[i]) / .3);
+      const a = clamp((p * 1.3 - this.th[i]) / .3), cx = i % cols, cy = (i / cols) | 0;
+      if (a < 1) this.put(LEVELS[Math.max(1, this.lv[i] - 2)], Math.max(0, this.ci[i] - 2), cx, cy);
       if (a <= 0) continue;
       if (a < 1) ctx.globalAlpha = a;
-      this.put(LEVELS[this.lv[i]], this.ci[i], i % cols, (i / cols) | 0);
+      this.put(LEVELS[this.lv[i]], this.ci[i], cx, cy);
       if (a < 1) ctx.globalAlpha = 1;
     }
   }
@@ -654,7 +735,7 @@ function buildFrame(f) {
     (f.dataset.label ? `<span class="cf-label meta" data-in="fade" style="--d:${d + 100}ms">${f.dataset.label}</span>` : ""));
 }
 
-/* ── Words: split into spans; <em> words light up orange after the line lands ── */
+/* ── Words: split into spans; <em> words and a <span class="lit"> light up orange after the line lands ── */
 function splitWords(root) {
   let i = 0; const lit = [];
   const walk = (node, isLit) => [...node.childNodes].forEach(n => {
@@ -669,7 +750,7 @@ function splitWords(root) {
         frag.append(w);
       });
       n.replaceWith(frag);
-    } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n, isLit || n.tagName === "EM");
+    } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n, isLit || n.tagName === "EM" || n.classList.contains("lit"));
   });
   walk(root, false);
   // long lines (quotes) keep the whole arrival under about 0.8 s: the stagger shrinks with the word count
@@ -903,6 +984,23 @@ function trimNumbers(post) {
   });
 }
 
+/* ── Mosaic fields: the tint's picture from www.sanna.no, wide or tall by the element's own aspect ─────────────
+   .mosaic and .inset[data-tint] take data-tint, a pane data-mosaic; sand, peach or green (anything else is sand).
+   A team card gets its tint's frame, unless it stands on a field (then the field is its frame). The picture is a CSS
+   background set inline, so wire() loads it before the post is ready and the downloads inline it like any picture.
+   An element that already has a background-image in its style keeps it (another sand inset: inset-1…3). */
+const FLATE = "https://www.sanna.no/opco/flate/";
+const MOSAIC_ART = { sand: ["inset-0", "panel-sand", "frame-3"], peach: ["inset-0-peach", "panel-peach", "frame-0"], green: ["inset-2-green", "panel-green", "frame-1"] };
+const FIELD = ".mosaic, .pane[data-mosaic], .inset[data-tint]";
+function mosaic(el) {
+  if (el.style.backgroundImage) return;
+  const card = el.matches(".tcard");
+  if (card && el.parentElement && el.parentElement.closest(FIELD)) return;
+  const art = MOSAIC_ART[el.dataset.mosaic || el.dataset.tint] || MOSAIC_ART.sand;
+  const file = card ? art[2] : el.offsetWidth / Math.max(1, el.offsetHeight) > 1.1 ? art[0] : art[1];
+  el.style.backgroundImage = `url("${FLATE}${file}.webp")`;
+}
+
 /* ── Wire a post ────────────────────────────────────────────────────────── */
 /* data-texture on a drawing fills its solids with sanna.no's glyph cells (▢ ▤ ▣ ■), tone on tone, the way an engraving
    shades a surface: the glyphs become the drawing's material, not a background. Hairlines texture their silhouettes;
@@ -952,6 +1050,7 @@ function wire(post) {
   post.querySelectorAll("[data-sanna]").forEach(el => (el.innerHTML = sannaLogo(+el.dataset.sanna || 30)));
   post.querySelectorAll("[data-icon]").forEach(el => (el.innerHTML = ICONS[el.dataset.icon] || ""));
   post.querySelectorAll("[data-words]").forEach(splitWords);
+  post.querySelectorAll(FIELD + ", .tcard").forEach(mosaic);
   post.querySelectorAll(".cframe").forEach(buildFrame);
   post.querySelectorAll("[data-gfig]").forEach(buildGfig);
   post.querySelectorAll("svg[data-texture]").forEach(texture);
@@ -1028,14 +1127,17 @@ const SannaKit = {
    a pane may bleed off the edge); lines counted for titles, statements and quotes. Orange is counted as things:
    an element (CSS colour, background, border, SVG fill or stroke) counts once with everything inside it, a lit
    <em> once however many words or lines it has, and a canvas with orange cells once. Its area is added up too (fills,
-   lines, canvas pixels; not text) and should stay under 1.5 % of the canvas. Photos are not counted. */
+   lines, canvas pixels; not text) and should stay under 1.5 % of the canvas. Photos are not counted. Mosaic fields
+   (a pane, a band, a team card's frame) are surfaces, not glyph art: the check counts them (one field per post), flags
+   text on a field or a frame outside a white card, a field over the whole canvas, any blurred shadow except the soft one
+   under a white card on a mosaic, and a lit word inside a quote or the grey line. */
 SannaKit.check = post => {
   post.querySelectorAll(":scope > .kit-check").forEach(o => o.remove());
   post.querySelectorAll("[data-check-mark]").forEach(el => { el.style.outline = ""; delete el.dataset.checkMark; });
   const W = post.offsetWidth, H = post.offsetHeight, fmt = post.dataset.format || "portrait", pr = post.getBoundingClientRect(), k = pr.width / W || 1;
   const Z = {
-    portrait: { m: 72, top: 200, bottom: H - 120, hi: 0, zone: "the margins and y 0–" + (H - 120) },
-    square: { m: 72, top: 200, bottom: H - 120, hi: 0, zone: "the margins and y 0–" + (H - 120) },
+    portrait: { m: 72, top: 200, bottom: H - 72, soft: H - 120, hi: 0, zone: "the 72 px margin frame" },
+    square: { m: 72, top: 200, bottom: H - 72, soft: H - 120, hi: 0, zone: "the 72 px margin frame" },
     story: { m: 72, top: 250, bottom: 1580, hi: 250, zone: "the story's safe zone, y 250–1580" },
     landscape: { m: 60, top: 0, bottom: H - 60, hi: 0, zone: "the 60 px margins" },
     banner: { m: 72, top: 0, bottom: H - 56, hi: 0, left: 420, zone: "x 420 and up (the profile picture covers the corner), y 0–" + (H - 56) },
@@ -1062,8 +1164,9 @@ SannaKit.check = post => {
   const inkBox = el => el.tagName === "svg" ? union([...el.querySelectorAll("path, line, rect, circle, ellipse, polyline, polygon, text")].map(g => g.getBoundingClientRect())) : rel(el.getBoundingClientRect());
   const visible = el => { const cs = getComputedStyle(el); return el.getClientRects().length && cs.visibility !== "hidden" && +cs.opacity !== 0; };
   const OR = "rgb(255, 72, 0)", isOr = c => c === OR || /^rgba\(255, 72, 0, (1|0\.[5-9])/.test(c || "");
-  // what may bleed off the canvas edge: a hairline drawing, a photo that is not in a construction frame, a pane, the scrims (and old glyph fields)
-  const BLEED = "svg.hfig, svg[data-drawing], .photo:not(.cframe > .photo), .field, [data-field], .scrim-b, .scrim-t, .pane";
+  // what may bleed off the canvas edge: a hairline drawing, a photo that is not in a construction frame, a pane, a mosaic
+  // band (a .mosaic, or a tinted inset placed straight on the post), the scrims (and old glyph fields)
+  const BLEED = "svg.hfig, svg[data-drawing], .photo:not(.cframe > .photo), .field, [data-field], .scrim-b, .scrim-t, .pane, .mosaic, :is(.post, .pane) > .inset[data-tint]";
   const seen = c => c && c !== "transparent" && !/^rgba\(.*,\s*0\)$/.test(c);
   const painted = (el, cs) => !/^(svg|IMG|CANVAS)$/.test(el.tagName) && !(el instanceof SVGElement) && (seen(cs.backgroundColor) || cs.backgroundImage !== "none" || cs.boxShadow !== "none" ||
     ["Top", "Right", "Bottom", "Left"].some(s => parseFloat(cs[`border${s}Width`]) > 0 && seen(cs[`border${s}Color`])));
@@ -1073,7 +1176,7 @@ SannaKit.check = post => {
       const c = getComputedStyle(p); if (c.overflowX === "visible" && c.overflowY === "visible") continue;
       const q = rel(p.getBoundingClientRect()); x = Math.max(x, q.x); y = Math.max(y, q.y); r = Math.min(r, q.r); bt = Math.min(bt, q.b); }
     return r > x && bt > y ? { x, y, r, b: bt, w: r - x, h: bt - y } : null; };
-  const counted = [], small = [], outside = [], broken = [], boxes = [];
+  const counted = [], small = [], outside = [], broken = [], boxes = [], hints = [];
   let css = 0, area = 0;
   post.querySelectorAll("*").forEach(el => {
     if (el.closest(".kit-check, .chrome") || !visible(el)) return;
@@ -1088,12 +1191,17 @@ SannaKit.check = post => {
       if (bleed || ownText(el) || pic || box) {
         let b = (box || bleed) && el.tagName !== "svg" ? rel(el.getBoundingClientRect()) : ownText(el) ? textBox(el) : inkBox(el);
         if (!bleed) b = clip(el, b);
-        if (b && b.w > .5 && b.h > .5 && !el.matches(".field, [data-field], .scrim-b, .scrim-t, .pane") && !(b.w >= W - 2 && b.h >= H - 2)) boxes.push({ el, y: Math.max(0, b.y), b: Math.min(H, b.b) });
+        if (b && b.w > .5 && b.h > .5 && !el.matches(".field, [data-field], .scrim-b, .scrim-t, .pane, .mosaic") && !(b.w >= W - 2 && b.h >= H - 2)) boxes.push({ el, y: Math.max(0, b.y), b: Math.min(H, b.b) });
         const tol = ownText(el) && !box ? 1 : 4, num = el.closest(".display, .kpi, .kpi-s");
+        const hang = el.closest(".hang") ? parseFloat(getComputedStyle(el.closest(".hang")).fontSize) * .5 : 0;   // a hanging « may sit in the margin
         if (b && b.w > .5 && b.h > .5 && !(!bleed && (b.w >= W - 2 || b.h >= H - 2))) {
           const off = { l: bleed && b.x <= 1, r: bleed && b.r >= W - 1, t: bleed && b.y <= 1, b: bleed && b.b >= H - 1 };
-          const out = (!off.b && b.b > Z.bottom + tol) || (!off.t && b.y < Z.hi - tol) || (!num && ((!off.l && b.x < m - tol) || (!off.r && b.r > W - m + tol))) || (!bleed && Z.left && b.x < Z.left && b.b > H - 300);
-          if (out) { mark(el, "#ff5a00"); outside.push(`${label(el)} at x ${Math.round(b.x)}–${Math.round(b.r)}, y ${Math.round(b.y)}–${Math.round(b.b)}${bleed ? " (bleed it off the edge, or keep it inside)" : ""}`); }
+          const outAt = bottom => (!off.b && b.b > bottom + tol) || (!off.t && b.y < Z.hi - tol) || (!num && ((!off.l && b.x < m - tol - hang) || (!off.r && b.r > W - m + tol))) || (!bleed && Z.left && b.x < Z.left && b.b > H - 300);
+          const out = outAt(Z.bottom), where = `${label(el)} at x ${Math.round(b.x)}–${Math.round(b.r)}, y ${Math.round(b.y)}–${Math.round(b.b)}`;
+          // text outside the margin frame is an error; a box or picture there, or text below H − 120, is only a hint
+          if (out && ownText(el)) { mark(el, "#ff5a00"); outside.push(where); }
+          else if (out) hints.push(`${where} ends in the margin: bleed it off the edge, or keep it inside`);
+          else if (Z.soft && outAt(Z.soft) && ownText(el)) hints.push(`${where} sits below H − ${H - Z.soft}: the bottom margin breathes better at 120`);
         }
       }
     }
@@ -1105,7 +1213,8 @@ SannaKit.check = post => {
     const hit = (ownText(el) && isOr(cs.color)) || isOr(cs.backgroundColor) || pseudo.length || bd ||
       (parseFloat(cs.outlineWidth) > 0 && isOr(cs.outlineColor) && !el.dataset.checkMark) || fill || stroke;
     if (hit) {   // the orange thing is the outermost element that is orange the same way (a lit word, not its letters)
-      let top = el.closest("[data-accent]") || el.closest("[data-words] em") || el;
+      // a lit <em> or <span class="lit"> is one thing however many words it has: take its outermost lit ancestor
+      let top = el.closest("[data-accent]") || (() => { let t = null; for (let e = el; e && e !== post; e = e.parentElement) if (e.matches(".lit:not(use), [data-words] em")) t = e; return t; })() || el;
       const same = p => { const c = getComputedStyle(p); return isOr(c.color) && isOr(cs.color) || svgShape && (isOr(c.fill) && isOr(cs.fill) || isOr(c.stroke) && isOr(cs.stroke)); };
       while (top.parentElement && top.parentElement !== post && same(top.parentElement)) top = top.parentElement;
       if (!counted.some(c => c.contains(top))) { counted.push(top); css++; }
@@ -1153,7 +1262,7 @@ SannaKit.check = post => {
     [...rg.getClientRects()].forEach(r => { if (r.width > 1 && !tops.some(t => Math.abs(t - r.top) < lh / 2)) tops.push(r.top); });
     const cls = [...el.classList].find(c => /^(statement|title|h2|quote)$/.test(c)), quote = cls === "quote" || el.closest("blockquote") || /^\s*«/.test(el.textContent);
     const over = !quote && tops.length > 3 ? "more than 3 lines: shorten it" : "";
-    if (over) { broken.push("lines"); mark(el, "red"); }
+    if (over) hints.push(`${label(el)} has ${tops.length} lines: shorten it`);
     const t = el.textContent.trim().replace(/\s+/g, " ");
     lines.push({ cls: quote && cls !== "quote" ? cls + " (quote)" : cls, n: tops.length, over, text: t.length > 40 ? t.slice(0, 39) + "…" : t });
   });
@@ -1164,10 +1273,42 @@ SannaKit.check = post => {
   const glyph = [...post.querySelectorAll("[data-gfig], [data-cells], [data-ht], [data-glyph=art], [data-field]")].filter(visible)
     .map(g => g.dataset.gfig ? `a glyph figure (${g.dataset.gfig})` : g.dataset.cells !== undefined ? "a glyph chart" : g.dataset.ht === "numeral" ? "a glyph numeral" : g.dataset.ht || g.dataset.field !== undefined ? "a glyph pattern behind the post" : "a glyph picture");
   // separators: a hairline only where it carries information (inside UI, cards and drawings it is the part's own)
-  const seps = [...post.querySelectorAll("*")].filter(el => visible(el) && !el.closest(".app, .tile, .cframe, svg, .field, .chrome, .kit-check") && !el.matches(".pane") && (() => {
+  const seps = [...post.querySelectorAll("*")].filter(el => visible(el) && !el.closest(".app, .tile, .cframe, .tcard, svg, .field, .chrome, .kit-check") && !el.matches(".pane, .mosaic") && (() => {
     const cs = getComputedStyle(el), thin = sd => { const w = parseFloat(cs["border" + sd + "Width"]); return w > 0 && w <= 2; };
     return el.matches(".rule") || thin("Top") || thin("Bottom") || (/inset/.test(cs.boxShadow) && /0px (-?1|2)px 0px/.test(cs.boxShadow)); })()).map(label);
-  return { format: fmt, zone: Z.zone, orange, small, outside, lines, band, glyph, seps, broken };
+  // mosaic fields: surfaces in three places (a split pane, the band under a white card, a team card's frame). One field
+  // per post (frames don't count), never the whole canvas, and no text on one except inside a white card standing on it.
+  const fields = [...post.querySelectorAll(FIELD)].filter(visible), mosaic = [];
+  if (fields.length > 1) hints.push(`${fields.length} mosaic fields: one usually reads stronger`);
+  fields.forEach(f => { const r = rel(f.getBoundingClientRect()); if (Math.min(r.r, W) - Math.max(r.x, 0) >= W - 2 && Math.min(r.b, H) - Math.max(r.y, 0) >= H - 2) hints.push(`${label(f)} covers the whole canvas: the words need a plain ground`); });
+  const grounds = [...fields, ...[...post.querySelectorAll(".tcard")].filter(t => visible(t) && !(t.parentElement && t.parentElement.closest(FIELD)))]
+    .map(f => ({ f, r: clip(f, rel(f.getBoundingClientRect())) })).filter(g => g.r);
+  const onField = new Set();
+  post.querySelectorAll("*").forEach(el => {
+    if (!ownText(el) || !visible(el) || el.closest(".kit-check, .chrome, .app, .tc-card")) return;
+    const t = textBox(el); if (!t) return;
+    const g = grounds.find(({ r }) => t.x < r.r && t.r > r.x && t.y < r.b && t.b > r.y), who = el.closest("[data-words]") || el;   // a heading once, not word by word
+    if (g && !onField.has(who)) { onField.add(who); mark(who, "red"); mosaic.push(`${label(who)} sits on ${g.f.matches(".tcard") ? "a team card's frame" : "a mosaic field"}: text goes on Paper, Night or inside a white card`); }
+  });
+  if (mosaic.length) broken.push("mosaic");
+  // depth: no shadows, except sanna.no's soft shadow under a white card on a mosaic (the kit draws it, as ::after)
+  const blurred = v => v && v !== "none" && v.split(/,(?![^(]*\))/).some(sh => !/inset/.test(sh) && +((sh.replace(/\([^)]*\)/g, "").match(/-?[\d.]+px/g) || [])[2] || "0").replace("px", "") > 0);
+  const shadow = [];
+  post.querySelectorAll("*").forEach(el => {
+    if (el.closest(".kit-check, .chrome") || !visible(el)) return;
+    const own = getComputedStyle(el), allowed = el.matches(`:is(${FIELD}) > .app, .tcard > .tc-card`);
+    if (blurred(own.boxShadow) || /drop-shadow/.test(own.filter) || (["::before", "::after"].some(p => { const c = getComputedStyle(el, p); return c.content !== "none" && blurred(c.boxShadow) && !(allowed && p === "::after"); })))
+      shadow.push(label(el));
+  });
+  if (shadow.length) broken.push("shadow");
+  // a lit word is the closing words of a statement or a title's ink line: never in a quote, never in the grey line
+  const lit = [...post.querySelectorAll(".lit:not(use)")].filter(l => !l.parentElement.closest(".lit") && l.closest("blockquote, .quote, .grey")).map(label);
+  if (lit.length) broken.push("lit");
+  // layout findings are hints (consider), never errors: the band, glyphs as the subject, separators
+  if (band) hints.push(`${band.gap} px between the title (ends y ${band.from}) and the content (y ${band.to}, ${band.h} px tall): move the content up, scale it up, or anchor the title at the bottom`);
+  if (glyph.length) hints.push(`${glyph.join(", ")}: is the glyph pattern the subject? keep text off it and let it fall off into the surface`);
+  if (seps.length) hints.push(`${seps.length} hairline${seps.length > 1 ? "s" : ""} (${seps.slice(0, 3).join(", ")}): if space already groups them, take the lines out`);
+  return { format: fmt, zone: Z.zone, orange, small, outside, lines, band, glyph, seps, mosaic, shadow, lit, hints, broken };
 };
 if (params.has("check")) addEventListener("load", () => setTimeout(() => document.querySelectorAll(".post").forEach(SannaKit.check), 1500));
 window.SannaKit = SannaKit;

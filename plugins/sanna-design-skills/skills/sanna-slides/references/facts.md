@@ -16,7 +16,7 @@ The single source of truth for a deck. Anything that is not here or in the brief
 | Price, operating company | One fixed monthly price, everything included | The site's example card shows 9 900 kr/mnd. That is an example: flag it unless the brief confirms it. |
 | Included (operating) | Bokføring, lønn og a-melding, MVA, årsoppgjør, your own accountant | Don't add services that are not on this list. |
 | Switching | 1. Meet your new accountant. 2. Give us access; we collect from your previous accountant. 3. We take care of the rest. | |
-| Credentials | Statsautoriserte regnskapsførere on the team | |
+| Credentials | Statsautoriserte regnskapsførere on the team: Truls and Hege | Their team cards take the green frame and the «Statsautorisert» pill |
 | Contact | hei@sanna.co · LinkedIn «sannaregnskap» · Instagram «@sanna.regnskap» | Plain text, never URLs. Instagram is optional, as a third cell. |
 | Derived | Arithmetic on these facts is fine (2 100 ÷ 20 = 105 per person) | Show the sum in the source line. |
 | Don't | Name investors or unannounced rounds; promise response times; claim "we're hiring" unless the brief says so | |

@@ -1,4 +1,4 @@
-<!-- @meta {"shows": "A three-frame carousel: a hook statement with a drawing, a glyph-textured teardown with labels and leaders on the grid, and a close with steps grouped by space and the contact line."} -->
+<!-- @meta {"shows": "A three-frame carousel: a hook statement with a drawing, a glyph-textured teardown with labels and leaders on the grid, and a close on a green mosaic band: the done card standing on it with its soft shadow, the contact in the title's grey line."} -->
 <style>
 /* 1 · Night. Statement on the title line (y 200), columns 1–11. The drawing columns 4–12, its ground on H − 120 (1230); the
    ground slab and the building's silhouette are the poster at t=0, windows and awning draw in from 300, the open door (the one orange) lands at 1600.
@@ -12,15 +12,16 @@
 .p-launch-2 .lb .body { margin-top:6px; white-space:nowrap; }
 .p-launch-2 .lb .ld { position:absolute; top:0; height:1px; margin-left:-632px; background:var(--ink); }
 .p-launch-2 .lb .ld::before { content:""; position:absolute; left:-3px; top:-2.5px; width:6px; height:6px; border-radius:50%; background:var(--ink); }
-/* 3 · Night. Title at 200; three steps from y 488, grouped by space alone (64 px between steps, 8 inside one): no rules.
-   Number on column 1, text from column 3 (x 232, 616 wide). The one orange is the address to write to, the step you take, landing last. */
-.p-launch-3 .steps { left:72px; top:488px; width:936px; display:grid; row-gap:64px; }
-.p-launch-3 .steps > div { position:relative; }
-.p-launch-3 .steps .in { display:flex; }
-.p-launch-3 .steps .kpi-s { width:160px; flex:none; color:var(--grey); }
-.p-launch-3 .steps .body { margin-top:8px; }
-.p-launch-3 .say { left:72px; bottom:120px; }
-.p-launch-3 .say b { font-weight:400; color:var(--orange); }
+/* 3 · Paper. The close is a bookend: a statement pair at 200 (columns 1–12), its grey line carrying the contact. A green mosaic band (green: done) from
+   y 600 bleeds off the bottom and both sides; the done card stands on it 64 px down on columns 1–12 (positions inside
+   the band are the band's own), there at t=0 and settling (data-in="settle"), its soft shadow arriving after it. No orange:
+   the green says done. Four segments for four tasks, the labels under them at the kit's UI sizes. */
+.p-launch-3 .band { left:0; right:0; top:600px; bottom:0; }
+.p-launch-3 .app { left:72px; top:64px; width:936px; }
+.p-launch-3 .hd { margin-top:22px; }
+.p-launch-3 .p-launch-3-seg { display:flex; gap:12px; margin-top:30px; }
+.p-launch-3 .p-launch-3-seg i { flex:1; height:10px; border-radius:99px; background:var(--green); }
+.p-launch-3 .p-launch-3-lbl { display:flex; justify-content:space-between; margin-top:16px; }
 </style>
 <article class="post p-launch-1" data-surface="night" aria-label="Nytt: regnskap for driftsselskaper">
   <h1 class="statement abs" data-words style="left:72px; top:200px; width:856px; --d:100ms">Regnskap for driftsselskaper. <span class="grey line">Fast pris, alt med.</span></h1>
@@ -36,12 +37,17 @@
     <div class="lb" data-in="lift" style="top:931px; --d:1050ms"><i class="ld" style="left:513px; width:97px"></i><div class="tx"><h3 class="h3">Lønn og a-melding</h3><p class="body">Kjørt hver måned.</p></div></div>
     <div class="lb" data-in="lift" style="top:1035px; --d:950ms"><i class="ld" style="left:513px; width:97px"></i><div class="tx"><h3 class="h3">Bokføring</h3><p class="body">Fortløpende, hele året.</p></div></div>
 </article>
-<article class="post p-launch-3" data-surface="night" aria-label="Bytt regnskapsfører i tre steg">
-  <h2 class="title abs" data-words style="left:72px; top:200px; width:856px; --d:100ms">Bytt i tre steg. <span class="grey line">Det meste gjør vi.</span></h2>
-  <div class="abs steps">
-    <div><div class="in" data-in="lift" style="--d:700ms"><p class="kpi-s">1</p><div><h3 class="h3">Møt regnskapsføreren din</h3><p class="body">En samtale om bedriften og hva du trenger.</p></div></div></div>
-    <div><div class="in" data-in="lift" style="--d:775ms"><p class="kpi-s">2</p><div><h3 class="h3">Gi oss tilgang</h3><p class="body">Vi henter alt fra den forrige regnskapsføreren.</p></div></div></div>
-    <div><div class="in" data-in="lift" style="--d:850ms"><p class="kpi-s">3</p><div><h3 class="h3">Vi tar oss av resten</h3><p class="body">Én fast pris og en regnskapsfører som kjenner deg.</p></div></div></div>
+<article class="post p-launch-3" data-surface="paper" aria-label="Vi tar oss av resten. Spør oss gjerne: hei@sanna.co">
+  <h2 class="statement abs" data-words style="left:72px; top:200px; width:936px; --d:100ms">Vi tar oss av resten. <span class="grey line">Spør oss gjerne: hei@sanna.co</span></h2>
+  <div class="mosaic band" data-tint="green">
+    <div class="app" data-in="settle" style="--d:300ms">
+      <div class="app-bar"><span class="nm"><span class="bolt" data-icon="bolt"></span>Status</span><span class="spill" data-in="pop" style="--d:1300ms">Ferdig</span></div>
+      <div class="app-body">
+        <span class="itile ink" data-icon="check"></span>
+        <div class="hd"><p class="t1">Regnskapet er oppdatert.</p><p class="t2">Alt er levert for oktober.</p></div>
+        <div class="p-launch-3-seg"><i data-in="draw" style="--d:700ms"></i><i data-in="draw" style="--d:775ms"></i><i data-in="draw" style="--d:850ms"></i><i data-in="draw" style="--d:925ms"></i></div>
+        <div class="p-launch-3-lbl" data-in="fade" style="--d:1000ms"><p class="s">4 av 4 oppgaver levert</p><p class="s">Oktober</p></div>
+      </div>
+    </div>
   </div>
-  <p class="abs event say" data-in="fade" style="--d:1250ms">Spør oss: <b data-in="fade" style="--d:1600ms">hei@sanna.co</b></p>
 </article>

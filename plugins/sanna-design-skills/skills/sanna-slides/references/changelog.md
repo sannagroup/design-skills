@@ -1,5 +1,28 @@
 # Changelog
 
+## 6.0 · 30 October 2026
+
+The approach changed: from rules and fixed positions to **essence, techniques and free composition**.
+
+- SKILL.md has three layers: a short essence that never breaks (Geist, the tokens, at most one orange thing, real facts and people, no stock, AI imagery or URLs, the text floors, the frame), a toolbox of techniques in the new `references/techniques.md` (type as the image, hairline drawings and teardowns, glyph patterns and fields, mosaic fields, photography, cards, splits, quotes, charts, motion), and principles for composition. The fixed title line, content zones, the 60/40 bookend and most "never" rules are gone.
+- Glyph fields and patterns are now a technique (keep text off them).
+- The frame is 96 px on all four sides: logo at (96, 96), footer at bottom 96. Grid: 12 columns of 122, pitch 146, x = 96 + (n − 1) × 146.
+- The render check fails only on the essence (orange, text floors, text outside the frame or clipped, text on a field or face, fonts, URLs, sources). Layout findings print as «consider» hints.
+- Ideas before layout: 8–10 rough ideas first, drop the obvious one, use at least one thing the library doesn't hand you.
+- Orange is rarer: a slide may have none; lit words at most twice per deck (a hint counts them).
+- Night's top light is stronger: #2E2017 to #150D09.
+- The brief sets the slide count; unknown facts are asked for or left for the presenter to confirm.
+
+Also in 6.0 (built as 5.2, never released):
+
+- Mosaic fields from sanna.no, in three tints with a meaning: sand (calm, the default), peach (people, something that needs you), green (done, verified, statsautorisert). A split's pane may be a mosaic instead of Night, now and then; a white card may stand on a mosaic band. Never behind text, at most one field per slide. The check knows them.
+- Team cards (`.tcard`): sanna.no's white card with portrait, name and role in a mosaic frame; green frame and «Statsautorisert» pill for statsautoriserte regnskapsførere, peach for customers.
+- A second closing, the team closing: «Takk.», the next step lit in orange, contact cells, and the people they'll meet in team cards (`examples/07-closing.html`). New example `08-quote-card.html`: the long quote whole beside a peach team card.
+- Lit words (`.lit`): the closing words of a statement turn orange last, sanna.no's hero move. They count as the slide's one orange thing; never inside a quote or the grey line.
+- A white card on a mosaic gets sanna.no's soft shadow; everywhere else cards stay flat.
+- Paper and Night carry a barely-there vertical gradient, lighter at the top, like sanna.no's buttons.
+- Polish: app-card UI text ×1.2 (20 px floor), big numbers in proportional figures at rest, hanging guillemets, quote leading 1.14, `.meta` 16 px, nested radii, a 1 px edge on photos, larger drawings in panes, source lines under their figure, a 0.3 s cross-fade.
+
 ## 5.1 · 29 October 2026
 
 - Covers and closings are a split, 60 and 40: Paper with the words, a Night `.pane` from x 1152 with one visual centred in it (a drawing, a photo, a photo in a frame). The kit gained `.pane`, which carries its own surface.
