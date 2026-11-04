@@ -6,11 +6,11 @@ How a skill must be built (folder layout, the three tiers, checks): [shared/skil
 
 Everything ships as one Claude Code plugin, `sanna-design-skills`, at `plugins/sanna-design-skills/`. Each skill is a folder under `plugins/sanna-design-skills/skills/`. For the Claude app, each skill is also zipped on its own.
 
-The plugin has one version, in `plugins/sanna-design-skills/.claude-plugin/plugin.json` (now **3.1.0**). Claude Code offers an update only when that version changes, so every change to a skill bumps it: the patch number for a fix, the minor for a new feature or rule, the major when the approach changes. Each skill also keeps its own version line in its SKILL.md, for people reading it. Never put a version in `marketplace.json`.
+The plugin has one version, in `plugins/sanna-design-skills/.claude-plugin/plugin.json` (now **4.0.0**). Claude Code offers an update only when that version changes, so every change to a skill bumps it: the patch number for a fix, the minor for a new feature or rule, the major when the approach changes. Each skill also keeps its own version line in its SKILL.md, for people reading it. Never put a version in `marketplace.json`.
 
 | Skill | Version | Check a change with |
 |---|---|---|
-| sanna-slides | 6.0 | `python3 scripts/assemble.py study.html --examples`, then `node scripts/render.mjs study.html --strict` |
+| sanna-slides | 7.0 | `python3 scripts/assemble.py study.html --slides examples/*.html`, then `node scripts/render.mjs study.html --strict` |
 | sanna-social | 3.0 | build an example with `python3 scripts/new_post.py` (`--list` names them), then `node scripts/sanna-shoot.mjs post.html --check` |
 | sanna-docs | 3.0 | `python3 scripts/assemble.py examples/komponenter.html -o k.html`, then `node scripts/render.mjs k.html` |
 | sanna-email | 2.0 | render one email from `project/` |
@@ -34,7 +34,7 @@ Don't add templates back to fill in. A catalogue of finished layouts makes every
 ## Releasing an update
 
 1. Make the change and run the skill's checks (see the table above), then `python3 scripts/check.py`: the plugin version, SKILL.md under 500 lines, valid front matter, every path it mentions exists, no local paths. The release action runs `check.py` too and won't publish zips while it fails.
-2. Bump the plugin's `version` in `plugin.json`, and the skill's version line in its SKILL.md (slides: also add a line to `references/changelog.md`). A pull request that changes `plugins/` without a higher plugin version fails its check, because nobody would get the update.
+2. Bump the plugin's `version` in `plugin.json`, and the skill's version line in its SKILL.md (slides: also add a line to `shared/slides-changelog.md`). A pull request that changes `plugins/` without a higher plugin version fails its check, because nobody would get the update.
 3. Open a PR and merge it:
    ```sh
    git checkout -b slides-5.1 && git add -A && git commit -m "sanna-slides 5.1: …"

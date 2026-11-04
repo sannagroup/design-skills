@@ -61,7 +61,7 @@ Rules:
   - print clear messages;
   - never leave a browser running.
 - **No local paths** (`/Users/…`, `~/Desktop`, `Prototypes`) and no owner-only assumptions in anything shipped.
-- **No changelog** in SKILL.md: one version line with the date. History goes to `references/changelog.md`, if kept at all.
+- **No changelog** in SKILL.md: one version line with the date. History goes to the repo, not the skill (`shared/slides-changelog.md`).
 
 ## Fonts in the output
 

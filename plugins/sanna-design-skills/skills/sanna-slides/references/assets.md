@@ -1,6 +1,35 @@
-# Assets: pictures and drawings
+# Pictures
 
-Every picture loads from www.sanna.no, which sends CORS headers, so glyph renderers can read the images even from a file opened directly (`file://`). Look at a photo before you use it, and keep faces clear of text. Drawings live in `assets/drawings/` and go in by placeholder.
+Art and drawings live in this skill and go into the deck when a slide names them. Photos and logos load from www.sanna.no. Keep faces clear of cards.
+
+## Art
+
+The same hill and meadow as sanna.no. `<div class="art" data-art="name" style="…">`. Size is in dots; a dot is about 3 px.
+
+| Name | Dots | What it is | Good for |
+|---|---|---|---|
+| `split-desk` | 400 × 450 | The whole hillside with the desk in the middle | The right half of an opening or closing: `data-pos="50% 100%"` |
+| `split-hill` | 400 × 450 | The hill and desk, low, under a big sunset sky | The same |
+| `desk` | 660 × 380 | The desk among rocks and flowers, landscape | The whole width, or a wide tile |
+| `panel-1`, `panel-2`, `panel-3` | 500 × 494 | Tall crops of a tree, a slope, a meadow | A tall picture |
+| `hill` | 800 × 365 | The hill and desk under a big open sky thinning to Paper | The whole width under the words: `data-pos="50% 100%" data-edge="top"` |
+| `horizon` | 660 × 331 | The closer view in an oval, dissolving into Paper | With `data-whole`, on Paper, in a lot of room |
+| `meadow-1` … `meadow-6` | 480 × 360 | Crops of the meadow and slopes, in full colour (`meadow-3`: a small desk among flowers) | Behind a white card |
+| `mono-sand`, `mono-green`, `mono-peach` | 480 × 360 | One Sanna colour each, quiet | When a picture should step back |
+| `qs-engevik`, `qs-schirmer`, `qs-mats`, `qs-karen`, `qs-peder`, `qs-kjetil`, `qs-mathias` | 240 × 300 | The quoted customers in sepia | A quote, about `data-pos="50% 30%"` |
+
+## Drawings
+
+Dotted objects on a clear ground, cut to their ink. Give each a box of its dots × 3 or × 4; it fits inside, whole. No fit? Draw one (`references/drawing.md`).
+
+| Name | Dots | What it shows |
+|---|---|---|
+| `desk-dots` | 196 × 142 | The empty desk with a laptop, and its chair |
+| `receipts` | 183 × 116 | A stack of receipts; the orange stamp is the slide's orange |
+| `tray` | 217 × 155 | A letter tray with three shelves; one orange tab |
+| `calendar` | 179 × 94 | A desk calendar with its days pressed down; the last one has an orange dot |
+| `layers` | 162 × 202 | Four plates over each other; an orange dot on the top one. Label each at its height, about 40 dots apart |
+| `receipt-desk` | 196 × 120 | The desk in sparse ink, for a `.receipt` |
 
 ## Photos
 
@@ -9,73 +38,35 @@ Every picture loads from www.sanna.no, which sends CORS headers, so glyph render
 | File | Shot |
 |---|---|
 | `dsc04478`, `dsc04490` | The team in front of the brick office |
-| `dsc04359` | Two colleagues at a screen |
-| `dsc04348-level` | Open office |
+| `dsc04359`, `dsc04348-level` | Two colleagues at a screen, close; the same, wide |
 | `dsc04400` | Two developers |
-| `dsc05494` | Two colleagues laughing by a window |
-| `dsc04146` | Meeting room |
-| `dsc04234`, `dsc04247`, `dsc04389`, `dsc04381` | Individuals: headset, laptop, phone, sofa |
+| `dsc05494` | Two colleagues laughing at the meeting table |
+| `dsc04146` | Meeting in the wood-panelled room |
+| `dsc04291` | An accountant smiling at the desk |
+| `dsc04234`, `dsc04247`, `dsc04389`, `dsc04381` | Headset; laptop in an armchair; on the phone; on the sofa |
+| `dsc03988`, `dsc04080`, `dsc03595`, `dsc03562`, `dsc03621`, `dsc03520`, `dsc03847`, `dsc03967` | Portraits around the office |
 | `dscf3314` | A desk from above |
-| `dsc04440`, `dsc04433` | Laptop with flowers |
-| `dscf3268`, `dscf3284`, `dscf3356`, `dsc05680` | Portrait format, 1600 × 2400 |
+| `dsc04440`, `dsc04433` | At a laptop in a bright room; by the window |
+| `dscf3268`, `dscf3284`, `dscf3356`, `dsc05680` | Upright, 1600 × 2400. `dsc05680`: the smile in the white Sanna sweater |
 
-## Team portraits
+## Team
 
-`https://www.sanna.no/opco/team/{name}.webp`, 720 × 792:
+`https://www.sanna.no/opco/team/{name}.webp`, 720 × 792. First names only.
 
-| Name | Role on a team card | Frame |
-|---|---|---|
-| Petter | Daglig leder | sand |
-| Truls, Hege | Regnskap, with the «Statsautorisert» pill (both are statsautoriserte regnskapsførere) | green |
-| Tom, Martin | Regnskap | sand |
-| Andrea, Hallvard | Teknologi | sand |
-| Konstantin | Teknologi og design | sand |
-| Aurora | Forretningsutvikling | sand |
-| Camilla | (no confirmed role: ask) | sand |
+| Name | Role |
+|---|---|
+| Petter | Daglig leder |
+| Truls, Hege | Regnskap, with the «Statsautorisert» pill. Only these two. |
+| Tom, Martin, Camilla, Tobias | Regnskap |
+| Andrea, Hallvard | Teknologi |
+| Konstantin | Teknologi og design |
+| Aurora | Forretningsutvikling |
 
-Only Truls and Hege get the green frame and the pill.
+Write only facts about a person that are in `references/facts.md` or that they confirmed. Never put a real photo under an invented name: the example accountant (Ingrid Hansen) gets initials or no picture.
 
-The team goes by first name. Write only facts about a person that are in `references/facts.md` or that the person confirmed. Never put a real person's photo under an invented name: for the example accountant (Ingrid Hansen) or a new hire, use initials in an `.av`, a drawing of their desk, or no picture.
+## Logos
 
-## Customers
-
-- **Duotone portraits** of the quoted customers: `https://www.sanna.no/opco/flate/qs-{karen,mathias,mats,kjetil,peder,engevik,schirmer}.webp`. One tone per slide.
-- **Logos:** `https://www.sanna.no/opco/flate/logos/customers/{audun,feelm,heist,stoud}.svg`, `…/logos/customers/{saro,youwell}.png` and `https://www.sanna.no/opco/flate/logos/{kvist,sensorita}.svg`. Render them in ink, optically the same size, in a calm row or grid held by space, not lines.
-
-## Mosaic art
-
-The glyph landscapes behind Flate tiles, mosaic panes, bands and team-card frames, at `https://www.sanna.no/opco/flate/{file}.webp`. The kit picks the file from `data-tint` (or `data-mosaic`) and the element's shape, so you rarely name one; the colour is what shows if the picture doesn't load.
-
-| Tint | Means | Wide (w/h > 1.1), 1000 × 700 | Tall, 900 × 1100 | Team-card frame, 700 × 960 | Colour |
-|---|---|---|---|---|---|
-| `sand` | calm, everyday, the default | `inset-0` (also `inset-1`, `inset-2`, `inset-3`) | `panel-sand` | `frame-3` | #E1D8CA |
-| `peach` | people, a customer, the one thing that needs you | `inset-0-peach` | `panel-peach` | `frame-0` | #FFD1BB |
-| `green` | done, included, verified, statsautorisert | `inset-2-green` | `panel-green` | `frame-1` | #D9DCB7 |
-
-## Drawings
-
-Drop one in with `<svg data-drawing="name" style="left:…; top:…; width:…; --d:300ms"></svg>` in your slides file (`references/components.md`, *Drawings*). Without a position it takes its own box, listed here. `python3 scripts/assemble.py --list` prints the same index.
-
-*Ink* is where the lines sit inside the box: how far the ink's centre lies from the box's centre (right and down are positive, as a share of the box's width and height) and how much of the box's width it fills. Subtract the offset to centre the ink (`references/components.md`, *Panes*). The hairlines' boxes are all 5 : 4.
-
-| Drawing | Drawn for | What it shows | Its own box | Ink |
-|---|---|---|---|---|
-| `receipt-stack` | Night | A neat stack of receipts in one thin line; the orange stamp on top lands last. | 688, 64, 1112 × 890 | +6 %, −6 %; 70 % wide |
-| `tray-waiting` | Paper | A letter tray with three compartments (waiting for you, with us, done); the slip waiting for you has the orange tab. | 972, 184, 828 × 662 | +1 %, +6 %; 79 % wide |
-| `tray-done` | Night | The same tray with everything filed under done; nothing waits for you. The last slip has the orange tab. | 830, 120, 970 × 776 | +1 %, +6 %; 79 % wide |
-| `calendar-month` | Paper | A desk calendar whose days are pressed down when done; only the last day stands, with an orange ring. | 546, 298, 828 × 662 | 0, +5 %; 82 % wide |
-| `desks-week` | Paper | Five desks, Monday to Friday: four in use, Friday's empty (the four-day week). No accent. | 830, 184, 970 × 776 | +5 %, 0; 83 % wide |
-| `teardown-layers` | Paper | Sanna in four plates: the bank and your systems, automation, your own accountant (peach), you (orange dot). The plates separate. | 830, 184, 970 × 776 | Placed by its own box, with labels |
-| `teardown-app` | Paper | The app card exploded into its layers, up to the one question waiting for you (peach, orange dot). | 830, 184, 970 × 776 | Placed by its own box, with labels |
-| `teardown-receipt` | Paper | One receipt through five stations, left to right; each station lifts what it adds. | 120, 400, 1680 × 560 | Placed by its own box, with labels |
-| `teardown-price` | Paper | What is included, as plates that come together into one block with one price. No orange. | 830, 184, 970 × 776 | Placed by its own box, with labels |
-
-Hairlines (`receipt-stack`, the trays, `calendar-month`, `desks-week`) take the surface's colour and work on both surfaces, whatever they were drawn for. Teardowns use Paper fills, so keep them on Paper.
-
-**Teardown labels** in each drawing's own box (left, top in px; move them with the drawing if you move it):
-- `teardown-layers`, at left 1398, width 402: Du 255 · Din egen regnskapsfører 434 · Automatisering 613 · Banken og systemene dine 792.
-- `teardown-app`, at left 1398, width 402: Det ene du må gjøre 184 · Status 300 · Radene 449 · Sanna-appen 586 · Regnskapet ditt 703.
-- `teardown-receipt`, at top 742, width 260: Fotografert 262 · Lest 546 · Bokført 830 · Avstemt 1114 · Godkjent 1398.
-- `teardown-price`, at left 1398, width 402: Én fast pris 484 · Din egen regnskapsfører 606 · Årsoppgjør 663 · MVA 719 · Lønn og a-melding 775 · Bokføring 831.
-
-No drawing fits? Draw one (`references/drawing.md`).
+`https://www.sanna.no/opco/flate/logos/`:
+- Customers: `customers/{audun,feelm,heist,stoud}.svg`, `customers/{saro,youwell}.png`, `kvist.svg`, `sensorita.svg`
+- Systems: `systems/{tripletex,poweroffice,xledger}.svg`, `systems/finago.png`
+- Credentials: `regnskap-norge.svg`, `finanstilsynet.png`

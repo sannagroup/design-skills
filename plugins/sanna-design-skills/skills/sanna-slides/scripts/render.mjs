@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Sanna deck → PNG per slide (and PDF), with a check of every slide. Node 22+ and a Chromium browser; no packages to install.
      node scripts/render.mjs deck.html                  → deck-01.png … deck-NN.png, 1920 × 1080, the final frame (?still),
-                                                          and under each one what breaks the brand rules (see CHECK below)
+                                                          and under each one what breaks the brand rules (scripts/slide-check.js)
      node scripts/render.mjs deck.html --slides 1,3-5   → only those slides
      node scripts/render.mjs deck.html --pdf            → also deck.pdf, one page per slide (the PNGs are written too)
      node scripts/render.mjs deck.html --scale 2        → PNGs at 3840 × 2160
@@ -105,160 +105,11 @@ const MISSING = `(async () => {
   return [...bad].map(u => decodeURI(u.replace(/^file:\\/\\//, "")));
 })()`;
 
-// ── the check: run in the page on the active slide's final frame. It reads what the browser drew, so it holds for any
-// slide, however it was composed. Two severities: the essence (orange, type, the frame, URLs, text on a field) is an
-// error (⚠, fails --strict); layout (title line, zones, separators, scale, mosaic count, glyphs) is a hint («consider»),
-// because composition is free.
-const CHECK = i => `(() => {
-  const slide = document.querySelectorAll(".stage .slide")[${i} - 1], S = slide.getBoundingClientRect(), k = S.width / 1920;
-  const out = [], tips = [], seen = new Set(), say = (key, msg) => { if (!seen.has(key)) { seen.add(key); out.push(msg); } };
-  const hint = (key, msg) => { if (!seen.has(key)) { seen.add(key); tips.push(msg); } };
-  const box = r => ({ l: (r.left - S.left) / k, t: (r.top - S.top) / k, r: (r.right - S.left) / k, b: (r.bottom - S.top) / k });
-  const shown = el => { for (let e = el; e && e !== slide; e = e.parentElement) { const cs = getComputedStyle(e);
-    if (cs.display === "none" || cs.visibility === "hidden" || +cs.opacity < .05) return false; } return true; };
-  const quiet = el => el.closest(".chrome, defs, symbol, clipPath, mask, pattern, [aria-hidden=true]");
-  const name = el => { const dr = el.closest("[data-drawn]"); if (dr && el !== dr) return "the drawing «" + dr.dataset.drawn + "»";
-    const t = (el.textContent || "").trim().replace(/\\s+/g, " ");
-    return t ? "«" + (t.length > 34 ? t.slice(0, 33) + "…" : t) + "»" : el.tagName.toLowerCase() + (el.getAttribute("class") ? "." + el.getAttribute("class").trim().split(/\\s+/).join(".") : ""); };
-  // orange: pure #FF4800 and the tinted UI oranges (#C2430F, #D24F17, #B83C0B), at any strength that reads as orange
-  const rgba = c => { const m = (c || "").match(/rgba?\\(([^)]+)\\)/); if (!m) return null; const v = m[1].split(/[ ,/]+/).filter(Boolean).map(parseFloat); return { r: v[0], g: v[1], b: v[2], a: v[3] ?? 1 }; };
-  const isOrange = (c, minA = .5) => { const x = rgba(c); return !!x && x.a >= minA && x.r >= 175 && x.g <= 115 && x.b <= 70 && x.r - x.g >= 100; };
-  const hits = [];
-  const els = [...slide.querySelectorAll("*")].filter(el => !el.closest(".chrome, defs, symbol, clipPath, mask, pattern") && shown(el));
-  for (const el of els) {
-    const cs = getComputedStyle(el), r = el.getBoundingClientRect();
-    if (!r.width && !r.height) continue;
-    const ownText = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
-    const svg = el instanceof SVGElement;
-    let o = (ownText && isOrange(cs.color)) || isOrange(cs.backgroundColor, .1) || (cs.boxShadow.match(/rgba?\\([^)]+\\)/g) || []).some(c => isOrange(c)) ||
-      ["Top", "Right", "Bottom", "Left"].some(s => parseFloat(cs["border" + s + "Width"]) > 0 && isOrange(cs["border" + s + "Color"]));
-    if (svg && !o) o = (cs.fill !== "none" && isOrange(cs.fill)) || (cs.stroke !== "none" && parseFloat(cs.strokeWidth) > 0 && isOrange(cs.stroke));
-    if (!svg && !o) for (const p of ["::before", "::after"]) { const ps = getComputedStyle(el, p);
-      if (ps.content !== "none" && (isOrange(ps.backgroundColor, .1) || isOrange(ps.borderTopColor) && parseFloat(ps.borderTopWidth) > 0)) o = true; }
-    // a lit phrase (.lit, or the <em> / .lit words of a data-words line) is one orange thing however many lines it runs to
-    const lit = el.closest(".lit:not(.w)") || (el.matches(".w.lit") ? el.closest("[data-words]") : null);
-    if (o) hits.push({ ...box(r), what: name(lit || el), root: lit });
-  }
-  for (const cv of slide.querySelectorAll("canvas")) {   // glyph fields, rasters and charts draw their orange on a canvas
-    if (!shown(cv) || !cv.width) continue;
-    let d; try { d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data; } catch { continue; }
-    const r = cv.getBoundingClientRect(), sx = r.width / cv.width, sy = r.height / cv.height, step = 3;
-    for (let y = 0; y < cv.height; y += step) for (let x = 0; x < cv.width; x += step) {
-      const j = (y * cv.width + x) * 4;
-      if (d[j + 3] > 120 && d[j] > 200 && d[j + 1] < 125 && d[j + 2] < 70 && d[j] - d[j + 1] > 110) {
-        const l = (r.left - S.left) / k + x * sx, t = (r.top - S.top) / k + y * sy;
-        hits.push({ l, t, r: l + step * sx, b: t + step * sy, what: "orange cells on a " + (cv.parentElement.dataset.field !== undefined ? "glyph field" : "canvas") });
-      }
-    }
-  }
-  // things closer than 40 px are one thing (a pill and its dot, a waffle's last cells, an orange word)
-  const groups = [], lits = new Map();
-  for (const h of hits.splice(0)) {
-    if (!h.root) { hits.push(h); continue; }
-    const m = lits.get(h.root);
-    if (!m) { lits.set(h.root, h); hits.push(h); continue; }
-    m.l = Math.min(m.l, h.l); m.t = Math.min(m.t, h.t); m.r = Math.max(m.r, h.r); m.b = Math.max(m.b, h.b);
-  }
-  for (const h of hits) {
-    const near = groups.filter(g => g.some(x => h.l - 40 < x.r && x.l - 40 < h.r && h.t - 40 < x.b && x.t - 40 < h.b));
-    const g = near.length ? near[0] : (groups.push([]), groups[groups.length - 1]);
-    g.push(h); near.slice(1).forEach(o => { g.push(...o); groups.splice(groups.indexOf(o), 1); });
-  }
-  if (groups.length > 1) say("orange", "orange: " + groups.length + " things, at most one: " + groups.map(g => g[0].what + " at " + Math.round(g[0].l) + "," + Math.round(g[0].t)).join(" · "));
+// ── the check: scripts/slide-check.js runs in the page on the active slide's final frame.
+const CHECK_SRC = fs.readFileSync(new URL("./slide-check.js", import.meta.url), "utf8");
+const CHECK = i => `${CHECK_SRC}\nsannaCheck(${i})`;
 
-  // text: zones, type and words
-  const SCALE = [54, 64, 76, 104, 200, 300];
-  for (const el of els) {
-    if (el instanceof SVGElement && el.tagName !== "text") continue;
-    const nodes = [...el.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim());
-    if (!nodes.length) continue;
-    const cs = getComputedStyle(el), size = parseFloat(cs.fontSize), fam = cs.fontFamily.split(",")[0].replace(/["']/g, "").trim();
-    const rects = nodes.flatMap(n => { const g = document.createRange(); g.selectNodeContents(n); return [...g.getClientRects()]; }).filter(r => r.width > 1);
-    if (!rects.length) continue;
-    const b = rects.map(box).reduce((a, x) => ({ l: Math.min(a.l, x.l), t: Math.min(a.t, x.t), r: Math.max(a.r, x.r), b: Math.max(a.b, x.b) }));
-    const who = name(el), deco = !!quiet(el) || el.matches(".hang");   // a hung guillemet sits outside the column on purpose
-    const nudge = size >= 100 ? size * .06 : 2;              // big type may hang a little left, for optical alignment
-    const vn = size >= 54 ? size * .2 : 2;                   // a glyph's box overhangs a tight line-height
-    if (deco) {}
-    else if (el.closest(".tcard") && (b.l < 96 || b.r > 1824)) {}    // a row of team cards may bleed off the edge
-    else if (b.l < -1 || b.t < -1 || b.r > 1921 || b.b > 1081) say("cut" + who, "cut off: " + who + " runs off the slide");
-    else if (b.l < 96 - nudge || b.r > 1826 || b.t < 96 - vn || b.b > 984 + vn) say("margin" + who, "frame: " + who + " reaches " + [b.l, b.t, b.r, b.b].map(Math.round).join(", ") + ", outside the 96 px frame (x 96–1824, y 96–984)");
-    else if (b.b > 944 && slide.dataset.foot !== "off" && slide.dataset.chrome !== "off") hint("foot" + who, "zone: " + who + " ends at y " + Math.round(b.b) + ", close to the footer");
-    if (+cs.fontWeight > 500) say("w" + who, "type: " + who + " is weight " + cs.fontWeight + " (400 and 500 only)");
-    if (cs.fontStyle !== "normal") say("i" + who, "type: " + who + " is italic");
-    if (cs.textTransform === "uppercase") say("u" + who, "type: " + who + " is set in capitals");
-    if (!/^Geist( Mono)?$/.test(fam)) say("f" + who, "type: " + who + " is in " + fam + " (Geist and Geist Mono only)");
-    const ui = fam !== "Geist Mono" && el.closest(".app, .tile, .person");   // the product is read across a room: UI text 20 px at least
-    if (size < (ui ? 19.5 : 15.5)) say("s" + who, "type: " + who + " is " + Math.round(size * 10) / 10 + " px (" + (ui ? "20 px at least inside an app card or tile" : "16 px at least") + ")");
-    if (!deco && size > 41 && !SCALE.some(s => Math.abs(s - size) < .6)) hint("scale" + who, "type: " + who + " is " + Math.round(size) + " px, off the scale (54, 64, 76, 104, 200, 300)");
-    const words = nodes.map(n => n.textContent).join(" ");
-    if (/https?:\\/\\/|www\\.|\\b[a-z0-9-]+\\.(no|com|io|net|org|app)\\b/i.test(words)) say("url" + who, "url: " + who + " (no URLs on slides; contact is hei@sanna.co and LinkedIn as text)");
-    if (/\\b(XX+|Lorem|ipsum|TODO|TBD)\\b|\\[[^\\]]*\\]/.test(words)) say("ph" + who, "placeholder: " + who);
-  }
-  // the length of titles and statements
-  for (const t of slide.querySelectorAll(".title, .statement")) {
-    if (!shown(t)) continue;
-    const r = box(t.getBoundingClientRect()), lh = parseFloat(getComputedStyle(t).lineHeight), lines = Math.round((r.b - r.t) / lh);
-    if (lines > 3) hint("tl", "title: " + lines + " lines: shorter copy usually reads better");
-  }
-  // text that its own box clips
-  for (const el of els) {
-    if (el instanceof SVGElement) continue;
-    const cs = getComputedStyle(el);
-    if (!/hidden|clip/.test(cs.overflow) || !el.textContent.trim() || el.querySelector("canvas, img")) continue;
-    if (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2) say("clip" + name(el), "overflow: " + name(el) + " holds more than it shows");
-  }
-  // glyphs are texture and transition, never the subject
-  for (const g of slide.querySelectorAll("[data-gfig], [data-cells]:not([data-cells=waffle]), [data-ht=numeral], [data-glyph=art]"))
-    if (shown(g)) hint("glyph", "glyph: " + (g.dataset.gfig ? "a glyph figure (" + g.dataset.gfig + ")" : g.dataset.cells !== undefined ? "a glyph chart" : g.dataset.ht ? "a glyph numeral" : "a glyph picture") + " is the subject: glyphs are texture and transition. Show a photo, a drawing, the product or the number itself");
-  // separators: a hairline only where it carries information (a table's rows, a chart's axis, the UI's own lines)
-  const lines = els.filter(el => { if (el.closest(".app, .tile, .chart, table, .cframe, svg, .field, .tcard")) return false;
-    const cs = getComputedStyle(el), thin = s => { const w = parseFloat(cs["border" + s + "Width"]); return w > 0 && w <= 2; };
-    return thin("Top") || thin("Bottom") || /inset/.test(cs.boxShadow) && /0px (-?1|2)px 0px/.test(cs.boxShadow); });
-  if (lines.length) hint("sep", "separators: " + lines.length + " hairline" + (lines.length > 1 ? "s" : "") + " (" + lines.slice(0, 3).map(name).join(", ") + "): if space already groups them, take the lines out");
-  // mosaic fields are surfaces in three places: a split pane, the band under a white card, a team card's frame. They are not
-  // glyph wallpaper (the glyph checks above leave them alone), but text never sits on one, and a slide has one at most.
-  const FIELD = ".mosaic, .pane[data-mosaic], .inset[data-tint]", CARD = ".app, .tc-card";
-  const fields = [...slide.querySelectorAll(FIELD)].filter(shown), frames = [...slide.querySelectorAll(".tcard")].filter(shown);
-  if (fields.length > 1) hint("mz", "mosaic: " + fields.length + " fields, one per slide at most (team-card frames aside): keep the one that carries the slide");
-  for (const f of fields) { const b = box(f.getBoundingClientRect());
-    if ((Math.min(b.r, 1920) - Math.max(b.l, 0)) * (Math.min(b.b, 1080) - Math.max(b.t, 0)) > .8 * 1920 * 1080) hint("mzall", "mosaic: a field covers the slide: it is a pane, a band under a white card or a frame, never the whole canvas"); }
-  const zones = [...fields, ...frames].map(f => box(f.getBoundingClientRect()));
-  if (zones.length) {
-    const tw = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT);
-    for (let n; (n = tw.nextNode());) {
-      const el = n.parentElement;
-      if (!n.textContent.trim() || !el || el.closest(CARD + ", defs, symbol, [aria-hidden=true]") || !shown(el)) continue;
-      const g = document.createRange(); g.selectNodeContents(n);
-      if ([...g.getClientRects()].map(box).some(b => zones.some(z => b.l < z.r - 2 && b.r > z.l + 2 && b.t < z.b - 2 && b.b > z.t + 2)))
-        { const blk = el.closest("[data-words]") || el; say("mzt" + name(blk), "mosaic: " + name(blk) + " sits on a mosaic field: text goes on Paper, on Night or inside a white card"); }
-    }
-  }
-  const ART = /opco.flate.(inset|panel|frame)-/;
-  for (const el of slide.querySelectorAll("img, div, figure, section, span")) {
-    const src = el.tagName === "IMG" ? el.currentSrc || el.src : getComputedStyle(el).backgroundImage;
-    if (ART.test(src || "") && shown(el) && !el.closest(".inset, .mosaic, .pane[data-mosaic], .tcard"))
-      hint("mzw", "glyph: mosaic art on " + name(el) + " is wallpaper: a field goes in a split pane (data-mosaic), under a white card (.mosaic, a tinted .inset) or round a team card");
-  }
-  // lit words light the end of a statement or a title's ink line: never a quote, never the grey line
-  for (const l of slide.querySelectorAll(".lit:not(.w), [data-words] em"))
-    if (l.closest(".quote, blockquote, q, .grey")) say("litq", "lit: " + name(l) + " is lit inside a quote or the grey line: a quote stays as said, the grey line stays grey");
-  // shadows: a card is a fill and a hairline; only a white card on a mosaic carries the soft shadow (the kit's --lift)
-  const LIFTED = ":is(.mosaic, .pane[data-mosaic], .inset[data-tint]) .app, .tc-card";
-  const drop = v => (v || "none").split(/,(?![^(]*\\))/).some(l => !/inset|^\\s*none\\s*$/.test(l) &&
-    (l.replace(/[a-z]+\\([^)]*\\)|#\\w+/g, "").match(/-?[\\d.]+px/g) || []).slice(0, 3).some(v => parseFloat(v) !== 0));
-  for (const el of els) {
-    if (el instanceof SVGElement) continue;
-    const cs = getComputedStyle(el), own = drop(cs.boxShadow) || /drop-shadow/.test(cs.filter) || cs.textShadow !== "none";
-    const pseudo = ["::before", "::after"].some(p => drop(getComputedStyle(el, p).boxShadow));
-    if (own || pseudo && !el.matches(LIFTED)) say("shadow" + name(el), "shadow: " + name(el) + " casts a shadow: a card is a fill and a hairline. Only a white card on a mosaic field is lifted, and the kit does that");
-  }
-  if (slide.querySelector("[data-drawing]")) say("draw", "drawing: a data-drawing placeholder is still there: build the slide with scripts/assemble.py");
-  if (slide.dataset.logo !== "off" && slide.dataset.chrome !== "off" && slide.querySelector('[data-icon="wordmark"]')) say("logo", "logo: two logos (set data-logo=\\"off\\" on the section when the slide shows the logo)");
-  return { out, tips, orange: groups.length, lit: lits.size, example: slide.hasAttribute("data-example") };
-})()`;
-
-let failed = 0, tipped = 0, litSlides = [];
+let failed = 0, tipped = 0;
 try {
   const flags = ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${dir}`, "--hide-scrollbars", "--no-first-run",
     "--no-default-browser-check", "--allow-file-access-from-files", "--force-color-profile=srgb", "--disable-gpu"];
@@ -306,7 +157,7 @@ try {
     missing.forEach(u => console.log("    " + u));
     if (remote.length < missing.length) console.log("  A local picture is missing: fix its path, or use its full https://www.sanna.no/… address.");
   }
-  await sleep(400);                                          // glyph renderers draw their final frame once their image is decoded
+  await sleep(400);                                          // the art draws its final frame once its image is decoded
 
   const pad = String(N).length < 2 ? 2 : String(N).length;
   for (const i of which) {
@@ -322,7 +173,6 @@ try {
       r.out.forEach(m => console.log("    ⚠ " + m));
       r.tips.forEach(m => console.log("    · consider: " + m));
       tipped += r.tips.length;
-      if (r.lit) litSlides.push(...Array(r.lit).fill(i));
       if (r.example) console.log("    «Eksempel»: confirm these facts or cut them before the deck is shown outside Sanna");
       failed += r.out.length;
     } else console.log("✓", name);
@@ -338,8 +188,6 @@ try {
     if (pages !== N) warnings++;
     console.log(pages === N ? "✓" : "⚠", `${stem}.pdf: ${pages} page${pages === 1 ? "" : "s"} for ${N} slide${N === 1 ? "" : "s"}${pages === N ? "" : " (should be equal: look at the last page)"}`);
   }
-  // lit words are rare: two per deck at most, on the slide that matters most (a hint, never an error)
-  if (CHECKS && litSlides.length > 2) { tipped++; console.log(`· consider: ${litSlides.length} lit phrases (slides ${[...new Set(litSlides)].join(", ")}): keep at most two in the deck, on the slide that matters most; most slides need no orange at all`); }
   if (errors.size) { warnings++; console.log(`⚠ console errors:`); [...errors].forEach(e => console.log("    " + e)); }
   console.log(`${warnings} warning${warnings === 1 ? "" : "s"}${warnings ? " (see above)" : ""}: ${which.length} PNG${which.length === 1 ? "" : "s"}${PDF ? " and the PDF" : ""} written.` +
     (CHECKS ? ` ${failed ? `${failed} brand check${failed === 1 ? "" : "s"} failed (⚠ under the slides): fix them.` : "Every slide passes the brand checks; now look at the PNGs."}` +
