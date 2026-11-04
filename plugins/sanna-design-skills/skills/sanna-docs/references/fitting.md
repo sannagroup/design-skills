@@ -8,19 +8,24 @@ The body runs from y 110 to y 1045: **85 baselines** of 11 px. Measured heights,
 
 | Part | Baselines |
 |---|---|
-| Page title, ink + grey line (with the 66 under it) | 12 · a one-line title 9 · each `.lead` line +2.5, plus 2 |
-| Appendix header (label, title pair, one-line lead, 66 under it) | 21 |
-| Running text on the measure (about 68 characters a line) | 2 a line, +1 between paragraphs |
-| Clause or block heading (`.h2`, with the clause rule) | 3, +1 before the first item |
-| Clause item | 2 a line, +1 between items |
-| Between two clauses or blocks | 4 |
+| Page title, ink + grey line (with the 44 under it) | 11 · a one-line title 8 · with a `.lead`, +2 and +2.5 a line |
+| Appendix header (eyebrow, title pair, one-line lead, 44 under it) | 16 |
+| Running text on the measure (about 62 characters a line) | 2 a line, +1 between paragraphs |
+| Clause item (about 56 characters a line, the heading beside it) | 2 a line, +1 between items, +1 for the clause's rule |
+| Between two clauses or blocks | 3 |
+| Section (`.sec`): heading with a grey line · one line | 7 · 5, and 4 above it |
 | Table: head · row · row with a `.small` line · total | 2 · 4 · 6 · 4 |
-| Definition list row: one line · two lines | 4 · 6 |
-| Callout with n lines of text | 5 + 2n |
-| Key figures (`.figs`) · parties (three kv rows) | 10 · 12 |
-| Bar chart with a one-line caption | about 26 |
-| Signatures: heading, one-line lead, three fields · four fields | 35 · 41 |
-| Colophon (`.end`) | keep the last 7 free |
+| Definition list row: one line · two lines · three lines | 4 · 6 · 8 |
+| Callout with n lines of text: with a title · without | 8 + 2n · 6 + 2n |
+| Key figures (`.figs`) | 13 |
+| Facts (`.facts`) · in a card | 4 · 8, per row of one-line values |
+| Parties | 15 |
+| Steps (`.steps`, two lines of text) | 15 |
+| Pull quote with a portrait | 24 |
+| Bar chart in a panel, with a one-line caption | 28, +1 per 11 px of `data-h` over 165 |
+| Signatures in the card: two fields · three · four | 23 · 29 · 35 |
+| Horizon | 45 |
+| Closing line (`.end`) | keep the last 3 free |
 
 A full page of clauses holds about three clauses of four two-line items.
 
@@ -44,7 +49,7 @@ Never shrink type, line height, margins or spacing, and never set body text in `
 
 ```html
 <!-- foot of page 4 -->
-<section class="clause" id="k4"><h2 class="cl-h"><span class="cl-n"></span>Pris og betaling</h2>
+<section class="clause" id="k4"><h3 class="cl-h"><span class="cl-n"></span>Pris og betaling</h3>
   <ol class="cl-items"><li id="k4-1">…</li><li id="k4-2">…</li><li id="k4-3">…</li></ol></section>
 <!-- top of page 5 -->
 <section class="clause" data-cont>

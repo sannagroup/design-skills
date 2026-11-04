@@ -7,8 +7,9 @@
      node scripts/render.mjs document.html --no-png       → the PDF and the report only (--no-pdf: PNGs and report only)
      node scripts/render.mjs document.html --json         → the report as JSON on stdout
    It loads the whole document once (as a person sees it), waits for the kit's engine to finish, reads the QA the kit
-   writes on every page (overflow, collisions, the 11 px grid, the orange count, facts to confirm) and its console
-   messages, prints the PDF (A4, backgrounds on), checks that the PDF has one A4 sheet per page, and shoots each page.
+   leaves in window.__QA (overflow, collisions, the 11 px grid, the orange count, type, contrast, the measure, headings
+   alone, nested cards, tables that don't add up, facts to confirm), prints a tagged PDF with bookmarks (A4, backgrounds
+   on), checks that the PDF has one A4 sheet per page, and shoots each page.
    Exit code 0: no problems. 1: a problem to fix (listed). 2: it could not run (no browser, Node too old).
    Browser: $CHROME if set, else the first Chromium it finds (the Claude app sandbox's, Playwright's, Chrome, Edge,
    Brave, Chromium, Dia). The browser always closes, also on errors. */
@@ -80,22 +81,18 @@ let seq = 0; const pending = new Map(), listeners = [];
 const cdp = (method, params = {}, sessionId) => new Promise((res, rej) => { const id = ++seq; pending.set(id, [res, rej]); ws.send(JSON.stringify({ id, method, params, sessionId })); });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-// what the kit wrote on the pages, read after the engine has finished (data-ready on <html>)
+// what the kit found, read after the engine has finished (data-ready on <html>)
 const READ = `(() => {
   const pages = [...document.querySelectorAll(".doc > .page")];
   const font = fam => [...document.fonts].some(f => f.family.replace(/["']/g, "") === fam && f.status === "loaded");
-  const missing = [...document.images].filter(im => !im.complete || !im.naturalWidth).map(im => im.currentSrc || im.getAttribute("src") || "(an <img> without src)");
+  const missing = [...document.images].filter(im => !im.complete || !im.naturalWidth).map(im => (im.currentSrc || im.getAttribute("src") || "(an <img> without src)").slice(0, 120));
   return {
     pages: pages.length, docs: document.querySelectorAll("main.doc").length,
     example: !!document.querySelector("main.doc[data-example]"), draft: !!document.querySelector("main.doc[data-draft]"),
-    geist: font("Geist"), mono: font("Geist Mono"), embedded: !!document.querySelector("style[data-fonts]"),
-    missing,
-    page: pages.map((p, i) => ({ n: i + 1, overflow: +(p.dataset.overflow || 0), collide: +(p.dataset.collide || 0), orange: +(p.dataset.orange || 0),
-      qa: p.dataset.qa || "", confirm: [...p.querySelectorAll(".confirm")].map(c => c.textContent.replace(/\\s+/g, " ").trim() + (c.dataset.confirm ? " (" + c.dataset.confirm + ")" : "")) })),
+    geist: font("Geist"), embedded: !!document.querySelector("style[data-fonts]"), missing, qa: window.__QA,
     rects: pages.map(p => { const r = p.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; })
   };
 })()`;
-
 // a PDF's pages and sheet sizes, read from the file itself (Chrome writes plain page objects)
 function pdfInfo(buf) {
   const s = buf.toString("latin1");
@@ -160,7 +157,7 @@ try {
   if (r.docs !== 1) problem(0, `the file has ${r.docs} <main class="doc"> elements; it needs exactly one.`);
 
   // fonts: a document without Geist measures and prints wrongly
-  if (!r.geist || !r.mono) problem(0, `${!r.geist ? "Geist" : "Geist Mono"} did not load, so the layout and the QA are not reliable. ` +
+  if (!r.geist) problem(0, `Geist did not load, so the layout and the QA are not reliable. ` +
     (r.embedded ? "The embedded fonts are broken: assemble the file again with scripts/assemble.py." : "The file links Google Fonts, which this machine cannot reach: run python3 scripts/assemble.py on it to embed the fonts."));
   // pictures: www.sanna.no may be unreachable from a sandbox; anything else missing is a real problem
   for (const u of new Set([...r.missing, ...failed.map(id => urls.get(id)).filter(u => u && !/^data:|fonts\.(googleapis|gstatic)\.com/.test(u))])) {
@@ -168,21 +165,27 @@ try {
     else problem(0, `missing picture: ${decodeURI(u.replace(/^file:\/\//, ""))}`);
   }
   // the kit's own QA, page by page
-  for (const p of r.page) {
-    if (p.overflow) problem(p.n, `content runs ${p.overflow} px outside the body (y 110–1045, x 80–714): the page shows the red alarm label. Move content (references/fitting.md).`);
-    if (p.collide) problem(p.n, `${p.collide} collision${p.collide > 1 ? "s" : ""} between zones (${(p.qa.match(/(?:kolliderer|collides): (.*?)(?= · (?:utenfor grunnlinjen|off the baseline|\d+ (?:opplysning|fact))|$)/) || [, ""])[1].trim()}).`);
-    const grid = p.qa.match(/(?:utenfor grunnlinjen|off the baseline): (.*?)(?= · \d+ (?:opplysning|fact)|$)/);
-    if (grid) problem(p.n, `blocks off the 11 px baseline: ${grid[1].trim()}`);
-    if (p.orange > 1) problem(p.n, `${p.orange} orange elements; one per page at most.`);
+  if (r.qa.h1 !== 1) problem(0, `the document has ${r.qa.h1} <h1>; it needs exactly one, so the PDF's outline and a screen reader get one title (cover or first page title). Page titles below it are <h2 class="h1">.`);
+  for (const u of r.qa.unknownRefs) problem(0, `unknown data-ref «${u}»`);
+  for (const t of r.qa.totals) report.warnings.push(`${t}: check the sum, or put data-nosum on a row that isn't part of it.`);
+  for (const p of r.qa.pages) {
+    if (p.overflow) problem(p.n, `content runs ${p.overflow} px outside the body (y 110–1045, x 76–718): the page shows the red alarm label. Move content (references/fitting.md).`);
+    if (p.collide.length) problem(p.n, `collision between zones (${p.collide.join(", ")}).`);
+    if (p.offgrid.length) problem(p.n, `blocks off the 11 px baseline: ${p.offgrid.join(", ")}`);
+    if (p.orange > 1) problem(p.n, `${p.orange} orange moments; one per page at most. Keep the one that matters.`);
+    for (const x of p.type.slice(0, 4)) problem(p.n, `type: ${x}. Geist, 400 or 500, sentence case, 11 px or more.`);
+    for (const x of p.contrast.slice(0, 4)) problem(p.n, `contrast: ${x}. Grey and Orange are for type of 21 px and up; small text takes Body or Fine.`);
+    for (const x of p.measure.slice(0, 2)) problem(p.n, `measure: ${x}; running text sits on the measure (480 px, cols 4–12), never wider.`);
+    for (const x of p.heading) problem(p.n, `heading: ${x}. A heading needs at least two items with it and must fit its column.`);
+    for (const x of p.nesting.slice(0, 2)) problem(p.n, `surface: ${x}.`);
     for (const c of p.confirm) report.confirm.push(`page ${p.n}: «${c}»`);
   }
-  for (const c of report.console) if (/sanna-docs: unknown/.test(c)) problem(0, c.replace(/^\w+: sanna-docs: /, ""));
   report.example = r.example; report.draft = r.draft;
 
   fs.mkdirSync(outDir, { recursive: true });
   // the PDF: what «Last ned PDF» gives, A4, backgrounds on, no browser header or footer
   if (!NO_PDF) {
-    const { data } = await s("Page.printToPDF", { printBackground: true, preferCSSPageSize: true, displayHeaderFooter: false,
+    const { data } = await s("Page.printToPDF", { printBackground: true, preferCSSPageSize: true, displayHeaderFooter: false, generateTaggedPDF: true, generateDocumentOutline: true,
       marginTop: 0, marginBottom: 0, marginLeft: 0, marginRight: 0 });
     const buf = Buffer.from(data, "base64"), out = path.join(outDir, stem + ".pdf"), info = pdfInfo(buf);
     fs.writeFileSync(out, buf);
@@ -194,7 +197,7 @@ try {
   if (!NO_PNG) {
     for (const [i, b] of r.rects.entries()) {
       if (pickPages && !pickPages.includes(i + 1)) continue;
-      const { data } = await s("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { x: Math.round(b.x), y: Math.round(b.y), width: Math.round(b.w), height: Math.round(b.h), scale: 1 } });   // whole pixels: no resampling
+      const { data } = await s("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { x: Math.round(b.x), y: Math.round(b.y), width: Math.round(b.w), height: Math.floor(b.h), scale: 1 } });   // whole pixels: no resampling
       const out = path.join(outDir, `${stem}-p${String(i + 1).padStart(2, "0")}.png`);
       fs.writeFileSync(out, Buffer.from(data, "base64")); report.png.push(out);
     }
@@ -216,10 +219,10 @@ if (JSON_OUT) console.log(JSON.stringify(report, null, 1));
 else {
   say(`sanna-docs render · ${path.basename(file)} · ${path.basename(CHROME)}`);
   if (report.pdf) say(`${report.pdf.sheets === report.pages && report.pdf.a4 ? "✓" : "✗"} ${path.relative(process.cwd(), report.pdf.path) || report.pdf.path}: ${report.pdf.sheets} A4 sheet${report.pdf.sheets !== 1 ? "s" : ""} for ${report.pages} page${report.pages !== 1 ? "s" : ""}`);
-  if (report.png.length) say(`✓ ${report.png.length} page PNG${report.png.length > 1 ? "s" : ""}: ${path.relative(process.cwd(), report.png[0])}${report.png.length > 1 ? " … " + path.basename(report.png.at(-1)) : ""} (${794 * SCALE} × ${1123 * SCALE}). Look at every one at full size.`);
+  if (report.png.length) say(`✓ ${report.png.length} page PNG${report.png.length > 1 ? "s" : ""}: ${path.relative(process.cwd(), report.png[0])}${report.png.length > 1 ? " … " + path.basename(report.png.at(-1)) : ""} (${794 * SCALE} × ${1122 * SCALE}). Look at every one at full size.`);
   for (const p of report.problems) say(`✗ ${p}`);
   for (const w of report.warnings) say(`! ${w}`);
-  say(report.ok ? "✓ No problems found by the kit's checks. Now look at the pages." : `✗ ${report.problems.length} problem${report.problems.length > 1 ? "s" : ""} to fix before you send.`);
+  say(report.ok ? "✓ Layout: no problems found by the kit's checks. Now look at the pages." : `✗ Layout: ${report.problems.length} problem${report.problems.length > 1 ? "s" : ""} to fix before you send.`);
   for (const c of report.confirm) say(`! to confirm, ${c}`);
   const nc = report.confirm.length;
   const hold = [report.example && "it is an example (data-example on .doc)", report.draft && "it is a draft until a lawyer has reviewed it (data-draft on .doc)"].filter(Boolean);

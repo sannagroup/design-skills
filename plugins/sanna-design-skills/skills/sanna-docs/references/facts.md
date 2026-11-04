@@ -7,11 +7,11 @@ Contents
 
 ## Brief against facts
 
-When the brief's numbers disagree with these facts (customers, team size, price), use the brief's only when the person confirms them, and say which numbers you used when you deliver.
+A customer's own price, date or name in the brief is simply a fact: use it. When the brief disagrees with a fact about Sanna below (customers, team size, list price), use the brief's only when the person confirms it, and say which numbers you used when you deliver.
 
 ## Facts, approved lines and customer quotes
 
-The single source of truth. Anything not here or in the brief gets flagged.
+The single source of truth. Anything not here or in the brief gets flagged. Everything in this table may be said to customers and prospects, except where its note says otherwise. A meeting, a deadline, a promise or a name the brief doesn't give is an invention, even a friendly one: never write «takk for praten» without a conversation in the brief.
 
 | Fact | Value | Notes |
 |---|---|---|
@@ -19,14 +19,15 @@ The single source of truth. Anything not here or in the brief gets flagged.
 | Started | Autumn 2025 | |
 | Customers | **2 100** (October 2026) | «Over 2 000 selskapsbyggere» is fine in running text |
 | Team | **20** people, accountants and developers in one office | |
-| Work week | **Four-day week** for accountants, full pay and bonus, measured on results, not hours | Recruiting, culture, investor decks: yes. Sales decks: only if asked. |
+| Work week | **Four-day week** for accountants, full pay and bonus, measured on results, not hours | Recruiting, culture, investor documents: yes. Offers and product sheets: only if asked. |
 | New | Accounting for operating companies (*driftsselskap*), launched October 2026 | |
 | Price, holding | From **4 490 kr/år** | |
-| Price, operating company | One fixed monthly price, everything included | The site's example card shows 9 900 kr/mnd. That is an example: flag it unless the brief confirms it. |
-| Included (operating) | Bokføring, lønn og a-melding, mva, årsoppgjør, your own accountant | |
+| Price, operating company | One fixed monthly price, everything included, **from 7 990 kr/mnd** | «Fast månedspris fra 7 990 kr. Alt inkludert.» A given customer's price comes from the brief; anything else is flagged. 9 900 kr in the examples is an example. |
+| How the price is set | «Tilbudet er basert på mengden aktivitet i selskapet ditt: antall ansatte og bilag.» It adjusts when the company grows, and otherwise once a year (3 % or KPI). Oppstart: 0 kr. | The growth rates (500 kr/mnd per employee, 100 kr/mnd per 100 bilag) come from the contract template and aren't approved for general use: flag them. |
+| Included (operating) | Løpende bokføring og bankavstemming · Mva-melding · Lønnskjøring og a-melding · Årsregnskap og skattemelding · Aksjonærregisteroppgave · Fast kontaktperson og spørsmål underveis · Oppdaterte tall og periodisk rapportering | From the customer contract. Not included: revisjon og juridisk rådgivning. |
 | Switching | 1. Meet your new accountant. 2. Give us access; we collect from your previous accountant. 3. We take care of the rest. | |
-| Credentials | Statsautoriserte regnskapsførere on the team | |
-| Contact | hei@sanna.co · LinkedIn «sannaregnskap» · Instagram «@sanna.regnskap» | Never URLs |
+| Credentials | Godkjent regnskapsselskap hos Finanstilsynet; a statsautorisert regnskapsfører is always responsible for the assignment | Verified in Finanstilsynet's register |
+| Contact | hei@sanna.co · +47 950 08 358 · LinkedIn «sannaregnskap» · Instagram «@sanna.regnskap» | Never URLs. Sweden is Sanna AB and hej@sanna.co: this skill's facts don't cover it, so ask. |
 | Mva | Prices to businesses are quoted «eksklusive mva»; the standard rate is 25 % | Show the mva line or say «eksklusive mva» |
 | Derived | Arithmetic on these facts is fine (2 100 ÷ 20 = 105 per person); show the sum in the source line | |
 | Don't | Name investors or unannounced rounds; promise response times; claim "we're hiring" unless the brief says so | |

@@ -4,7 +4,7 @@
 
 The HTML file is the deliverable and the PDF is made from it. The person opens the HTML in Chrome, Edge or Dia and presses «Last ned PDF» at the bottom of the window. It opens the print dialog with the hint «Velg «Lagre som PDF» · Skala 100 %». If a page doesn't fit, the bar says so instead.
 
-Use Chromium browsers only. Firefox lacks `text-box: trim-both` (the cover numeral), Safari has it only from 18.2, and the kit is tested in Chromium.
+Use Chromium browsers only. The kit is tested in Chromium, and Safari and Firefox print the dithered art and the cover numeral differently. The dots in the art are real pixels, so a PDF viewer at very high zoom may soften them; that is the viewer, not the file.
 
 ## PDF by hand
 
@@ -14,16 +14,16 @@ Use Chromium browsers only. Firefox lacks `text-box: trim-both` (the cover numer
 
 `node scripts/render.mjs document.html [--out FOLDER] [--pages 1,3] [--scale 2] [--no-png] [--no-pdf] [--json]`
 
-It loads the document once, waits for the kit's engine, reads the QA the kit writes on every page, prints the PDF (A4, backgrounds on, no browser header or footer), checks the sheet count and cuts one PNG per page from the same layout.
+It loads the document once, waits for the kit's engine, reads the QA the kit writes, prints a tagged PDF with bookmarks taken from the headings (A4, backgrounds on, no browser header or footer), checks the sheet count and cuts one PNG per page from the same layout.
 
 It needs Node 22+ and a Chromium browser. It looks for `$CHROME`, then the Claude app sandbox's `/opt/pw-browsers`, Playwright's browsers, Chrome, Edge, Brave and Chromium, then Dia. To choose one:
 - macOS: `CHROME="/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge" node scripts/render.mjs document.html`
 - Windows (PowerShell): `$env:CHROME="C:\Program Files\Google\Chrome\Application\chrome.exe"; node scripts/render.mjs document.html`
 - Linux: `CHROME=$(which chromium) node scripts/render.mjs document.html`
 
-In the sandbox it runs without a network, because the fonts are embedded. Pictures from www.sanna.no it can't reach are warnings, not errors.
+In the sandbox it runs without a network, because the fonts and pictures are embedded.
 
-Exit code 0: no problems. 1: problems to fix, one line each. 2: it could not run; it says why in one line. Then ask the person to open the file and send a screenshot of each page.
+Exit code 0: no problems with the document's layout. Facts still to confirm don't change the exit code; they are listed, and the last line says whether it is ready to send. 1: problems to fix, one line each. 2: it could not run; it says why in one line. Then ask the person to open the file and send a screenshot of each page.
 
 ## Headless Chrome by hand
 

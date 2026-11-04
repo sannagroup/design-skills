@@ -61,7 +61,7 @@ That one plugin holds all four skills. Restart Claude Code afterwards.
 /plugin uninstall sanna-email@sanna-design-skills
 ```
 
-**Turn on auto-update once**, or you won't get new versions: Claude Code switches it off by default for marketplaces that aren't Anthropic's. Run `/plugin`, open **Marketplaces**, select **sanna-design-skills**, choose **Enable auto-update**. From then on every update arrives by itself when Claude Code starts. To check which version you have, open `/plugin`, then **Installed** (the current one is 3.0.0); to update right away, choose **Update marketplace** in the **Marketplaces** tab.
+**Turn on auto-update once**, or you won't get new versions: Claude Code switches it off by default for marketplaces that aren't Anthropic's. Run `/plugin`, open **Marketplaces**, select **sanna-design-skills**, choose **Enable auto-update**. From then on every update arrives by itself when Claude Code starts. To check which version you have, open `/plugin`, then **Installed** (the current one is 3.1.0); to update right away, choose **Update marketplace** in the **Marketplaces** tab.
 
 `npx skills` installs never update by themselves: run `npx skills update` now and then.
 

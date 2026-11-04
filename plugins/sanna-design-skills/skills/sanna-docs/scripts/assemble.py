@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make a Sanna document: the kit (assets/kit.html) + one <main class="doc"> → one HTML file, with Geist embedded.
+"""Make a Sanna document: the kit (assets/kit.html) + one <main class="doc"> → one HTML file, with Geist and every picture embedded.
 
   python3 scripts/assemble.py my-doc.html -o Tilbud-Fjordlys.html
       your own fragment (an optional <style> with s- classes, then one <main class="doc">) → a finished document
@@ -15,8 +15,10 @@
       nothing else
   --no-embed keeps the Google Fonts link instead of embedding the fonts (for comparison only).
 
-The fonts are Geist and Geist Mono (SIL Open Font License 1.1, assets/fonts/OFL.txt), embedded as data URIs so the
-document renders in Geist anywhere, offline and in sandboxes that block fonts.gstatic.com included.
+The font is Geist (SIL Open Font License 1.1, assets/fonts/OFL.txt), embedded as a data URI so the document renders in
+Geist anywhere, offline and in sandboxes that block fonts.gstatic.com included. Geist Mono is embedded only for an older
+document that still uses it. Pictures go in the same way: <img data-art="horizon"> takes its picture from assets/art/,
+and <img src="photo.jpg"> a local file named relative to the fragment. The finished file needs nothing beside it.
 Standard library only. Prints one line per file it writes; exits with 1 and a reason when something is wrong.
 """
 import argparse, base64, html, json, pathlib, re, sys
@@ -24,19 +26,21 @@ import argparse, base64, html, json, pathlib, re, sys
 SKILL = pathlib.Path(__file__).resolve().parent.parent
 KIT = SKILL / "assets" / "kit.html"
 FONTS = SKILL / "assets" / "fonts"
+ART = SKILL / "assets" / "art"
 EXAMPLES = SKILL / "examples"
 PLACEHOLDER = "<!-- your document goes here -->"
 GOOGLE = re.compile(r'<link rel="preconnect" href="https://fonts\.googleapis\.com">\n'
                     r'<link rel="preconnect" href="https://fonts\.gstatic\.com" crossorigin>\n'
                     r'<link href="https://fonts\.googleapis\.com/css2\?family=Geist[^"]*" rel="stylesheet">')
+MIME = {".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml", ".gif": "image/gif"}
 EMBEDDED = re.compile(r"<style data-fonts>.*?</style>", re.S)
 LATIN = ("U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, "
          "U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD")
 LATIN_EXT = ("U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, "
              "U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF")
-# the same faces and ranges as the Google Fonts link (Geist 400 and 500 from one variable file, Geist Mono 400)
-FACES = (("Geist", "400 500", "Geist-latin-ext.woff2", LATIN_EXT), ("Geist", "400 500", "Geist-latin.woff2", LATIN),
-         ("Geist Mono", "400", "GeistMono-latin-ext.woff2", LATIN_EXT), ("Geist Mono", "400", "GeistMono-latin.woff2", LATIN))
+# the same faces and ranges as the Google Fonts link (Geist 400 and 500 from one variable file); Mono only for an older document
+FACES = (("Geist", "400 500", "Geist-latin-ext.woff2", LATIN_EXT), ("Geist", "400 500", "Geist-latin.woff2", LATIN))
+MONO = (("Geist Mono", "400", "GeistMono-latin-ext.woff2", LATIN_EXT), ("Geist Mono", "400", "GeistMono-latin.woff2", LATIN))
 
 
 def fail(msg):
@@ -44,22 +48,48 @@ def fail(msg):
     sys.exit(1)
 
 
-def font_block():
+def font_block(mono=False):
     rules = []
-    for family, weight, file, rng in FACES:
+    for family, weight, file, rng in FACES + (MONO if mono else ()):
         p = FONTS / file
         if not p.exists(): fail(f"{p.relative_to(SKILL)} is missing: the skill folder is incomplete.")
         data = base64.b64encode(p.read_bytes()).decode()
         rules.append(f"@font-face {{ font-family: '{family}'; font-style: normal; font-weight: {weight}; font-display: swap; "
                      f"src: url(data:font/woff2;base64,{data}) format('woff2'); unicode-range: {rng}; }}")
-    return ("<style data-fonts>\n/* Geist and Geist Mono (SIL Open Font License 1.1), embedded so the document renders offline. */\n"
+    return ("<style data-fonts>\n/* Geist (SIL Open Font License 1.1), embedded so the document renders offline. */\n"
             + "\n".join(rules) + "\n</style>")
 
 
 def embed(doc):
     if EMBEDDED.search(doc): return doc, "already embedded"
     if not GOOGLE.search(doc): return doc, "no Google Fonts link found, left as it is"
-    return GOOGLE.sub(lambda m: font_block(), doc, count=1), "embedded"
+    mono = "Geist Mono" in EMBEDDED.sub("", doc)
+    return GOOGLE.sub(lambda m: font_block(mono), doc, count=1), "embedded"
+
+
+def uri(path):
+    return f"data:{MIME[path.suffix.lower()]};base64,{base64.b64encode(path.read_bytes()).decode()}"
+
+
+def embed_pictures(body, base):
+    """<img data-art="name"> → assets/art/name.webp; <img src="local file"> → the file. Both as data URIs."""
+    def art(m):
+        tag, name = m.group(0), m.group(1)
+        f = ART / f"{name}.webp"
+        if not f.exists():
+            names = ", ".join(sorted(x.stem for x in ART.glob("*.webp")))
+            fail(f"There is no art called «{name}». The art is: {names}.")
+        return tag[:-1].rstrip("/ ") + f' src="{uri(f)}">'
+    body = re.sub(r'<img\b[^>]*\bdata-art="([^"]+)"[^>]*>', art, body)
+
+    def local(m):
+        src = m.group(2)
+        if re.match(r"data:|https?:|//", src): return m.group(0)
+        f = (base / src).resolve()
+        if not f.exists(): fail(f"The picture {src} is missing (looked in {base}).")
+        if f.suffix.lower() not in MIME: fail(f"{src}: use WebP, PNG, JPEG or SVG.")
+        return f'{m.group(1)}{uri(f)}{m.group(3)}'
+    return re.sub(r'(<img\b[^>]*?\bsrc=")([^"]+)("[^>]*>)', local, body)
 
 
 def checks(body, name):
@@ -72,6 +102,11 @@ def checks(body, name):
         if bad in text: print(f"! {name}: «{bad}» in the text. Sanna documents carry no URLs: use hei@sanna.co.")
     ids = re.findall(r'\sid="([^"]+)"', body)
     for i in sorted({x for x in ids if ids.count(x) > 1}): print(f"! {name}: id «{i}» is used twice.")
+    css = " ".join(re.findall(r"<style[^>]*>(.*?)</style>", body, re.S)) + " ".join(re.findall(r'\sstyle="([^"]*)"', body))
+    for hex_ in sorted(set(re.findall(r"#[0-9a-fA-F]{3,8}\b", css))): print(f"! {name}: the colour {hex_} is not a token. Use the kit's var(--fg), var(--body), var(--card) …")
+    if re.search(r"font-family|linear-gradient|radial-gradient", css): print(f"! {name}: your CSS sets a font or a gradient. Sanna documents use Geist and flat colour only.")
+    for cls in sorted(set(re.findall(r"(?:^|[\s,}])\.(?!s-)([a-zA-Z][\w-]*)\s*[,{]", " ".join(re.findall(r"<style[^>]*>(.*?)</style>", body, re.S))))):
+        print(f"! {name}: your CSS restyles or adds «.{cls}». Prefix your own classes with s- and never restyle a kit class.")
 
 
 def read_meta(text, name):
@@ -136,6 +171,9 @@ def main():
     if meta.get("example") is True and not in_examples:
         print(f'! The @doc comment still says "example": true. For a real document set it to false, remove data-example '
               f"from <main>, and replace every example name, date, amount and reference.")
+    if re.search(r'\sdata-paper="white"', main_tag):        # the hill's ground is exact Paper: on a white sheet use its white twin
+        body = body.replace('data-art="horizon"', 'data-art="horizon-white"')
+    body = embed_pictures(body, src.resolve().parent)
     doc = kit.replace(PLACEHOLDER, body)
     doc = doc.replace("<title>Sanna – Dokumenttittel</title>", f"<title>{html.escape(title)} · Sanna</title>", 1)
     if lang != "nb": doc = doc.replace('<html lang="nb">', f'<html lang="{lang}">', 1)
