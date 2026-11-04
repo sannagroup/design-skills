@@ -8,7 +8,7 @@ Every skill in this repo follows this spec. It is written for whoever maintains 
 sanna-design-skills/
   .claude-plugin/marketplace.json        one plugin: sanna-design-skills
   plugins/sanna-design-skills/.claude-plugin/plugin.json
-  plugins/sanna-design-skills/skills/<skill>/   THE SKILL (sanna-slides, sanna-social, sanna-docs, sanna-email)
+  plugins/sanna-design-skills/skills/<skill>/   THE SKILL (sanna-slides, sanna-social, sanna-docs, sanna-email, sanna-interface)
   shared/fonts/                          Geist + Geist Mono woff2 (latin, latin-ext) + OFL.txt: canonical copy
   shared/skill-spec.md                   this file
   scripts/package.sh                     zips each skill for the Claude app → dist/<skill>.zip
@@ -43,7 +43,7 @@ Guard rails come from **checks, not templates**. The render scripts count orange
   scripts/              run, don't read: assemble (kit + your fragment → file), render/check
 ```
 
-sanna-email has its own shape (a React Email project) and is not part of this restructure.
+sanna-email has its own shape (a React Email project) and is not part of this restructure. sanna-interface is one SKILL.md plus `assets/fonts/`, with no kit or examples: it builds into real app codebases, and Lovable stores only that one file.
 
 Rules:
 - **References are one level deep.** SKILL.md links to every file Claude may need. Reference files don't send Claude to further files.

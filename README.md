@@ -8,8 +8,9 @@ Skills that make Claude produce on-brand Sanna work without anyone from design i
 | **sanna-social** | LinkedIn and Instagram posts: feed posts, carousels, stories. One page with five options and PNG, MP4 and PDF buttons, plus the caption. |
 | **sanna-docs** | A4 documents: agreements, proposals, letters, reports. HTML that prints to a perfect PDF. |
 | **sanna-email** | Transactional emails in the Horizon house style (React Email, Resend). |
+| **sanna-interface** | App screens and internal tools in Sanna's UI style (React, shadcn/ui). Also a workspace skill in Lovable. |
 
-In Claude Code they come as **one plugin, `sanna-design-skills`**, with all four skills inside. In the Claude app you upload the skills you need, one zip each. Once a skill is installed you just ask, for example: *«Lag en LinkedIn-post om at vi har fått 50 nye kunder i oktober»* or *«Make a 10-slide deck for the partner meeting on Thursday»*. Claude picks the skill by itself.
+In Claude Code they come as **one plugin, `sanna-design-skills`**, with all five skills inside. In the Claude app you upload the skills you need, one zip each. Once a skill is installed you just ask, for example: *«Lag en LinkedIn-post om at vi har fått 50 nye kunder i oktober»* or *«Make a 10-slide deck for the partner meeting on Thursday»*. Claude picks the skill by itself.
 
 No GitHub account is needed for any of the ways below.
 
@@ -50,7 +51,7 @@ or Claude Code's plugin system, which can update by itself:
 /plugin install sanna-design-skills@sanna-design-skills
 ```
 
-That one plugin holds all four skills. Restart Claude Code afterwards.
+That one plugin holds all five skills. Restart Claude Code afterwards.
 
 **Had the four separate plugins before?** Remove them first, or Claude sees every skill twice:
 

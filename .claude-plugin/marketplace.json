@@ -3,12 +3,12 @@
   "owner": {
     "name": "Sanna"
   },
-  "description": "Sanna's design skills: slides, social posts, documents and emails, on brand.",
+  "description": "Sanna's design skills: slides, social posts, documents, emails and app UI, on brand.",
   "plugins": [
     {
       "name": "sanna-design-skills",
       "source": "./plugins/sanna-design-skills",
-      "description": "On-brand Sanna design: presentations, LinkedIn and Instagram posts, A4 documents and transactional emails."
+      "description": "On-brand Sanna design: presentations, LinkedIn and Instagram posts, A4 documents, transactional emails and app screens."
     }
   ]
 }
