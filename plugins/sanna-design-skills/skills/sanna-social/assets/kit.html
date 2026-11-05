@@ -1,1320 +1,544 @@
 <!doctype html>
-<html lang="nb">
+<html lang="nb">   <!-- "en" for an English post -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sanna · innlegg</title>
+<title>Sanna – Post title</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4.5' fill='%232F1602'/%3E%3Cpath fill='%23FBF8F0' transform='translate(3.5 3.5) scale(.65)' d='M 11.667 0 C 12.178 0 12.596 0.411 12.558 0.917 C 12.457 2.22 12.146 3.499 11.634 4.705 C 11.403 5.249 11.132 5.776 10.825 6.282 C 10.472 6.86 10.296 7.15 10.402 7.336 C 10.508 7.523 10.833 7.523 11.483 7.523 L 19.074 7.523 C 19.49 7.523 19.841 7.794 19.958 8.168 C 19.985 8.254 20 8.345 20 8.44 L 20 11.472 C 20 11.978 19.584 12.383 19.076 12.444 C 15.566 12.866 12.8 15.607 12.374 19.085 C 12.313 19.588 11.904 20 11.393 20 L 8.333 20 C 7.822 20 7.404 19.589 7.441 19.083 C 7.587 17.12 8.2 15.218 9.23 13.534 C 9.584 12.956 9.76 12.667 9.654 12.48 C 9.548 12.294 9.223 12.294 8.573 12.294 L 0.926 12.294 C 0.415 12.294 0 11.883 0 11.376 L 0 8.417 C 0 7.91 0.416 7.505 0.924 7.445 C 1.616 7.363 2.294 7.189 2.94 6.928 C 3.869 6.553 4.716 6.001 5.432 5.303 C 6.143 4.609 6.709 3.782 7.097 2.87 C 7.362 2.245 7.539 1.587 7.624 0.915 C 7.687 0.412 8.096 0 8.607 0 L 11.667 0 Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-/* ─────────────────────────────────────────────────────────────────────────────
-   SANNA SOCIAL KIT · tokens, grid, type, motion for LinkedIn and Instagram posts
-   sanna-social 3.0 · 30 October 2026 (essence + techniques + free composition; glyph fields allowed; mosaic fields in sand, peach and green; team cards; lit words; a barely-there surface gradient). 2.1: (panes for the split bookend, faint glyph texture on drawings and no glyph backgrounds, teardown line weights, facts grouped by space, tabular figures). The Sanna slides kit, re-scaled for a feed: same surfaces, same parts, same motion.
-   From sanna.no: mosaic fields (.mosaic, a pane's data-mosaic, a tinted inset) in sand, peach or green; the soft shadow
-   under a white card on a mosaic, and nowhere else; team cards in a mosaic frame (.tcard); lit words (.lit); and the
-   Paper and Night surfaces' barely-there top light.
-
-   Canvas  portrait 1080 × 1350 (default, 4:5) · square 1080 × 1080 · story 1080 × 1920 · landscape 1200 × 627
-           · banner 1584 × 396 (LinkedIn page cover)
-   Grid    12 columns, 72 margins, 24 gutters: column 56, pitch 80.
-           Column n starts at x = 72 + (n − 1) × 80. A span of k columns is 80k − 24 wide.
-           1–12: 72 / 936 · 1–6: 72 / 456 · 7–12: 552 / 456 · 1–8: 72 / 616 · 5–12: 392 / 616 · 1–4 72, 5–8 392, 9–12 712: 296
-   Rhythm  logo top 72 · title top 200 · content from 488 · nothing below H − 120 · statements anchored by their
-           bottom edge at bottom 120, the .event line 28 px above them
-   A feed shows a 1080 post at about a third of its size on a phone: nothing under 22 px, anywhere.
-   ───────────────────────────────────────────────────────────────────────────── */
+/* SANNA SOCIAL KIT v4.0. Proportions measured on sanna.no: pictures are the heroes, headlines are moderate and leave air,
+   the logo is small, words sit close to what they introduce. Everything on a post is placed by its own left, top and width. */
 :root {
-  --paper: #FBF8F0; --paper-card: #F3EEE4; --paper-inset: #E9E2D5; --paper-line: #E6DFD2;
-  --ink: #2F1602; --ink-body: #5E4F44; --ink-grey: #9C8F84;
-  --night: #1A120D; --night-card: #231812; --night-inset: #2D2018; --night-line: #3A2B21;
-  --milk: #F3ECE0; --milk-body: #CDBFAE; --milk-grey: #8E7F71;
-  --orange: #FF4800; --peach: #FCE6DA;
-  --green: #9DBE1E; --green-deep: #4F7300; --green-tint: #E9F0BF;
-  --mosaic-sand: #E1D8CA; --mosaic-peach: #FFD1BB; --mosaic-green: #D9DCB7;   /* each mosaic picture's average: the colour under it */
-  --shadow-mosaic: 0 4px 12px rgb(47 22 2 / .06), 0 64px 128px -60px rgb(47 22 2 / .45);   /* sanna.no's card shadow × 2: white cards on a mosaic only */
-  --ease: cubic-bezier(.22, 1, .36, 1);
-  --ease-move: cubic-bezier(.65, 0, .35, 1);
-  --stagger: 38ms;
+  --ground: #FBF8F0; --paper: #FBF8F0; --card: #F2EDE3; --inset: #E8E0D2; --cream: #F6F1E8; --line: #E4DCCD;
+  --ink: #2F1602; --body: #5E4F44; --grey: #9C8F84; --fine: #76675C;
+  --orange: #FF692E; --orange-deep: #D24F17; --orange-tint: rgb(255 105 46 / .12);
+  --green: #9EAB29; --olive: #5D6611; --green-tint: rgb(158 171 41 / .14);
+  --white: #FFFFFF;
+  --r: 28px;                                            /* a picture or a warm tile */
+  --r-app: 26px; --p-app: 10px; --r-body: 16px;         /* concentric: 16 + 10 */
+  --ring: 0 0 0 2px oklch(0 0 0 / .06), 0 2px 4px -2px oklch(0 0 0 / .06), 0 4px 8px 0 oklch(0 0 0 / .04);
+  --lift: inset 0 0 0 2px #FFF, 0 0 0 2px rgb(47 22 2 / .16), 0 3px 8px rgb(47 22 2 / .2), 0 14px 32px -5px rgb(47 22 2 / .24), 0 52px 100px -20px rgb(47 22 2 / .36);
+  --edge: inset 0 0 0 2px var(--line);
+  --frame: 64px; --gap: 72px;                           /* one margin around the whole post; the space between groups */
+  --ease: ease-out; --in: 300ms; --in-y: 33px; --in-blur: 11px;
 }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #1B0C01; }
+body { font-family: "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; }
 
-.post { position: relative; overflow: hidden; width: 1080px; height: 1350px; background-color: var(--bg); background-image: var(--surface-light); color: var(--fg);
-  font-family: "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
-  font-synthesis: none; font-kerning: normal; text-rendering: geometricPrecision; flex: none; }
-.post *, .post *::before, .post *::after { box-sizing: border-box; }
-/* A pane: part of a post in the other surface, edge to edge, with its own tokens: whatever it holds takes its colours.
-   The split bookend puts Night on the post's last 40 %: the bottom band on portrait, square and story, the right side on
-   landscape. Positions inside it are relative to the pane. */
-.pane { position: absolute; overflow: hidden; background-color: var(--bg); background-image: var(--surface-light); color: var(--fg); }
-/* Tabular figures on every number that counts or lines up: a counter never shifts the layout while it runs. */
-.post :is([data-count], .num, .display, .kpi, .kpi-s, td, th) { font-variant-numeric: tabular-nums; }
-/* Big numbers at rest set like a word: proportional figures (Geist's tabular one carries ~31 px of air at 300 px), so
-   «2 100» keeps its group space and the trim puts the first digit's ink on the column. Tabular only while they count. */
-.post :is(.display, .kpi, .kpi-s), .post :is(.display, .kpi, .kpi-s) * { font-variant-numeric: proportional-nums; }
-.post .counting { font-variant-numeric: tabular-nums !important; }
-.post[data-format="square"]    { height: 1080px; }
-.post[data-format="story"]     { height: 1920px; }
+/* The viewer: one canvas with every option on it. */
+.posts { min-height: 100vh; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 64px 44px; padding: 44px 44px 40px; }
+.variant { display: flex; flex-direction: column; gap: 12px; }
+.opt-name { margin: 0; font: 500 14px/1.3 "Geist"; letter-spacing: -.005em; color: #E8E0D2; }
+.frames { display: flex; gap: var(--seam, 6px); align-items: flex-start; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 500 13px/1 "Geist"; color: #9C8F84; min-height: 34px; }
+.frame { position: relative; flex: none; overflow: hidden; }
+.frame > .post { transform-origin: 0 0; }
+
+/* A post. */
+.post { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--ground); color: var(--ink); isolation: isolate; }
+.post[data-format="square"] { height: 1080px; }
 .post[data-format="landscape"] { width: 1200px; height: 627px; }
-.post[data-format="banner"]    { width: 1584px; height: 396px; }   /* LinkedIn page cover: keep content right of x 420 (the profile picture sits bottom-left) */
+.post[data-format="story"] { height: 1920px; }
+/* A story or a reel: the app covers the top and the bottom, so the words keep clear of both. The picture still runs to the edges. */
+.post[data-format="story"] .col { top: 250px; bottom: 340px; }
+.post[data-format="story"] .strip { padding-top: 250px; }
+.post[data-format="story"] .band { padding-bottom: 340px; }
+.post > * { position: absolute; }
+.post > style, .post > script { display: none; }
+.post > .inset, .post > .tile, .post > .app { position: absolute; }
+/* The logo is one unit, glyph and word together. */
+.mark { --m-h: 40px; display: inline-flex; align-items: center; gap: calc(var(--m-h) * .3); color: var(--ink); flex: none; }
+.mark svg { display: block; height: var(--m-h); width: var(--m-h); }
+.mark svg + svg { height: calc(var(--m-h) * .61); width: calc(var(--m-h) * 3.56); }
+.mark.split { justify-content: space-between; align-self: stretch; }   /* glyph at one corner, the word at the other */
+.logo { left: var(--frame); top: var(--frame); z-index: 3; }
+.mark.ink { color: var(--ink); } .mark.milk { color: var(--white); }
+.logo.split { right: var(--frame); }
+.post[data-format="landscape"] { --frame: 44px; --gap: 40px; }
+/* The frame: a column on the post's margin. Children stack with --gap between them; .fill takes the room that's left; .push sends a group to the far edge. */
+.col { left: var(--frame); right: var(--frame); top: var(--frame); bottom: var(--frame); display: flex; flex-direction: column; gap: var(--gap); }
+.col > * { position: relative; flex: none; min-width: 0; }
+.col > .fill { flex: 1 1 0; min-height: 0; }
+.col > .push { margin-top: auto; }
+.col > .mark { align-self: flex-start; }
+.col > .mark.split { align-self: stretch; }
+.col.center { align-items: center; text-align: center; }
+.col.center > .mark { align-self: center; }
+.col.center > .fill, .col.center > .tiles { align-self: stretch; }
+.words { display: grid; row-gap: 28px; }
+.who { display: grid; row-gap: 2px; }
 
-/* The surface's own top light: Paper and Night carry a barely-there vertical gradient of their own colour, lighter at
-   the top, like sanna.no's buttons but quieter. background-color stays the flat token (--bg) for anything that must
-   match the surface. Mosaic fields, cards, tiles and photos stay flat. */
-:is(.post, .pane)[data-surface="paper"] { --bg: var(--paper); --fg: var(--ink); --body: var(--ink-body); --grey: var(--ink-grey);
-  --card: var(--paper-card); --inset: var(--paper-inset); --line: var(--paper-line); --rule: rgb(47 22 2 / .16);
-  --ui: #FFFFFF; --bar: rgb(47 22 2 / .065); --surface-light: linear-gradient(#FDFBF6, #F7F3E9); }
-:is(.post, .pane)[data-surface="night"] { --bg: var(--night); --fg: var(--milk); --body: var(--milk-body); --grey: var(--milk-grey);
-  --card: var(--night-card); --inset: var(--night-inset); --line: var(--night-line); --rule: rgb(243 236 224 / .16);
-  --ui: var(--night-card); --bar: rgb(243 236 224 / .14); --surface-light: linear-gradient(#2E2017, #150D09); }
-
-.abs { position: absolute; margin: 0; }
-
-/* Chrome: the logo alone, top-left on the margin, injected by the engine. data-logo="off" when the post shows the
-   logo as content. Photo posts set data-photo so the logo is milk. Stories keep everything inside y 250 – H − 340. */
-.post > .chrome { position: absolute; inset: 0; pointer-events: none; z-index: 5; color: var(--fg); }
-.chrome .logo { position: absolute; left: 72px; top: 72px; display: flex; gap: 14px; align-items: center; }
-.post[data-photo] > .chrome { color: var(--milk); }
-.post[data-format="story"] .chrome .logo { top: 250px; }
-.post[data-format="landscape"] .chrome .logo { left: 60px; top: 56px; }
-.post[data-format="banner"] .chrome .logo { left: auto; right: 72px; top: 56px; }
-
-/* Type. One family, two weights; size and grey do the hierarchy. px on the 1080 canvas. */
-.statement { font: 500 88px/1 "Geist"; letter-spacing: -.05em; margin: 0; text-wrap: balance; }
-.title     { font: 500 64px/1.04 "Geist"; letter-spacing: -.045em; margin: 0; text-wrap: balance; }
-.h2        { font: 500 48px/1.08 "Geist"; letter-spacing: -.04em; margin: 0; text-wrap: balance; }
-.quote     { font: 500 56px/1.14 "Geist"; letter-spacing: -.032em; margin: 0; text-wrap: pretty; }
-.h3        { font: 500 34px/1.2 "Geist"; letter-spacing: -.028em; margin: 0; text-wrap: balance; }
-.lead      { font: 400 34px/1.38 "Geist"; letter-spacing: -.02em; color: var(--body); margin: 0; text-wrap: pretty; }
-.body      { font: 400 28px/1.45 "Geist"; letter-spacing: -.012em; color: var(--body); margin: 0; text-wrap: pretty; }
-.event     { font: 400 28px/1.35 "Geist"; letter-spacing: -.012em; color: var(--body); margin: 0; }
-/* <span class="hang">«</span> opens a quote: the guillemet hangs in the margin, so the words' left edge stays on the
-   column (« is 0.533 em wide, less the quote's tracking). A span, not text-indent, so data-words keeps working. */
-.hang      { margin-left: -.49em; }
-.meta      { font: 400 22px/1.3 "Geist Mono"; letter-spacing: .01em; color: var(--grey); margin: 0; font-variant-numeric: tabular-nums; }
-/* Numbers: only these sizes. */
-.display   { font: 500 300px/.82 "Geist"; letter-spacing: -.065em; margin: 0; }   /* the engine cancels the first digit's side bearing: the ink starts on the column */
-.kpi       { font: 500 120px/1 "Geist"; letter-spacing: -.055em; margin: 0; }
-.kpi-s     { font: 500 72px/1 "Geist"; letter-spacing: -.046em; margin: 0; }
-.unit      { font: 500 .32em/1 "Geist"; letter-spacing: -.02em; color: var(--grey); margin-left: .14em; }
+/* Type: three voices and a fine print. */
+.hero  { font: 500 var(--hero, 96px)/1.04 "Geist"; letter-spacing: -.045em; margin: 0; text-wrap: balance; }
+.head  { font: 500 var(--head, 72px)/1.08 "Geist"; letter-spacing: -.045em; margin: 0; text-wrap: balance; }
+.say   { font: 500 50px/1.2 "Geist"; letter-spacing: -.037em; margin: 0; text-wrap: pretty; }
+.text  { font: 400 36px/1.38 "Geist"; letter-spacing: -.014em; color: var(--body); margin: 0; text-wrap: pretty; }
+.fine  { font: 400 30px/1.36 "Geist"; color: var(--fine); margin: 0; font-variant-numeric: tabular-nums; }
+.name  { font: 500 34px/1.25 "Geist"; letter-spacing: -.025em; margin: 0; }
+.post[data-format="landscape"] .hero { --hero: 72px; } .post[data-format="landscape"] .head { --head: 60px; }
+.post[data-format="landscape"] .text { font-size: 30px; } .post[data-format="landscape"] .fine { font-size: 26px; }
+/* Big type sits on the frame by its letters, not its line box: caps and baseline on the edge, and the first letter's side bearing pulled back. */
+.hero, .head { text-box-trim: trim-both; text-box-edge: cap alphabetic; }
+.col:not(.center) .hero { margin-left: -.06em; }
+.col:not(.center) .head, .band .head, .strip .head, .post > .head { margin-left: -.03em; }
 .grey { color: var(--grey); }
 .line { display: block; }
-em { font-style: normal; }
-.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hang { margin-left: -.49em; }
+.lit { color: var(--orange); }
 
-/* Hairlines, the ruled index (a spec sheet, an agenda, facts in a row) and tags */
-.rule { position: absolute; height: 1px; background: var(--rule); }
-.ruled > * { box-shadow: inset 0 1px 0 var(--rule); padding-top: 22px; }
-.idx { font: 400 22px/1.3 "Geist Mono"; letter-spacing: .01em; color: var(--grey); font-variant-numeric: tabular-nums; }
-.tag { margin: 0; font: 400 22px/1 "Geist Mono"; letter-spacing: .01em; color: var(--grey); }
+/* Pictures: rounded tiles close to the edge, as on the site; edge to edge only when a picture runs on. */
+.art { overflow: hidden; display: block; }
+.art.round, .pic { border-radius: var(--r); }
+.art > canvas { position: absolute; left: 0; top: 0; display: block; image-rendering: pixelated; pointer-events: none; }
+.pic { overflow: hidden; background: var(--inset); }
+.pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.pic::after { content: ""; position: absolute; inset: 0; border-radius: inherit; outline: 2px solid oklch(0 0 0 / .1); outline-offset: -2px; pointer-events: none; }
+.tile { border-radius: var(--r); background: var(--card); padding: 12px; display: flex; flex-direction: column; }
+.tile > .inset, .tile > .art, .tile > .pic { position: relative; flex: 1; min-height: 0; border-radius: 16px; }   /* concentric: 16 + 12 */
+.tile-words { padding: 28px 28px 32px; }
+.tile.pad { padding: 36px; }
+.tiles { display: grid; gap: 12px; }
+.tiles > * { position: relative; min-width: 0; min-height: 0; }
+/* A grid under or over the Paper runs edge to edge, like a single picture, with a thin seam. */
+.tiles[data-fill], .cells[data-fill] { gap: 6px; }
+.tiles[data-fill] > *, .cells[data-fill] > * { border-radius: 0; }
 
-/* The check marker sits ON the column edge above its item, never left of the text: a tinted tile, a bold check. */
-.mk { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: var(--green-tint); color: #5F8A00; }
-.mk svg { width: 30px; height: 30px; display: block; }
-:is(.post, .pane)[data-surface="night"] .mk { background: rgb(157 190 30 / .2); color: #C2DB4F; }
-.mk.sm { width: 36px; height: 36px; border-radius: 10px; }
-.mk.sm svg { width: 20px; height: 20px; }
+/* The product: a white card on art, about 70 % of the picture's width, as on the site. */
+.inset { position: relative; overflow: hidden; border-radius: var(--r); background: var(--inset); display: grid; place-items: center; }
+.inset > .art { position: absolute; inset: 0; }
+.inset[data-run] { place-items: start center; padding-top: var(--run, 56px); }
+.app { position: relative; z-index: 1; background: var(--white); border-radius: var(--r-app); padding: var(--p-app); color: var(--ink); text-align: left; box-shadow: var(--ring); }
+.inset > .app { box-shadow: var(--lift); }
+.app-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 14px 14px; }
+.app-name { display: flex; align-items: center; gap: 10px; font: 500 28px/1 "Geist"; color: var(--grey); white-space: nowrap; }
+.app-name [data-icon] { width: 26px; height: 26px; color: var(--ink); }
+.app-body { background: var(--paper); border-radius: var(--r-body); padding: 30px; box-shadow: var(--edge); }
+.ui-title, .ui-sub { font: 500 42px/1.22 "Geist"; letter-spacing: -.028em; margin: 0; }
+.ui-title { color: var(--ink); } .ui-sub { color: var(--grey); }
+.ui-text { font: 500 32px/1.28 "Geist"; letter-spacing: -.012em; color: var(--ink); margin: 0; }
+.ui-note { font: 400 28px/1.34 "Geist"; color: var(--fine); margin: 0; font-variant-numeric: tabular-nums; }
+.ui-sep { height: 2px; background: var(--line); margin: 24px 0; }
+.ui-row { display: flex; align-items: center; gap: 18px; min-height: 66px; }
+.ui-row > .ui-note:last-child, .ui-row > .pill:last-child { margin-left: auto; }
+.ui-box { display: flex; align-items: center; gap: 20px; padding: 18px 20px; background: var(--white); border-radius: 16px; box-shadow: var(--edge); }
+.ui-box.flag { background: var(--orange-tint); box-shadow: none; }
+.bubble { width: fit-content; max-width: 88%; padding: 20px 24px; border-radius: 22px 22px 22px 6px; background: var(--white); box-shadow: var(--edge); font: 400 32px/1.34 "Geist"; letter-spacing: -.01em; color: var(--ink); }
+.bubble.me { margin-left: auto; border-radius: 22px 22px 6px 22px; background: var(--ink); color: var(--white); box-shadow: none; }
+.bub-w { position: relative; }
+.typing { position: absolute; left: 0; top: 0; display: flex; gap: 8px; align-items: center; height: 66px; padding: 0 24px; border-radius: 22px 22px 22px 6px; background: var(--white); box-shadow: var(--edge); opacity: 0; }
+.typing i { width: 10px; height: 10px; border-radius: 50%; background: var(--grey); }
+.pill { display: inline-flex; align-items: center; gap: 12px; height: 48px; padding: 0 20px; border-radius: 99px; white-space: nowrap; font: 500 28px/1 "Geist"; background: var(--green-tint); color: var(--olive); }
+.pill::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--green); }
+.pill.o { background: var(--orange-tint); color: var(--orange-deep); }
+.pill.o::before { background: var(--orange); }
+.chip { display: inline-grid; place-items: center; min-width: 48px; height: 44px; padding: 0 10px; border-radius: 10px; background: var(--ink); color: var(--paper); font: 500 26px/1 "Geist"; font-variant-numeric: tabular-nums; }
+[data-icon] { display: inline-flex; flex: none; width: 40px; height: 40px; }
+[data-icon] svg { width: 100%; height: 100%; display: block; }
+[data-icon="dcheck"] { color: var(--green); }
+.ui-icon { width: 60px; height: 60px; border-radius: 14px; display: grid; place-items: center; flex: none; background: var(--card); color: var(--body); }
+.ui-icon svg { width: 32px; height: 32px; }
+.ui-icon.ink { background: var(--ink); color: var(--white); }
+.ui-icon.o { background: var(--orange-tint); color: var(--orange-deep); }
 
-/* ─── Flate tiles: sanna.no's front-page bento at feed scale ─────────────────
-   A warm .tile holds an .inset (the glyph hills) and an optional caption; a white .app card (a Sanna screen)
-   floats on the inset. data-fit gives the card equal margins on all four sides. UI text 22–34 px. No shadows, except a
-   card on a tinted inset (data-tint: a mosaic), which gets the soft shadow below. */
-.tile { position: absolute; border-radius: 28px; background: var(--card); padding: 12px; display: flex; flex-direction: column; }
-.inset { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 16px; background: var(--inset); display: grid; place-items: center; }
-.inset > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-:is(.post, .pane)[data-surface="night"] .inset { background: #2B1F17; }
-:is(.post, .pane)[data-surface="night"] .inset > img { filter: invert(1) sepia(.5) saturate(.6) brightness(.9) contrast(.8); mix-blend-mode: screen; opacity: .32; }
-.cap { padding: 24px 16px 12px; }
-.cap .h4 { font: 500 30px/1.2 "Geist"; letter-spacing: -.03em; color: var(--fg); margin: 0; }
-.cap .body { font-size: 24px; margin-top: 6px; }
+/* A person: an art frame, a white card, the portrait, the name over the role. */
+.tcard { margin: 0; padding: 16px; border-radius: var(--r); overflow: hidden; background: var(--inset); }
+.tcard > .art { position: absolute; inset: 0; }
+.tc-card { position: relative; background: var(--white); border-radius: 14px; padding: 8px; color: var(--ink); box-shadow: 0 0 0 2px rgb(47 22 2 / .08); }
+.tc-photo { position: relative; aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; background: var(--card); }
+.tc-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; }
+.tc-name { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 18px 12px 10px; }
+.tc-name p { font: 500 42px/1.2 "Geist"; letter-spacing: -.028em; margin: 0; white-space: nowrap; }
+.tc-name p + p { color: var(--grey); }
 
-.app { position: relative; z-index: 1; background: #FFFFFF; border-radius: 24px; padding: 10px; color: var(--ink); text-align: left;
-  box-shadow: 0 0 0 1px rgb(47 22 2 / .07); }
-.app-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 14px 14px; }
-.app-bar .nm { display: flex; align-items: center; gap: 12px; font: 500 22px/1 "Geist"; letter-spacing: -.005em; color: var(--ink-grey); white-space: nowrap; }
-.app-bar .nm .bolt { width: 20px; height: 20px; color: var(--ink); display: inline-flex; }
-.app-body { background: var(--paper); border-radius: 14px; padding: 26px 28px 24px; box-shadow: inset 0 0 0 1px var(--paper-line); }
-.t1, .t2 { font: 500 34px/1.18 "Geist"; letter-spacing: -.03em; margin: 0; }
-.t1 { color: var(--ink); } .t2 { color: var(--ink-grey); }
-.r { font: 500 26px/1.3 "Geist"; letter-spacing: -.015em; color: var(--ink); margin: 0; }
-.s { font: 400 23px/1.38 "Geist"; letter-spacing: -.006em; color: var(--ink-grey); margin: 0; }
-.xs { font: 400 22px/1.35 "Geist"; color: var(--ink-grey); margin: 0; }
-.sep { height: 1px; background: var(--paper-line); margin: 20px 0; }
-.spill { display: inline-flex; align-items: center; gap: 9px; height: 38px; padding: 0 16px; border-radius: 99px; white-space: nowrap;
-  font: 500 22px/1 "Geist"; background: var(--green-tint); color: var(--green-deep); }
-.spill::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
-.spill.o { background: rgb(255 72 0 / .1); color: #C2430F; }
-.spill.o::before { background: var(--orange); }
-.spill.n { background: var(--paper-card); color: var(--ink-body); }
-.spill.n::before { background: var(--ink-grey); }
-.wrow { display: flex; align-items: center; gap: 18px; padding: 16px 18px; background: #FFFFFF; border-radius: 15px; box-shadow: inset 0 0 0 1px var(--paper-line); }
-.wrow.flag { background: var(--peach); box-shadow: none; }
-.itile { width: 52px; height: 52px; border-radius: 13px; display: grid; place-items: center; flex: none; }
-.itile svg { width: 24px; height: 24px; }
-.itile.o { background: rgb(255 72 0 / .12); color: #D24F17; }
-.itile.ink { background: var(--ink); color: #FFFFFF; }
-.itile.c { background: var(--paper-card); color: var(--ink-body); }
-.itile.g { background: var(--green-tint); color: var(--green-deep); }
-.av { width: 56px; height: 56px; border-radius: 50%; background: var(--paper-card); display: grid; place-items: center; flex: none; font: 500 22px/1 "Geist"; color: var(--ink); overflow: hidden; }
-.av img { width: 100%; height: 100%; object-fit: cover; }
-.dcheck, .tickbox { display: inline-flex; flex: none; }
-.dcheck svg, .tickbox svg { width: 32px; height: 32px; }
-.btn { display: inline-flex; align-items: center; height: 56px; padding: 0 26px; border-radius: 14px; background: var(--ink); color: #FFFFFF; font: 500 22px/1 "Geist"; white-space: nowrap; }
-.mini { background: #FFFFFF; border-radius: 14px; padding: 18px 20px; box-shadow: inset 0 0 0 1px var(--paper-line); }
-.mini .v { font: 500 32px/1.1 "Geist"; letter-spacing: -.03em; color: var(--ink); margin: 10px 0 4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.qb { width: fit-content; max-width: 86%; margin-left: auto; padding: 18px 22px; border-radius: 20px 20px 6px 20px; background: var(--ink); color: #FFFFFF; font: 400 26px/1.38 "Geist"; letter-spacing: -.012em; }
-.ab { width: fit-content; max-width: 92%; padding: 18px 22px; border-radius: 20px 20px 20px 6px; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--paper-line); font: 400 26px/1.42 "Geist"; letter-spacing: -.012em; color: var(--ink); }
-.who { display: flex; align-items: center; gap: 16px; }
-.crow { display: flex; align-items: center; gap: 16px; min-height: 58px; }
-.krow { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; }
-.krow + .krow { box-shadow: inset 0 1px 0 var(--paper-line); }
-.track { height: 12px; border-radius: 99px; background: var(--inset); overflow: hidden; }
-.track > i { display: block; height: 100%; width: var(--w); border-radius: 99px; background: var(--fg); }
-.track > i.now { background: var(--orange); }   /* the one meter that matters; the rest stay ink */
-.app .track { background: var(--paper-inset); } .app .track > i { background: var(--orange); }   /* inside the app card: the UI's own progress bar, as before */
-[data-fit] .app { display: flex; flex-direction: column; }
-[data-fit] .app-body { flex: 1; }
+/* The band: a picture edge to edge above, a small headline and the wordmark on Paper below. */
+.band, .strip { left: 0; right: 0; background: var(--ground); padding: var(--frame); display: flex; flex-direction: column; align-items: flex-start; gap: 64px; }
+.band { bottom: 0; } .strip { top: 0; }
+.band > .mark.split, .strip > .mark.split { align-self: stretch; }
+.strip > .mark.split + * { margin-top: 40px; }
+.band .head, .strip .head { --head: 64px; line-height: 1.08; text-wrap: balance; }
+/* A company's logo, large, in white on a dark photo: the one thing that may stand on a picture. */
+.big-logo { left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 48px; }
+.big-logo img { display: block; width: auto; height: var(--logo-h, 150px); filter: brightness(0) invert(1); }
+.big-logo .sep { width: 3px; height: var(--logo-h, 150px); background: rgb(255 255 255 / .5); }
+.big-logo svg { display: block; color: var(--white); }
+/* Two names side by side on Paper, as a lockup. */
+.lockup { left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 36px; color: var(--ink); }
+.lockup .sep { width: 2px; height: 64px; background: var(--line); }
+.lockup > span:not(.mark) { font: 500 52px/1 "Geist"; letter-spacing: -.04em; }
+.lockup img { display: block; height: var(--logo-h, 60px); width: auto; filter: brightness(0); opacity: .86; }
 
-/* ─── Mosaic fields: sanna.no's glyph landscapes as a surface ─────────────────
-   Three places only: a split pane (<div class="pane" data-mosaic="green">), the band a white card stands on
-   (<div class="mosaic" data-tint="peach" style="left; top; width; height">, or a tinted Flate inset, .inset[data-tint]),
-   and a team card's frame (.tcard). Never behind text, never the whole canvas, one field per post (frames don't count).
-   The tint is the meaning: sand calm (the default), peach people or the one thing that needs you, green done/verified.
-   The engine picks the wide or the tall picture by the element's aspect and sets it as a cover background; the colour
-   under it is the picture's average, so a render without www.sanna.no still reads. A field is Paper-family: whatever it
-   holds takes the Paper tokens. Its children are placed relative to it, like a pane's. */
-.mosaic { position: absolute; overflow: hidden; }
-:is(.mosaic, .pane[data-mosaic], .inset[data-tint], .tcard) { background-color: var(--mosaic-sand); background-size: cover; background-position: center;
-  --bg: var(--paper); --fg: var(--ink); --body: var(--ink-body); --grey: var(--ink-grey); --card: var(--paper-card); --inset: var(--paper-inset);
-  --line: var(--paper-line); --rule: rgb(47 22 2 / .16); --ui: #FFFFFF; --bar: rgb(47 22 2 / .065); --surface-light: none; }
-:is(.mosaic, .pane, .inset, .tcard):is([data-tint="peach"], [data-mosaic="peach"]) { background-color: var(--mosaic-peach); }
-:is(.mosaic, .pane, .inset, .tcard):is([data-tint="green"], [data-mosaic="green"]) { background-color: var(--mosaic-green); }
-.pane[data-mosaic] { color: var(--ink); }
-/* A tinted inset outside a tile is a band: straight edges, and it may bleed off the canvas like a photo. */
-:is(.post, .pane) > .inset[data-tint] { position: absolute; border-radius: 0; }
-:is(.mosaic, .pane) > .app { position: absolute; }
-/* A white card on a mosaic (and only there) gets sanna.no's soft shadow at feed scale (the site's values × 2): on a busy
-   field a flat card loses its edge. It is its own layer (::after), so it can arrive 150 ms after the card. */
-:is(.mosaic, .pane[data-mosaic], .inset[data-tint]) > .app::after, .tcard > .tc-card::after { content: ""; position: absolute; inset: 0;
-  border-radius: inherit; pointer-events: none; box-shadow: var(--shadow-mosaic); }
+/* Logos in a calm row. */
+.logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px 56px; }
+.logos img { display: block; height: var(--h, 40px); width: auto; filter: grayscale(1); opacity: .62; }
+/* Logos in tiles on one grid: each sits centred in a cell of the same size, so unlike shapes still line up. */
+.cells { display: grid; gap: 12px; grid-auto-rows: 1fr; }
+.cells > * { position: relative; background: var(--white); border-radius: var(--r); display: grid; place-items: center; min-height: 0; }
+.inset > .cells > *, .inset > .tc-card { box-shadow: var(--lift); }
+/* A logo on art: the site's white card, small, with the art around it. */
+.cells > .inset { background: var(--inset); }
+.logo-chip { position: relative; z-index: 1; width: 320px; height: 136px; background: var(--white); border-radius: var(--r-app); box-shadow: var(--lift); display: grid; place-items: center; }
+.logo-chip img { display: block; height: var(--h, 56px); width: auto; max-width: 256px; object-fit: contain; filter: grayscale(1) brightness(.5); }
+/* A plain list the reader scans across: a hairline only because the columns need it. */
+.rows { display: grid; }
+.rows > div { display: flex; justify-content: space-between; align-items: baseline; gap: 32px; padding: 24px 0; border-top: 2px solid var(--line); font: 400 38px/1.25 "Geist"; letter-spacing: -.012em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rows > div > :last-child { color: var(--fine); white-space: nowrap; }
+/* Flat bars on a line, with a label under each. */
+.bars { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 16px; align-items: end; }
+.bars > div { display: grid; row-gap: 16px; text-align: center; height: 100%; grid-template-rows: 1fr auto; align-items: end; }
+.bars i { display: block; border-radius: 12px 12px 0 0; background: var(--inset); transform-origin: bottom; }
+.bars i.now { background: var(--orange); }
+.bars span { font: 400 30px/1.2 "Geist"; color: var(--fine); font-variant-numeric: tabular-nums; }
+.inset > .quote-card { position: relative; background: var(--white); border-radius: var(--r); padding: 56px; box-shadow: var(--lift); display: grid; row-gap: 40px; text-align: left; }
+.cells img { display: block; height: var(--h, 56px); width: auto; filter: grayscale(1) brightness(.5); }
 
-/* Team card (sanna.no/om-oss): a mosaic frame → a white card → the portrait → the name over the role, and an optional
-   green pill. Frame tint: green statsautorisert, peach a customer, sand everyone else. On a mosaic field the field is
-   the frame, so the card stands on it alone. Radii are concentric: frame 36 = card 16 + 20 padding; photo 6 = 16 − 10.
-   <figure class="tcard" data-tint="green" style="left; top; width"><div class="tc-card"><div class="tc-photo"><img …></div>
-     <figcaption class="tc-name"><p>Truls<span>Regnskap</span></p><span class="spill">Statsautorisert</span></figcaption></div></figure> */
-.tcard { position: absolute; margin: 0; padding: 20px; border-radius: 36px; overflow: hidden; }
-:is(.mosaic, .pane[data-mosaic], .inset[data-tint]) > .tcard { padding: 0; border-radius: 16px; overflow: visible; background: none !important; }
-.tc-card { position: relative; background: #FFFFFF; border-radius: 16px; padding: 10px; color: var(--ink); }
-.tc-photo { position: relative; overflow: hidden; border-radius: 6px; aspect-ratio: 10 / 11; background: var(--paper-card); }
-.tc-photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.tc-photo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; outline: 1px solid rgb(0 0 0 / .1); outline-offset: -1px; pointer-events: none; }
-.tc-name { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 22px 10px 10px; }
-.tc-name p { margin: 0; font: 500 30px/1.2 "Geist"; letter-spacing: -.025em; color: var(--ink); }
-.tc-name p span { display: block; color: var(--ink-grey); }
-.tc-name .spill { flex: none; }
+/* The receipt: the one place for Geist Mono. */
+.receipt { background: #FFFEFA; color: var(--ink); padding: 44px; font: 400 28px/1.5 "Geist Mono"; box-shadow: var(--ring), 0 30px 80px -30px rgb(47 22 2 / .26); }
+.rc-c { text-align: center; margin: 0; }
+.rc-row { display: flex; align-items: baseline; gap: 12px; }
+.rc-row > i { flex: 1; min-width: 14px; border-bottom: 3px dotted rgb(47 22 2 / .4); transform: translateY(-7px); }
+.rc-cut { border-top: 3px dashed rgb(47 22 2 / .4); margin: 26px 0; }
+.rc-total { font-size: 34px; line-height: 1.3; }
+.rc-end { height: 10px; border-block: 3px solid var(--ink); margin: 22px 0; }
+.receipt .art { position: relative; margin: 16px auto 0; }
 
-/* Charts: frosted bars on a track, lifted 8 px off the axis; the latest bar is the orange lead. */
-.bars { position: absolute; display: flex; align-items: flex-end; gap: 14px; box-shadow: inset 0 -2px 0 var(--fg); }
-.bars > i { flex: 1; display: block; margin-bottom: 10px; border-radius: 6px 6px 0 0; background: var(--bar); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
-.bars > i.now { background: rgb(255 72 0 / .86); }
-
-/* Photos: 14 px corners on the grid, or full bleed with a Night scrim under the text (the one gradient a post adds; the
-   surfaces' own top light is the kit's). */
-.photo { position: absolute; overflow: hidden; }
-.photo img, .photo canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.photo.r { border-radius: 14px; }
-/* A photo on the grid or in a frame gets a 1 px inset edge, pure black (white on Night) at 10 %: a light picture keeps
-   its corner on Paper. Not on full-bleed or pane photos. */
-.photo.r, .cframe > .photo { outline: 1px solid rgb(0 0 0 / .1); outline-offset: -1px; }
-:is(.post, .pane)[data-surface="night"] :is(.photo.r, .cframe > .photo) { outline-color: rgb(255 255 255 / .1); }
-/* The grey half of a title over a photo is milk-body, not milk-grey: on a bright patch of the picture it would vanish. */
-.post[data-photo] .grey { color: var(--milk-body); }
-.scrim-b { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgb(26 18 13 / 0) 0%, rgb(26 18 13 / .05) 16%, rgb(26 18 13 / .16) 32%, rgb(26 18 13 / .32) 47%, rgb(26 18 13 / .52) 62%, rgb(26 18 13 / .72) 76%, rgb(26 18 13 / .9) 89%, #1A120D 100%); }
-.scrim-t { position: absolute; left: 0; right: 0; top: 0; height: 280px; pointer-events: none;
-  background: linear-gradient(0deg, rgb(26 18 13 / 0) 0%, rgb(26 18 13 / .18) 45%, rgb(26 18 13 / .5) 100%); }
-
-/* Construction frame (.cframe, built by the engine): sanna.no's jobs card. The picture inside is inset 12 px and
-   resolves out of glyphs; a faint dot grid and dotted guides fade out round it; square handles on the corners; a mono
-   file name above. --cf-pad changes the inset (glyph figures use more air). */
-.cframe { position: absolute; margin: 0; color: var(--fg); }
-.cframe > .photo, .cframe > .cf-body { position: absolute; inset: var(--cf-pad, 12px); border-radius: 10px; overflow: hidden; }
-.cframe > .photo { background: var(--card); }
-.cframe .cf-deco { position: absolute; inset: 0; pointer-events: none; }
-.cframe .cf-back { position: absolute; left: -80px; top: -80px; -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent); mask-image: radial-gradient(closest-side, #000 55%, transparent); }
-.cframe .cf-front { position: absolute; inset: 0; }
-.cframe .cf-h { position: absolute; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; background: var(--bg); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--fg) 55%, transparent); z-index: 2; }
-.cframe .cf-label { position: absolute; left: 0; bottom: calc(100% + 16px); white-space: nowrap; }
-
-/* Glyph figures (data-gfig): an object in glyph cells, ink on Paper and milk on Night, one orange cell. */
-[data-gfig] svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
-[data-gfig] use { fill: none; stroke: color-mix(in srgb, var(--fg) 62%, transparent); color: color-mix(in srgb, var(--fg) 62%, transparent); }
-[data-gfig] use.lit { stroke: var(--orange); color: var(--orange); }
-
-/* Glyph canvases: fields, glyph art, cell charts */
-.field { position: absolute; inset: 0; }
-.field canvas, [data-glyph] canvas, [data-cells] > canvas, [data-ht] > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-[data-ht], [data-cells] { position: absolute; }
-.cells-ax { position: absolute; }
-.cells-ax span { position: absolute; text-align: center; }
-.cells-ax b { display: block; font-weight: 400; color: var(--fg); margin-top: 6px; }
-.cells-ax .cells-v { color: var(--fg); }
-
-/* ─── Hairline drawings as inline SVG ────────────────────────────────────────
-   <svg class="hfig" viewBox="0 0 400 320" style="left;top;width;height; --d:300ms; --hl-sw:.8; --da:1100ms">
-     <g> <g style="--i:0">…</g> <g style="--i:1">…</g> … </g></svg>
-   One <g> per part, back to front. Lines take the post's colour at full strength, in the teardowns' three weights:
-   outline (.sil, .hi) 1.6, edge 1.1 and crease (.lo) 1 × the base. The base is the drawing's data-stroke (1.5–2 px)
-   ÷ 1.15, about 1.3–1.75 px on the post, so the lines still read at a third of the size. Plates are filled with the
-   surface, so a near part hides what is behind it. --hl-sw is the data-stroke in viewBox units (stroke × viewBox width ÷ width).
-   Each part rises 6 units and fades in, 35 ms apart; the one [data-accent] path (orange) fades in last, at --da. */
-.hfig { position: absolute; display: block; overflow: visible; color: var(--fg); --hl-sw: .6; }
-.hfig { --hl-px: calc(var(--hl-sw) * 1px / 1.15); }   /* the base weight in viewBox units: about 2 px on the post, so lines hold at a third of the size */
-.hfig path { fill: var(--bg); stroke: currentColor; stroke-width: calc(var(--hl-px) * 1.1); stroke-linejoin: round; stroke-linecap: round; }
-.hfig .sil, .hfig .hi { stroke-width: calc(var(--hl-px) * 1.6); }
-.hfig .lo { stroke-width: var(--hl-px); }
-.hfig .nf { fill: none; }
-.hfig .fo { stroke: none; }
-.hfig .dash { fill: none; stroke-width: var(--hl-px); stroke-dasharray: calc(var(--hl-px) * 3) calc(var(--hl-px) * 6); }
-.hfig [data-accent] { stroke: var(--orange); }
-
-/* ─── Motion ─────────────────────────────────────────────────────────────────
-   data-in="rise | lift | fade | pop | draw | grow" + style="--d: 300ms"; data-words on a heading.
-   One curve. Blocks rise 24 px, rows lift 12 px. Everything has landed by 2.5 s and rests by 3.0 s. */
-[data-in] { opacity: 0; }
-.is-on [data-in] { animation-duration: var(--dur, .9s); animation-timing-function: var(--ease); animation-fill-mode: both; animation-delay: var(--d, 0ms); }
-.is-on [data-in="rise"] { animation-name: rise; }
-.is-on [data-in="lift"] { animation-name: lift; --dur: .7s; }
-.is-on [data-in="fade"] { animation-name: fade; }
-.is-on [data-in="pop"]  { animation-name: pop; --dur: .4s; }
-.is-on [data-in="draw"] { animation-name: draw; --dur: 1.1s; transform-origin: var(--origin, left center); }
-.is-on [data-in="grow"] { animation-name: grow; --dur: 1s; transform-origin: center bottom; }
-.is-on [data-in="plate"] { animation-name: plate; }   /* tiles, cards, frames: opaque after the first fifth, so nothing shows through */
-@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-@keyframes lift { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+/* Motion. A post at rest is simply the post: what is hidden sits in a keyframe's from. */
+.is-on .m { animation: rise var(--in) var(--ease) var(--d, 0ms) both; }
+.is-on .m-rest { animation: fade var(--in) var(--ease) var(--d, 0ms) both; }
+.is-on .w { animation: inkIn var(--in) var(--ease) var(--d, 0ms) both; }
+.is-on .w.lit { animation: litIn var(--in) var(--ease) var(--lit, 1400ms) both; }
+.is-on .lit.lone { animation: inkLit var(--in) var(--ease) var(--lit, 1400ms) both; }
+.is-on .pop { animation: pop 300ms cubic-bezier(.2, 0, 0, 1) var(--d, 0ms) both; }
+.is-on .grow { animation: grow 700ms cubic-bezier(.33, 1, .68, 1) var(--d, 0ms) both; }
+.is-on .typing { animation: typing 700ms linear var(--d, 0ms) both; }
+.is-on .typing i { animation: tick 420ms ease-in-out calc(var(--d, 0ms) + var(--i) * 90ms) 2 both; }
+.is-on .settle { animation: settle 2400ms cubic-bezier(.33, 1, .68, 1) both; }
+.is-on .print { animation: print 1700ms steps(40) var(--d, 0ms) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(var(--in-y)); filter: blur(var(--in-blur)); } to { opacity: 1; transform: none; filter: blur(0); } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes pop  { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: none; } }
-@keyframes draw { from { opacity: 1; transform: scaleX(0); } to { opacity: 1; transform: none; } }
-@keyframes grow { from { opacity: 1; transform: scaleY(0); } to { opacity: 1; transform: none; } }
-@keyframes plate { 0% { opacity: 0; transform: translateY(24px); } 22% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes inkIn { from { color: var(--body); } }
+@keyframes litIn { from { color: var(--body); } to { color: var(--orange); } }
+@keyframes inkLit { from { color: var(--ink); } to { color: var(--orange); } }
+@keyframes pop { from { opacity: 0; transform: scale(.25); filter: blur(var(--in-blur)); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes grow { from { transform: scaleY(.04); } to { transform: none; } }
+@keyframes typing { 0%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes tick { 50% { transform: translateY(-14px); } }
+@keyframes settle { from { scale: 1.035; } to { scale: 1; } }
+@keyframes print { from { transform: translateY(var(--from, 40%)); } to { transform: none; } }
+.reduced .is-on .m, .reduced .is-on .pop, .reduced .is-on .grow, .reduced .is-on .print { animation: fade var(--in) var(--ease) var(--d, 0ms) both; }
+.reduced .is-on .settle, .reduced .is-on .typing, .reduced .is-on .typing i { animation: none; }
 
-[data-words] .w { display: inline-block; opacity: 0; }
-.is-on [data-words] .w { animation: riseBlur .85s var(--ease) both; animation-delay: calc(var(--d, 0ms) + var(--wi) * var(--stagger)); }
-.is-on [data-words] .w.lit { animation: riseBlur .85s var(--ease) both, lightUp .9s var(--ease) both;
-  animation-delay: calc(var(--d, 0ms) + var(--wi) * var(--stagger)), calc(var(--d, 0ms) + var(--litoff)); }
-@keyframes riseBlur { from { opacity: 0; transform: translateY(.16em); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
-@keyframes lightUp { to { color: var(--orange); } }
-
-.is-on .drift { animation: drift 9s cubic-bezier(.23, 1, .32, 1) both; }
-@keyframes drift { from { transform: scale(1.06); } to { transform: none; } }
-
-.is-on .hfig > g > * { animation: hl-in .9s var(--ease) both; animation-delay: calc(var(--d, 0ms) + var(--i, 0) * 35ms); }
-.is-on .hfig [data-accent] { animation: hl-accent .8s var(--ease) both; animation-delay: calc(var(--d, 0ms) + var(--da, 600ms)); }
-@keyframes hl-in { from { stroke-opacity: 0; transform: translateY(6px); } to { stroke-opacity: 1; transform: none; } }   /* fills stay solid: no x-ray */
-@keyframes hl-accent { from { opacity: 0; } to { opacity: 1; } }
-
-/* data-in="settle": a white card on a mosaic that is part of the poster: there at t=0, 16 px low, it settles into place;
-   its shadow (the ::after layer) arrives 150 ms after the card starts. */
-[data-in="settle"] { opacity: 1; }
-.is-on [data-in="settle"] { animation-name: settle; }
-@keyframes settle { from { transform: translateY(16px); } to { transform: none; } }
-.is-on :is(:is(.mosaic, .pane[data-mosaic], .inset[data-tint]) > .app, .tcard > .tc-card)::after { animation: fade .6s var(--ease) both; animation-delay: calc(var(--d, 0ms) + 150ms); }
-/* Lit words: <span class="lit"> on the closing words of a statement or a title's ink line, sanna.no's hero move. They
-   arrive in ink and turn orange last: inside data-words when the line has landed (like <em>), elsewhere at --lit (1600). */
-.is-on .lit:not([data-words] .lit, use) { animation: lightUp .9s var(--ease) both; animation-delay: var(--lit, 1600ms); }
-
-.reduced .is-on [data-in], .reduced .is-on [data-words] .w { animation-name: fade !important; }
-.reduced .is-on [data-in="settle"] { animation-name: none !important; }
-.reduced .is-on [data-words] .w.lit { animation-name: fade, lightUp !important; }
-.reduced .is-on .drift { animation: none !important; }
-.still [data-in], .still [data-words] .w, .still .drift, .still .hfig * { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
-.still [data-words] .w.lit, .still .lit:not(use) { color: var(--orange); }
-.still .lit, .still :is(.mosaic, .pane, .inset, .tcard) *::after { animation: none !important; }
-
-/* ─── v2.1 shared parts (round-1 reports: rebuilt per post, now in the kit) ───────────────────────────────────
-   .facts       fact cells grouped by space: a mono label over the value. <div class="facts abs" style="grid-template-columns:…">
-                  <div><span class="meta">Når</span><p class="v">Torsdag 6. november</p></div> …</div>
-   .lead-rule   a 2 px orange line over one rule of a ruled list, rarely: <i class="lead-rule" data-in="draw" style="left;top;width;--d"></i>
-   .mk.open     an empty check box for checklists the reader ticks
-   data-in="open" + --dy/--dx   a part that starts displaced and settles (teardown plates closing or separating)
-   data-fade="top|bottom|left|right" on a .field   the texture fades out toward that edge, away from text */
-.facts { display: grid; column-gap: 24px; row-gap: 36px; }
-.facts > * { margin: 0; }
-.facts .meta { display: block; margin-bottom: 10px; }
-.facts .v { font: 500 28px/1.3 "Geist"; letter-spacing: -.015em; color: var(--fg); margin: 0; }
-.facts .v .grey { font-weight: 400; }
-.lead-rule { position: absolute; display: block; height: 2px; background: var(--orange); }
-.mk.open { background: transparent; box-shadow: inset 0 0 0 2px var(--rule); }
-:is(.post, .pane)[data-surface="night"] .mk.open { background: transparent; }
-.is-on [data-in="open"] { animation-name: open; --dur: 1.3s; animation-timing-function: var(--ease-move); }
-@keyframes open { from { opacity: 1; transform: translate(var(--dx, 0px), var(--dy, 0px)); } to { opacity: 1; transform: none; } }
-.field[data-fade="top"]    { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--fade, 45%)); mask-image: linear-gradient(to bottom, transparent, #000 var(--fade, 45%)); }
-.field[data-fade="bottom"] { -webkit-mask-image: linear-gradient(to top, transparent, #000 var(--fade, 45%)); mask-image: linear-gradient(to top, transparent, #000 var(--fade, 45%)); }
-.field[data-fade="left"]   { -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade, 45%)); mask-image: linear-gradient(to right, transparent, #000 var(--fade, 45%)); }
-.field[data-fade="right"]  { -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--fade, 45%)); mask-image: linear-gradient(to left, transparent, #000 var(--fade, 45%)); }
-/* data-fit="crop" on an .inset: the hero card keeps equal margins left, top and right (--m, default 56 px) and runs
-   off the inset's bottom edge, as if the list continued. */
-.inset[data-fit="crop"] { display: block; }
-.inset[data-fit="crop"] > .app { position: absolute; left: var(--m, 56px); right: var(--m, 56px); top: var(--m, 56px); width: auto !important; min-height: 0 !important; }
-.still [data-in="open"] { animation: none !important; transform: none !important; opacity: 1 !important; }
-
-/* A customer logo as a mask, so it takes the ink of the surface: <span class="lmark" style="--src:url(…svg); width; height"></span> */
-.lmark { display: block; background: currentColor; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
-.mk.empty { background: transparent; box-shadow: inset 0 0 0 2px var(--rule); }
-
-/* The orange as a small mark: .tag-o (a 16 px square, then a mono word) and .o-bar (136 × 4, 48 px above a big number). */
-.tag-o { margin: 0; display: inline-flex; align-items: center; gap: 12px; font: 400 22px/1 "Geist Mono"; letter-spacing: .01em; color: var(--fg); }
-.tag-o::before { content: ""; width: 16px; height: 16px; background: var(--orange); flex: none; }
-.o-bar { position: absolute; display: block; width: 136px; height: 4px; background: var(--orange); }
-/* Teardown plates: <svg class="hfig" data-explode> with <g style="--i:n; --dy:-40px"> per plate. Each plate slides from the
-   closed stack to its place (second curve, --ease-move), never semi-transparent. */
-.is-on .hfig[data-explode] > g > * { animation: open 1s var(--ease-move) both; animation-delay: calc(var(--d, 0ms) + var(--i, 0) * 100ms); }
-.numcol { font-variant-numeric: tabular-nums; text-align: right; }
-/* data-poster: drawing parts that are there from t=0 (the poster layer). On the .hfig: every part but the accent;
-   on one part <g data-poster>: that part. data-out + --d: something that gives way (a state swap in a carousel). */
-.is-on .hfig[data-poster] > g > *:not([data-accent]), .is-on .hfig > g > [data-poster], .is-on .hfig > g > [data-poster] * { animation: none !important; }
-.is-on [data-out] { animation: out .45s var(--ease) both; animation-delay: var(--d, 0ms); }
-@keyframes out { from { opacity: 1; } to { opacity: 0; } }
-.still [data-out] { display: none; }
-/* The page around the posts (not part of the posts) */
-html, body { margin: 0; min-height: 100%; background: #D6CFC3; }
-body { display: grid; place-items: center; min-height: 100vh; cursor: pointer; }
-.posts { display: flex; align-items: flex-start; }
-.frame { position: relative; overflow: hidden; border-radius: 6px; flex: none; }
-.frame > .post { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
-.hint { position: fixed; right: 20px; bottom: 16px; margin: 0; font: 400 12px/1 "Geist Mono", monospace; color: #6F6156; }
+/* The buttons under each option. Not part of the posts. */
+.tools button { font: inherit; color: #E8E0D2; background: rgb(251 248 240 / .1); border: 1px solid transparent; border-radius: 8px; padding: 9px 12px; cursor: pointer; transition: background-color 150ms ease-out, scale 160ms ease-out; font-variant-numeric: tabular-nums; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { .tools button:hover { background: rgb(251 248 240 / .18); } }
+.tools button:not(:disabled):active { scale: .97; }
+.tools button:focus-visible { outline: 2px solid #FF692E; outline-offset: 3px; }
+.tools button:disabled { cursor: progress; opacity: .55; }
+.tools .status { flex-basis: 100%; color: #FF692E; padding-top: 4px; }
+.tools .status:empty { display: none; }
+.hint { padding: 0 24px 28px; text-align: center; margin: 0; font: 400 12px/1 "Geist"; color: #76675C; }
 html.solo, html.solo body { background: transparent; display: block; min-height: 0; }
-html.solo .frame { border-radius: 0; }
+html.solo .posts { display: block; padding: 0; min-height: 0; }
+html.solo .variant { display: contents; }
 html.solo .frame > .post { transform: none !important; }
 html.solo .hint { display: none; }
-/* Options (<section class="variant" data-name="…">): one shown at a time; the others stay laid out, off screen */
-.variant { display: flex; align-items: flex-start; }
-.variant:not(.on) { position: absolute; left: -100000px; top: 0; visibility: hidden; }
-html.solo .variant { display: contents; }
-/* The bars: options at the top, downloads at the bottom (not part of the posts) */
-.bar { position: fixed; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; max-width: calc(100vw - 32px); cursor: default; font: 400 12px/1 "Geist Mono", ui-monospace, monospace; color: #6F6156; }
-.bar.picker { top: 16px; }
-.bar.dl { bottom: 44px; }
-.bar .lbl { margin-right: 6px; }
-.bar button { font: inherit; color: #2F1602; background: rgb(251 248 240 / .72); border: 1px solid rgb(47 22 2 / .14); border-radius: 999px; padding: 9px 14px; cursor: pointer; transition: background-color 150ms ease-out, transform 150ms ease-out; font-variant-numeric: tabular-nums; }
-.bar button:hover { background: #FBF8F0; }
-.bar button:active:not(:disabled) { transform: scale(.97); }
-.bar button:focus-visible { outline: 2px solid #2F1602; outline-offset: 2px; }
-.bar button[aria-pressed="true"] { background: #2F1602; border-color: #2F1602; color: #FBF8F0; }
-.bar button:disabled { cursor: progress; opacity: .55; }
-.bar .status { flex-basis: 100%; text-align: center; color: #B3261E; }
-.bar .status:empty { display: none; }
-@media print { .bar, .hint { display: none; } }
+@media print { .tools, .opt-name, .hint { display: none; } }
 </style>
 </head>
 <body>
 <main class="posts">
 
-<!-- posts go here: one <style> + <article class="post"> per post, several articles = a carousel -->
+<!-- posts go here -->
 
 </main>
-<p class="hint">Klikk eller R: spill av igjen · S: stillbilde · Dra et bilde inn på et foto for å bytte det</p>
+<p class="hint">M: mobilstørrelse · + og −: zoom · Dra et bilde inn på et foto for å bytte det</p>
 <script>
-/* ═════════════════════════════════════════════════════════════════════════════
-   SANNA SOCIAL KIT · engine. Chrome, choreography, numbers, typing, glyphs, construction frames, glyph figures,
-   cell charts and equal-margin app cards: the Sanna slides engine, per post instead of per slide. No dependencies.
-
-   SannaKit.init(root)        wires every .post inside root (once). Returns a promise that resolves when images are in.
-   SannaKit.play(post)        plays the post's arrival from the start (call again to replay).
-   SannaKit.final(post)       shows the resting frame.
-   SannaKit.seek(post, ms)    shows the exact frame at ms after the start (video export). Deterministic.
-   SannaKit.duration(post)    ms until the last thing has landed.
-   URL: ?still → every post at rest · ?t=1200 → every post at that frame · KIT_DPR sets the canvas resolution.
-   ═════════════════════════════════════════════════════════════════════════════ */
+/* The post's dithered art, put in by scripts/assemble.py: only what the posts use. */
+window.SANNA_ART = {};
+/* art goes here */
+</script>
+<script>
+/* SANNA SOCIAL KIT · engine. No dependencies.
+   SannaKit.init(root)      wires every .post and waits for its pictures.
+   SannaKit.play(post)      the arrival, from the start.
+   SannaKit.final(post)     the resting frame.
+   SannaKit.seek(post, ms)  the exact frame at ms, for the video.
+   SannaKit.duration(post)  ms until the last thing has landed. */
 (() => {
-const params = new URLSearchParams(location.search);
-const STILL = params.has("still");
-const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches && !params.has("t");
-const DPR = window.KIT_DPR || Math.min(2, devicePixelRatio || 1);
-document.documentElement.classList.toggle("still", STILL);
-document.documentElement.classList.toggle("reduced", REDUCED && !STILL);
-
+const P = new URLSearchParams(location.search);
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches && !P.has("post");
+document.documentElement.classList.toggle("reduced", REDUCED);
+const DOT = 4, START = .85;                 // the first frame already shows 85 % of the art's dots, so a face is a face
 const BOLT = "M 11.667 0 C 12.178 0 12.596 0.411 12.558 0.917 C 12.457 2.22 12.146 3.499 11.634 4.705 C 11.403 5.249 11.132 5.776 10.825 6.282 C 10.472 6.86 10.296 7.15 10.402 7.336 C 10.508 7.523 10.833 7.523 11.483 7.523 L 19.074 7.523 C 19.49 7.523 19.841 7.794 19.958 8.168 C 19.985 8.254 20 8.345 20 8.44 L 20 11.472 C 20 11.978 19.584 12.383 19.076 12.444 C 15.566 12.866 12.8 15.607 12.374 19.085 C 12.313 19.588 11.904 20 11.393 20 L 8.333 20 C 7.822 20 7.404 19.589 7.441 19.083 C 7.587 17.12 8.2 15.218 9.23 13.534 C 9.584 12.956 9.76 12.667 9.654 12.48 C 9.548 12.294 9.223 12.294 8.573 12.294 L 0.926 12.294 C 0.415 12.294 0 11.883 0 11.376 L 0 8.417 C 0 7.91 0.416 7.505 0.924 7.445 C 1.616 7.363 2.294 7.189 2.94 6.928 C 3.869 6.553 4.716 6.001 5.432 5.303 C 6.143 4.609 6.709 3.782 7.097 2.87 C 7.362 2.245 7.539 1.587 7.624 0.915 C 7.687 0.412 8.096 0 8.607 0 L 11.667 0 Z";
 const WORDMARK = "M 0 7.988 L 3.103 7.988 C 3.154 8.326 3.303 8.623 3.549 8.879 C 3.804 9.125 4.148 9.314 4.578 9.448 C 5.008 9.581 5.515 9.647 6.099 9.647 C 6.908 9.647 7.548 9.54 8.019 9.325 C 8.49 9.11 8.726 8.797 8.726 8.388 C 8.726 8.08 8.587 7.839 8.311 7.666 C 8.044 7.491 7.538 7.363 6.79 7.282 L 4.609 7.067 C 3.042 6.923 1.905 6.57 1.198 6.007 C 0.502 5.433 0.154 4.655 0.154 3.672 C 0.154 2.883 0.379 2.217 0.83 1.674 C 1.29 1.121 1.936 0.707 2.765 0.43 C 3.605 0.143 4.588 0 5.715 0 C 6.811 0 7.784 0.158 8.633 0.476 C 9.483 0.783 10.16 1.224 10.661 1.797 C 11.163 2.36 11.44 3.021 11.491 3.779 L 8.403 3.779 C 8.362 3.492 8.224 3.246 7.988 3.042 C 7.763 2.827 7.451 2.662 7.051 2.55 C 6.662 2.427 6.196 2.366 5.653 2.366 C 4.906 2.366 4.311 2.468 3.871 2.673 C 3.441 2.877 3.226 3.169 3.226 3.549 C 3.226 3.835 3.354 4.066 3.61 4.24 C 3.866 4.404 4.332 4.527 5.008 4.609 L 7.343 4.839 C 8.429 4.951 9.294 5.136 9.939 5.392 C 10.595 5.638 11.066 5.981 11.353 6.421 C 11.64 6.851 11.783 7.394 11.783 8.05 C 11.783 8.838 11.542 9.535 11.061 10.139 C 10.59 10.733 9.924 11.194 9.064 11.521 C 8.203 11.849 7.195 12.013 6.037 12.013 C 4.86 12.013 3.82 11.849 2.919 11.521 C 2.028 11.184 1.326 10.712 0.814 10.108 C 0.31 9.514 0.023 8.767 0 7.988 Z M 14.852 9.494 L 14.852 7.051 L 22.809 7.051 L 22.809 9.494 Z M 20.874 0.246 L 26.158 11.767 L 22.917 11.767 L 18.446 1.536 L 19.337 1.536 L 14.868 11.767 L 11.626 11.767 L 16.895 0.246 L 20.874 0.246 Z M 37.805 9.663 L 36.853 9.847 L 36.853 0.246 L 39.802 0.246 L 39.802 11.767 L 35.977 11.767 L 29.141 2.166 L 30.078 1.997 L 30.078 11.767 L 27.129 11.767 L 27.129 0.246 L 31.077 0.246 Z M 52.504 9.663 L 51.551 9.847 L 51.551 0.246 L 54.501 0.246 L 54.501 11.767 L 50.676 11.767 L 43.84 2.166 L 44.777 1.997 L 44.777 11.767 L 41.827 11.767 L 41.827 0.246 L 45.775 0.246 Z M 58.691 9.494 L 58.691 7.051 L 66.649 7.051 L 66.649 9.494 Z M 64.713 0.246 L 69.998 11.767 L 66.756 11.767 L 62.286 1.536 L 63.177 1.536 L 58.707 11.767 L 55.465 11.767 L 60.735 0.246 Z";
-/* The logo as markup: bolt h px, wordmark beside it. */
-const sannaLogo = (h = 30) => `<span class="sl" style="display:inline-flex;align-items:center;gap:${Math.round(h * .45)}px;color:inherit"><svg width="${h}" height="${h}" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="${BOLT}"/></svg><svg width="${(h * 3.57).toFixed(1)}" height="${(h * .612).toFixed(1)}" viewBox="0 0 69.998 12.013" aria-hidden="true"><path fill="currentColor" d="${WORDMARK}"/></svg></span>`;
-
-/* ── Helpers ────────────────────────────────────────────────────────────── */
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const expoOut = p => (p >= 1 ? 1 : 1 - Math.pow(2, -10 * p));
-const ownDelay = el => el.dataset.d || el.style.getPropertyValue("--d");
-/* A component's delay is its own (data-d or --d) or, if it has none, that of the nearest ancestor that has one:
-   a counter inside a block that rises at 600 ms starts counting at 600 ms, not while it is still invisible. */
-const delayOf = el => { for (let e = el; e && !e.classList?.contains("post"); e = e.parentElement) { const v = ownDelay(e); if (v) return parseFloat(v) || 0; } return 0; };
-const NB = new Intl.NumberFormat("nb-NO");
-const postOf = el => el.closest(".post");
-const isNight = el => postOf(el).dataset.surface === "night";
-
-/* A component starts when its post plays. start() runs it in real time; seek(ms) draws the frame at ms after the
-   post started; final() draws the rest pose. dur (ms) is how long it runs after its delay. */
-class Comp {
-  constructor(el) { this.el = el; this.raf = 0; this.ready = Promise.resolve(); this.dur = 0; }
-  get delay() { return delayOf(this.el); }
-  start() { this.stop(); this.t0 = performance.now() + this.delay; this.reset(); if (STILL) return this.final();
-    const loop = now => { if (this.frame((now - this.t0) / 1000) !== false) this.raf = requestAnimationFrame(loop); };
-    this.raf = requestAnimationFrame(loop); }
-  stop() { cancelAnimationFrame(this.raf); }
-  seek(ms) { this.stop(); this.reset(); const t = (ms - this.delay) / 1000; if (t >= 0) this.frame(t); }
-  reset() {} final() {} frame() { return false; }
-}
-
-class Counter extends Comp {
-  constructor(el) { super(el); this.dur = +el.dataset.dur || 1200; }
-  reset() {
-    this.to = +this.el.dataset.count;
-    // reserve the final width so whatever follows the number doesn't slide as digits appear
-    Object.assign(this.el.style, { display: "inline-block", textAlign: "right", minWidth: "" });
-    this.el.classList.add("counting");   // tabular while it counts: the digits don't shift
-    this.el.textContent = NB.format(this.to); this.el.style.minWidth = this.el.offsetWidth + "px";
-    this.el.textContent = NB.format(0);
-  }
-  frame(t) { if (this.to < 10) { this.final(); return false; }   // single digits don't count: they just are
-    const p = clamp(t / (this.dur / 1000)); if (p >= 1) { this.final(); return false; } this.el.textContent = NB.format(Math.round(expoOut(p) * this.to)); return true; }
-  final() { this.el.classList.remove("counting"); this.el.style.minWidth = ""; this.el.textContent = NB.format(+this.el.dataset.count); }   // at rest: proportional, set like a word
-}
-
-class Typer extends Comp {   // data-type="…", data-speed = ms per character (default 38)
-  constructor(el) { super(el); this.ms = +el.dataset.speed || 38; this.dur = el.dataset.type.length * this.ms; }
-  reset() { this.text = this.el.dataset.type; this.el.textContent = ""; }
-  frame(t) { const n = clamp(Math.floor(t * 1000 / this.ms), 0, this.text.length); this.el.textContent = this.text.slice(0, n); return n < this.text.length; }
-  final() { this.el.textContent = this.el.dataset.type; }
-}
-
-/* ── Glyphs: sanna.no's ▢▣▤▥▦▧▨▩■ cells, drawn as paths so they stay crisp ── */
-const BAYER = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21].map(v => v / 64);
-const LEVELS = [0, 1, 3, 6, 2, 5, 8, 9];   // glyph kinds from empty to solid
-const rgbOf = h => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
-const mix = (a, b, p) => { const A = rgbOf(a), B = rgbOf(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * p)).join(",")})`; };
-const TONES = {
-  night: { bg: "#1A120D", n: [.16, .26, .38, .52, .7, .9].map(p => mix("#1A120D", "#F3ECE0", p)),
-           o: [.55, .8, 1].map(p => mix("#1A120D", "#FF4800", p)), g: [.45, .7, .95].map(p => mix("#1A120D", "#B3BF3E", p)) },
-  paper: { bg: "#FBF8F0", n: [.12, .2, .3, .45, .64, .88].map(p => mix("#FBF8F0", "#2F1602", p)),
-           o: [.4, .65, 1].map(p => mix("#FBF8F0", "#FF4800", p)), g: [.45, .7, 1].map(p => mix("#FBF8F0", "#8F9C22", p)) },
-  whisper: { bg: "#1A120D", n: [.1, .14, .18, .23, .29, .36].map(p => mix("#1A120D", "#F3ECE0", p)),
-           o: [.35, .62, .95].map(p => mix("#1A120D", "#FF4800", p)), g: [.3, .5, .7].map(p => mix("#1A120D", "#B3BF3E", p)) },
-  whisperPaper: { bg: "#FBF8F0", n: [.1, .15, .2, .26, .33, .4].map(p => mix("#FBF8F0", "#2F1602", p)),
-           o: [.35, .62, .95].map(p => mix("#FBF8F0", "#FF4800", p)), g: [.3, .5, .7].map(p => mix("#FBF8F0", "#8F9C22", p)) },
-};
-
-function drawGlyph(ctx, x, y, s, kind, color) {
-  if (kind <= 0) return;
-  const lw = Math.max(1, s * .1);
-  ctx.fillStyle = color; ctx.strokeStyle = color;
-  if (kind === 9) { ctx.fillRect(x, y, s, s); return; }
-  ctx.lineWidth = lw; const h = lw / 2; ctx.strokeRect(x + h, y + h, s - lw, s - lw);
-  const i = s * .28;
-  if (kind === 2) { ctx.fillRect(x + i, y + i, s - 2 * i, s - 2 * i); return; }
-  if (kind === 1) return;
-  ctx.save(); ctx.beginPath(); ctx.rect(x + lw, y + lw, s - 2 * lw, s - 2 * lw); ctx.clip();
-  ctx.lineWidth = lw * .8; ctx.beginPath();
-  const n = 3, st = s / (n + 1);
-  if (kind === 3 || kind === 5) for (let k = 1; k <= n; k++) { ctx.moveTo(x, y + k * st); ctx.lineTo(x + s, y + k * st); }
-  if (kind === 4 || kind === 5) for (let k = 1; k <= n; k++) { ctx.moveTo(x + k * st, y); ctx.lineTo(x + k * st, y + s); }
-  if (kind === 6 || kind === 8) for (let k = -n; k <= n; k++) { ctx.moveTo(x + k * st * 1.4, y + s); ctx.lineTo(x + k * st * 1.4 + s, y); }
-  if (kind === 7 || kind === 8) for (let k = -n; k <= n; k++) { ctx.moveTo(x + k * st * 1.4, y); ctx.lineTo(x + k * st * 1.4 + s, y + s); }
-  ctx.stroke(); ctx.restore();
-}
-
-/* Every (kind × colour) pre-drawn once; a frame is then just drawImage calls. */
-class Atlas {
-  constructor(tone, s) {
-    this.colors = [...tone.n, ...tone.o, ...tone.g]; this.s = s;
-    this.c = document.createElement("canvas"); this.c.width = s * 10; this.c.height = s * this.colors.length;
-    const x = this.c.getContext("2d");
-    this.colors.forEach((col, ci) => { for (let k = 1; k <= 9; k++) drawGlyph(x, k * s, ci * s, s, k, col); });
-  }
-  put(ctx, kind, ci, dx, dy) { const s = this.s; ctx.drawImage(this.c, kind * s, ci * s, s, s, dx, dy, s, s); }
-}
-const N = l => l, O = l => 6 + l;   // colour index: neutral 0–5, orange 6–8
-
-class GlyphGrid extends Comp {
-  constructor(el, cellCss) {
-    super(el);
-    this.cv = el.querySelector("canvas") || el.appendChild(document.createElement("canvas"));
-    this.ctx = this.cv.getContext("2d");
-    this.tone = TONES[el.dataset.tone || (isNight(el) ? "night" : "paper")]; this.cellCss = cellCss;
-    const W = el.offsetWidth, H = el.offsetHeight;
-    this.W = W; this.H = H; this.cv.width = Math.round(W * DPR); this.cv.height = Math.round(H * DPR);
-    this.cols = Math.ceil(W / cellCss); this.rows = Math.ceil(H / cellCss);
-    this.cell = cellCss * DPR; this.gs = Math.max(3, Math.round(this.cell * .78)); this.off = Math.round((this.cell - this.gs) / 2);
-    this.atlas = new Atlas(this.tone, this.gs);
-    this.rnd = Float32Array.from({ length: this.cols * this.rows }, (_, i) => ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1);
-  }
-  put(kind, ci, cx, cy) { this.atlas.put(this.ctx, kind, ci, Math.round(cx * this.cell) + this.off, Math.round(cy * this.cell) + this.off); }
-}
-
-/* data-glyph="reveal": glyphs that resolve into the photo (inside a construction frame, or a portrait).
-   data-glyph="art": an image redrawn as glyphs, tone-on-tone. Both rest once built. */
-class GlyphImage extends GlyphGrid {
-  constructor(el) {
-    super(el, +el.dataset.cell || 6);
-    this.mode = el.dataset.glyph; this.ok = false;
-    this.dur = this.mode === "reveal" ? (+el.dataset.dur || 1100) : 1800;
-    const src = el.dataset.src || (el.querySelector("img") || {}).src;
-    const im = new Image(); im.crossOrigin = "anonymous";
-    const loaded = new Promise((res, rej) => { im.onload = res; im.onerror = rej; });
-    im.src = src;
-    this.ready = loaded.then(() => { this.sample(im); this.ok = true; }).catch(() => { this.ok = false; });
-  }
-  sample(im) {
-    const { cols, rows, W, H } = this, k = 4, c = document.createElement("canvas");
-    c.width = cols * k; c.height = rows * k;
-    const x = c.getContext("2d"), sc = k / this.cellCss;
-    const [fx, fy] = (this.el.dataset.pos || "50% 50%").split(" ").map(v => parseFloat(v) / 100);
-    const s = Math.max(W / im.naturalWidth, H / im.naturalHeight), dw = im.naturalWidth * s, dh = im.naturalHeight * s;
-    x.fillStyle = this.tone.bg; x.fillRect(0, 0, c.width, c.height);
-    x.drawImage(im, (W - dw) * fx * sc, (H - dh) * fy * sc, dw * sc, dh * sc);
-    const d = x.getImageData(0, 0, c.width, c.height).data;   // throws if the host sends no CORS header
-    const n = cols * rows, pres = new Float32Array(n);
-    const invert = this.tone === TONES.night || this.tone === TONES.whisper;
-    for (let cy = 0; cy < rows; cy++) for (let cx = 0; cx < cols; cx++) {
-      let r = 0, g = 0, b = 0;
-      for (let yy = 0; yy < k; yy++) for (let xx = 0; xx < k; xx++) { const o = ((cy * k + yy) * c.width + cx * k + xx) * 4; r += d[o]; g += d[o + 1]; b += d[o + 2]; }
-      const lum = (.2126 * r + .7152 * g + .0722 * b) / (k * k) / 255;
-      pres[cy * cols + cx] = invert ? lum : 1 - lum;
-    }
-    const sorted = Float32Array.from(pres).sort(), lo = sorted[Math.floor(n * .04)], hi = sorted[Math.floor(n * .97)] || 1;
-    this.kind = new Uint8Array(n); this.ci = new Uint8Array(n); this.th = new Float32Array(n);
-    for (let i = 0; i < n; i++) {
-      const p = clamp((pres[i] - lo) / Math.max(.05, hi - lo)), cx = i % cols, cy = (i / cols) | 0;
-      const L = p < .07 ? 0 : 1 + Math.min(6, Math.floor(p * 7));
-      this.kind[i] = LEVELS[L]; this.ci[i] = N(Math.min(5, Math.floor(p * 6)));
-      this.th[i] = .55 * (cx / cols) + .45 * BAYER[(cy % 8) * 8 + (cx % 8)];
-    }
-  }
-  reset() {
-    const { ctx, cv } = this;
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    if (this.mode === "reveal") { ctx.fillStyle = this.tone.bg; ctx.fillRect(0, 0, cv.width, cv.height); }
-    // the glyph portrait is the poster: there at t=0 (once the picture is in), the photo resolves out of it from --d
-    if (this.mode === "reveal") { if (this.ok) this.drawReveal(.38); else this.ready.then(() => { if (this.ok && !this.t0) this.drawReveal(.38); }); }
-  }
-  final() { this.ready.then(() => this.mode === "reveal" ? this.ctx.clearRect(0, 0, this.cv.width, this.cv.height) : this.drawArt(1)); }
-  frame(t) {
-    if (!this.ok) { if (this.mode === "reveal" && t > 0) { this.ctx.clearRect(0, 0, this.cv.width, this.cv.height); return false; } return true; }
-    if (REDUCED) { this.final(); return false; }
-    if (this.mode === "reveal") return this.drawReveal(.38 + .62 * clamp(t / (this.dur / 1000)));
-    this.drawArt(clamp(t / 1.8));
-    return t < 1.8;
-  }
-  drawArt(p) {
-    const { ctx, cv, cols, rows } = this;
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    for (let i = 0, n = cols * rows; i < n; i++) {
-      const a = clamp((p * 1.3 - this.th[i]) / .3);
-      if (a <= 0 || !this.kind[i]) continue;
-      if (a < 1) ctx.globalAlpha = a;
-      this.put(this.kind[i], this.ci[i], i % cols, (i / cols) | 0);
-      if (a < 1) ctx.globalAlpha = 1;
-    }
-  }
-  drawReveal(p) {
-    const { ctx, cv, cols, rows, cell } = this, p1 = clamp(p / .5) * 1.05, p2 = clamp((p - .38) / .62) * 1.05;
-    ctx.fillStyle = this.tone.bg; ctx.fillRect(0, 0, cv.width, cv.height);
-    for (let i = 0, n = cols * rows; i < n; i++) {
-      const cx = i % cols, cy = (i / cols) | 0, th = this.th[i];
-      if (p2 > th) { ctx.clearRect(Math.round(cx * cell), Math.round(cy * cell), Math.ceil(cell) + 1, Math.ceil(cell) + 1); continue; }
-      if (p1 > th && this.kind[i]) this.put(this.kind[i], this.ci[i], cx, cy);
-    }
-    return p < 1;
-  }
-}
-
-/* data-field: a glyph pattern, tone-on-tone, there at t=0 in a lighter form (so the thumbnail has it) while its detail
-   settles in from one edge over 2.2 s, then resting. data-pattern picks the shape:
-   rise (halftone density from the right edge, no shape: the default), horizon (a landscape whose ridge runs about a
-   third down its box, densest at the bottom),
-   contour (topographic lines on the right), columns (a quiet bar chart rising right), drift (sparse single glyphs).
-   Text goes where the pattern is empty. data-tone whisper (Night) or whisperPaper (Paper). */
-const hash2 = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
-const vnoise = (x, y) => {
-  const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
-  const a = hash2(xi, yi), b = hash2(xi + 1, yi), c = hash2(xi, yi + 1), d = hash2(xi + 1, yi + 1);
-  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
-};
-const fbm = (x, y) => .55 * vnoise(x, y) + .3 * vnoise(x * 2.1, y * 2.1) + .15 * vnoise(x * 4.3, y * 4.3);
-const sstep = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
-const PATTERNS = {
-  rise: (x, y, k, cx, cy) => {
-    const d = Math.pow(sstep(.46, 1.02, x), 1.7) * (.82 + .18 * fbm(x * 2.2 + 5, y * 2.2)) * (1 - .25 * sstep(.75, 1, y));
-    return BAYER[(cy % 8) * 8 + (cx % 8)] + .008 < d ? .18 + .82 * d : 0;
-  },
-  horizon: (x, y) => {
-    const hy = .3 + .06 * Math.sin(x * 6.3 + 1) + .14 * (fbm(x * 3.1, 4.2) - .5);
-    const depth = clamp((y - hy) / .55);
-    return depth > 0 ? (.2 + .8 * depth) * (.5 + .5 * fbm(x * 12, y * 7)) : 0;
-  },
-  contour: (x, y, k) => {
-    const v = vnoise(x * 1.6 * k * .56 + 1.3, y * 1.6 + 7.1) * .8 + vnoise(x * 3.1 + 4, y * 3.1) * .2 + y * .55;
-    const d = Math.abs(((v * 16) % 1) - .5);
-    return d > .41 ? (.45 + .55 * (d - .41) / .09) * sstep(.42, .95, x) * (1 - sstep(.86, 1, y)) : 0;
-  },
-  columns: (x, y) => {
-    const n = 24, c = Math.floor(x * n), inCol = (x * n) % 1 < .7;
-    const h = .08 + .6 * Math.pow(c / (n - 1), 1.5) + .04 * (hash2(c, 3) - .5), top = 1 - h;
-    return inCol && y > top ? (.3 + .7 * ((y - top) / h)) * sstep(.35, .95, x) : 0;
-  },
-  drift: (x, y) => (hash2(Math.floor(x * 397), Math.floor(y * 211)) < .09 ? .3 + .6 * fbm(x * 6, y * 6) : 0) * sstep(.3, 1, x),
-};
-class Field extends GlyphGrid {
-  constructor(el) {
-    super(el, +el.dataset.cell || 9);
-    this.dur = 2200;
-    const { cols, rows } = this, n = cols * rows, k = cols / rows, shape = PATTERNS[el.dataset.pattern] || PATTERNS.rise;
-    const flip = el.dataset.from === "left";
-    this.lv = new Uint8Array(n); this.ci = new Uint8Array(n); this.th = new Float32Array(n); this.cells = [];
-    for (let i = 0; i < n; i++) {
-      const cx = i % cols, cy = (i / cols) | 0, x0 = cx / cols, x = flip ? 1 - x0 : x0, y = cy / rows;
-      const p = clamp(shape(x, y, k, cx, cy));
-      const L = p < .07 ? 0 : 1 + Math.min(5, Math.floor(p * 6.2));
-      this.lv[i] = L; this.ci[i] = N(Math.min(5, Math.max(0, L - 1)));
-      this.th[i] = .62 * (1 - x) + .38 * BAYER[(cy % 8) * 8 + (cx % 8)];
-      if (L) this.cells.push(i);
-    }
-  }
-  reset() { this.draw(0); }   // the poster: every cell there, two steps lighter
-  final() { this.draw(1); }
-  frame(t) { if (REDUCED) { this.final(); return false; } this.draw(clamp(t / 2)); return t < 2.2; }
-  draw(p) {
-    const { ctx, cv, cols } = this;
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    for (const i of this.cells) {
-      const a = clamp((p * 1.3 - this.th[i]) / .3), cx = i % cols, cy = (i / cols) | 0;
-      if (a < 1) this.put(LEVELS[Math.max(1, this.lv[i] - 2)], Math.max(0, this.ci[i] - 2), cx, cy);
-      if (a <= 0) continue;
-      if (a < 1) ctx.globalAlpha = a;
-      this.put(LEVELS[this.lv[i]], this.ci[i], cx, cy);
-      if (a < 1) ctx.globalAlpha = 1;
-    }
-  }
-}
-
-/* data-icon: the few icons the product tiles use, drawn inline. */
-const S = 'viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+const inOut = p => p * p * (3 - 2 * p);
+const BAYER8 = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
 const ICONS = {
-  bolt: `<svg viewBox="0 0 20 20" width="100%" height="100%"><path fill="currentColor" d="${BOLT}"/></svg>`,
-  wordmark: `<svg viewBox="0 0 69.998 12.013" width="100%" height="100%"><path fill="currentColor" d="${WORDMARK}"/></svg>`,
-  dcheck: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" fill="#E9F0BF" stroke="#9DBE1E" stroke-width="1.5"/><path d="M7.7 12.4l2.9 2.9 5.7-6.1" fill="none" stroke="#5F8A00" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  tickbox: `<svg viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#2F1602"/><path d="M7 12.3l3.2 3.2L17 8.6" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  "tickbox-empty": `<svg viewBox="0 0 24 24"><rect x="1.75" y="1.75" width="20.5" height="20.5" rx="5.5" fill="#FFF" stroke="#D9D0C2" stroke-width="1.5"/></svg>`,
-  mk: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.6l4.2 4.2 8.8-9.4"/></svg>`,
-  check: `<svg ${S} stroke-width="2.4"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>`,
-  receipt: `<svg ${S}><path d="M5 2.5h10v15l-2.5-1.6L10 17.5l-2.5-1.6L5 17.5z"/><path d="M7.8 7h4.4M7.8 10.2h4.4"/></svg>`,
-  calendar: `<svg ${S}><rect x="3" y="4" width="14" height="13" rx="2.5"/><path d="M3 8.5h14M7 2.5v3M13 2.5v3"/></svg>`,
-  chat: `<svg ${S}><path d="M4 4.5h12a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H9l-4 3v-3H4A1.5 1.5 0 0 1 2.5 13V6A1.5 1.5 0 0 1 4 4.5z"/></svg>`,
-  arrow: `<svg ${S}><path d="M4 10h12M11 5l5 5-5 5"/></svg>`,
-  plus: `<svg ${S}><path d="M10 4v12M4 10h12"/></svg>`,
-  pin: `<svg ${S}><path d="M10 18s5.5-5.2 5.5-9.5a5.5 5.5 0 0 0-11 0C4.5 12.8 10 18 10 18z"/><circle cx="10" cy="8.5" r="2"/></svg>`,
-  clock: `<svg ${S}><circle cx="10" cy="10" r="7.5"/><path d="M10 6v4.2l2.8 1.8"/></svg>`,
-  doc: `<svg ${S}><path d="M5 2.5h6.5L15.5 6.5v11h-10.5z"/><path d="M11 2.5v4.5h4.5M8 11h5M8 14h5"/></svg>`,
-  bank: `<svg ${S}><path d="M2.5 7.5 10 3l7.5 4.5M4 8v7M8 8v7M12 8v7M16 8v7M2.5 17h15"/></svg>`,
-  user: `<svg ${S}><circle cx="10" cy="7" r="3.2"/><path d="M3.8 17c.8-3.2 3.3-5 6.2-5s5.4 1.8 6.2 5"/></svg>`,
-  linkedin: `<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="currentColor"/><path fill="var(--bg, #FFF)" d="M6.9 9.6h2.6V18H6.9zM8.2 5.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.2 9.6h2.5v1.15h.04c.35-.66 1.2-1.36 2.47-1.36 2.64 0 3.13 1.74 3.13 4V18h-2.6v-4.06c0-.97-.02-2.22-1.35-2.22-1.36 0-1.57 1.06-1.57 2.15V18h-2.6z"/></svg>`,
+  bolt: `<svg viewBox="0 0 20 20"><path fill="currentColor" d="${BOLT}"/></svg>`,
+  dcheck: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.75" fill="currentColor" opacity=".22"/><circle cx="12" cy="12" r="9.75" stroke="currentColor" stroke-width="1.5"/><path d="M8.25 12.5l2.6 2.6 4.9-5.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.4 4.4L19 7"/></svg>`,
+  receipt: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 3.5h13v17l-3.2-2-3.3 2-3.3-2-3.2 2z"/><path d="M9 8.5h6M9 12.5h6"/></svg>`,
+  calendar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="3.75" y="5" width="16.5" height="15.25" rx="2"/><path d="M3.75 9.75h16.5M8 3v3.5M16 3v3.5"/></svg>`,
 };
 
-/* ── Construction frames ─────────────────────────────────────────────────── */
-function buildFrame(f) {
-  const w = f.offsetWidth, h = f.offsetHeight, m = 80, r = 18, d = delayOf(f);
-  const id = "cfd" + Math.random().toString(36).slice(2, 7);
-  const back = `<svg class="cf-back" width="${w + 2 * m}" height="${h + 2 * m}" viewBox="${-m} ${-m} ${w + 2 * m} ${h + 2 * m}" aria-hidden="true">
-    <defs><pattern id="${id}" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.2" fill="currentColor" opacity=".2"/></pattern></defs>
-    <rect x="${-m}" y="${-m}" width="${w + 2 * m}" height="${h + 2 * m}" fill="url(#${id})"/>
-    <g stroke="currentColor" stroke-opacity=".3" stroke-width="1.4" stroke-dasharray=".1 6" stroke-linecap="round">
-      <path d="M${-m} 0H${w + m}M${-m} ${h}H${w + m}M0 ${-m}V${h + m}M${w} ${-m}V${h + m}"/></g></svg>`;
-  const front = `<svg class="cf-front" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">
-    <rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="${r}" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="2" stroke-dasharray=".1 8" stroke-linecap="round"/></svg>`;
-  // the frame's bones are the poster layer: there from t=0 (the video's first frame); only the file name fades in
-  const handles = [[0, 0], [w, 0], [0, h], [w, h]].map(([x, y]) => `<i class="cf-h" style="left:${x}px; top:${y}px"></i>`).join("");
-  f.insertAdjacentHTML("afterbegin", `<div class="cf-deco">${back}</div>`);
-  f.insertAdjacentHTML("beforeend", `<div class="cf-deco">${front}</div>${handles}` +
-    (f.dataset.label ? `<span class="cf-label meta" data-in="fade" style="--d:${d + 100}ms">${f.dataset.label}</span>` : ""));
+/* ── Art ─────────────────────────────────────────────────────────────────────
+   One file pixel is one dot, drawn at a whole number of canvas pixels. Pictures cover their box and crop to it (data-pos);
+   drawings (PNG) and data-whole fit inside it, whole. data-span="3" data-at="2": this box is the second of three boxes side
+   by side across one picture, so the art runs on from frame to frame in a carousel. */
+const RAMPS = {
+  sepia: [[47, 22, 2], [110, 74, 45], [188, 154, 120], [244, 234, 217], [251, 248, 240]],
+  sand:  [[88, 66, 46], [160, 136, 108], [214, 198, 172], [240, 235, 225], [251, 248, 240]],
+  green: [[60, 76, 16], [142, 160, 50], [208, 216, 144], [239, 240, 221], [251, 248, 240]],
+  peach: [[186, 58, 16], [255, 132, 84], [255, 200, 165], [255, 227, 214], [251, 248, 240]],
+};
+class Art {
+  constructor(el, i) {
+    this.el = el; this.i = i; this.raf = 0; this.d = 0;
+    this.cv = document.createElement("canvas"); this.cv.setAttribute("aria-hidden", "true"); el.prepend(this.cv);
+    const src = el.dataset.src || (window.SANNA_ART || {})[el.dataset.art];
+    this.named = src;
+    if (!src) { console.warn("Sanna: no art called " + el.dataset.art); this.ready = Promise.resolve(); return; }
+    const png = /^data:image\/png/.test(src);
+    this.whole = el.hasAttribute("data-whole") || png;
+    if (png) el.dataset.kind = "drawing";
+    const im = new Image();
+    if (/^https?:/.test(src)) im.crossOrigin = "anonymous";
+    im.src = src;
+    this.ready = im.decode().then(() => { this.im = im; this.layout(); }).catch(() => {});
+  }
+  layout() {
+    const el = this.el, im = this.im; if (!im) return false;
+    const W = el.clientWidth, H = el.clientHeight, nw = im.naturalWidth, nh = im.naturalHeight;
+    if (!W || !H) return false;
+    const live = !!el.dataset.tone, span = +el.dataset.span || 1, at = (+el.dataset.at || 1) - 1;
+    let dot = +el.dataset.dot || (el.closest(".inset, .tcard") ? 3 : DOT);   // 4 px survives the feed; behind a card 3 px stays calmer
+    if (this.whole) dot = Math.max(1, Math.floor(Math.min(W / nw, H / nh)));
+    else if (!live) while (nw * dot < W * span - .5 || nh * dot < H - .5) dot++;
+    const cols = this.whole ? nw : Math.ceil(W / dot), rows = this.whole ? nh : Math.ceil(H / dot), key = [dot, cols, rows, W, H].join();
+    if (this.key === key) return true;
+    this.key = key; this.order = null; this.dot = dot;
+    const [px, py] = (el.dataset.pos || "50% 50%").split(" ").map(v => parseFloat(v) / 100);
+    const off = document.createElement("canvas"); off.width = cols; off.height = rows;
+    const ox = off.getContext("2d", { willReadFrequently: live }); ox.imageSmoothingEnabled = live;
+    if (live) {
+      const f = Math.max(cols / nw, rows / nh), sw = cols / f, sh = rows / f;
+      ox.drawImage(im, (nw - sw) * px, (nh - sh) * py, sw, sh, 0, 0, cols, rows);
+      this.dither(ox, cols, rows);
+    } else if (span > 1) {
+      const all = Math.round(W * span / dot), x0 = Math.round((nw - all) * px);
+      ox.drawImage(im, -(x0 + Math.round(all * at / span)), -Math.round((nh - rows) * py));
+    } else ox.drawImage(im, -Math.round((nw - cols) * px), -Math.round((nh - rows) * py));
+    if (el.dataset.edge) this.edges(ox, cols, rows);
+    this.off = off; this.cols = cols; this.rows = rows;
+    const cv = this.cv; cv.width = cols; cv.height = rows; cv.style.width = cols * dot + "px"; cv.style.height = rows * dot + "px";
+    cv.style.left = (this.whole ? (W - cols * dot) / 2 : 0) + "px"; cv.style.top = (this.whole ? (H - rows * dot) / 2 : 0) + "px";
+    return true;
+  }
+  /* data-edge="top left": those edges dissolve dot by dot into what's behind, so a crop never shows a line. */
+  edges(ox, cols, rows) {
+    const sides = this.el.dataset.edge.split(/\s+/), n = Math.round(144 / this.dot);
+    ox.globalCompositeOperation = "destination-out";
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      let m = 1;
+      if (sides.includes("top")) m = Math.min(m, y / n);
+      if (sides.includes("bottom")) m = Math.min(m, (rows - 1 - y) / n);
+      if (sides.includes("left")) m = Math.min(m, x / n);
+      if (sides.includes("right")) m = Math.min(m, (cols - 1 - x) / n);
+      if (m < 1 && (BAYER8[(y & 7) * 8 + (x & 7)] + .5) / 64 > m) ox.fillRect(x, y, 1, 1);
+    }
+    ox.globalCompositeOperation = "source-over";
+  }
+  /* data-tone: a photo drawn in dots through one of the Sanna ramps, the art's recipe. */
+  dither(ox, cols, rows) {
+    const ramp = RAMPS[this.el.dataset.tone] || RAMPS.sepia, d = ox.getImageData(0, 0, cols, rows), a = d.data, step = 34;
+    for (let y = 0, i = 0; y < rows; y++) for (let x = 0; x < cols; x++, i += 4) {
+      const l = clamp((a[i] * .299 + a[i + 1] * .587 + a[i + 2] * .114) / 255 * 1.08), t = l * (ramp.length - 1), lo = Math.min(ramp.length - 2, Math.floor(t)), f = t - lo;
+      const m = [BAYER8[(y & 7) * 8 + (x & 7)], BAYER8[(x & 7) * 8 + (y & 7)], BAYER8[(7 - (y & 7)) * 8 + (x & 7)]];
+      for (let c = 0; c < 3; c++) { const v = ramp[lo][c] + (ramp[lo + 1][c] - ramp[lo][c]) * f; a[i + c] = clamp(Math.floor(v / step + (m[c] + .5) / 64) * step, 0, 255); }
+    }
+    ox.putImageData(d, 0, 0);
+  }
+  /* Blocks of 2 × 2 dots, in the order they turn: a wave from a corner mixed with Bayer order. */
+  build() {
+    const c = Math.ceil(this.cols / 2), r = Math.ceil(this.rows / 2), t = new Float32Array(c * r), far = Math.hypot(c, r) || 1, right = this.i & 1, bottom = this.i & 2;
+    for (let y = 0, i = 0; y < r; y++) for (let x = 0; x < c; x++, i++) t[i] = .4 * Math.hypot(right ? c - x : x, bottom ? r - y : y) / far + .6 * BAYER8[(y & 7) * 8 + (x & 7)] / 64;
+    this.t = t; this.bw = c; this.order = Uint32Array.from({ length: c * r }, (_, i) => i).sort((a, b) => t[a] - t[b]);
+    let lo = Infinity, hi = -Infinity; for (const v of t) { if (v < lo) lo = v; if (v > hi) hi = v; } this.lo = lo; this.hi = hi;
+    this.done = 0; this.at = -1;
+  }
+  /* The picture at ms after the post starts: it is there at t = 0 in part, then develops. */
+  draw(ms) {
+    if (!this.layout()) return;
+    if (REDUCED || /^qs-/.test(this.el.dataset.art || "") || this.el.dataset.tone) return this.final();   // dots never pierce a face
+    const x = this.cv.getContext("2d"); x.imageSmoothingEnabled = false;
+    if (!this.order) { this.build(); x.clearRect(0, 0, this.cols, this.rows); }
+    if (ms < this.at) { x.clearRect(0, 0, this.cols, this.rows); this.done = 0; }
+    this.at = ms;
+    const p = START + (1 - START) * inOut(clamp((ms - this.d) / 1600)), cut = this.lo + (this.hi - this.lo) * p;
+    let to = this.done; while (to < this.order.length && this.t[this.order[to]] <= cut) to++;
+    if (to > this.done) { x.save(); x.beginPath(); for (let j = this.done; j < to; j++) { const i = this.order[j]; x.rect((i % this.bw) * 2, ((i / this.bw) | 0) * 2, 2, 2); } x.clip(); x.drawImage(this.off, 0, 0); x.restore(); this.done = to; }
+  }
+  end() { return this.d + 1600; }
+  final() { if (!this.layout()) return; const x = this.cv.getContext("2d"); x.imageSmoothingEnabled = false; x.clearRect(0, 0, this.cols, this.rows); x.drawImage(this.off, 0, 0); if (this.order) { this.done = this.order.length; this.at = Infinity; } }
 }
 
-/* ── Words: split into spans; <em> words and a <span class="lit"> light up orange after the line lands ── */
-function splitWords(root) {
-  let i = 0; const lit = [];
-  const walk = (node, isLit) => [...node.childNodes].forEach(n => {
+/* ── Wiring: the logo, the icons, the bullet, the frames, and every block's place in the reading order. ── */
+const arts = new Map();
+const setD = (el, t) => el.style.setProperty("--d", Math.round(t) + "ms");
+/* A headline is on the post from the first frame, in grey, and inks in word by word; grey lines stay grey; lit words land last. */
+function splitWords(root, t) {
+  let i = 0; const lits = [];
+  const walk = (node, lit, grey) => [...node.childNodes].forEach(n => {
     if (n.nodeType === 3) {
+      if (grey) { i += n.textContent.trim().split(/[ \t\n]+/).length; return; }
       const frag = document.createDocumentFragment();
-      n.textContent.split(/([ \t\n\r]+)/).forEach(p => {   // a non-breaking space keeps "2 100" in one word
+      n.textContent.split(/([ \t\n]+)/).forEach(p => {
         if (!p) return;
-        if (/^[ \t\n\r]+$/.test(p)) { frag.append(" "); return; }
+        if (/^[ \t\n]+$/.test(p)) { frag.append(" "); return; }
         const w = document.createElement("span");
-        w.className = "w" + (isLit ? " lit" : ""); w.textContent = p; w.style.setProperty("--wi", i++);
-        if (isLit) lit.push(w);
+        w.className = "w" + (lit ? " lit" : ""); w.textContent = p; setD(w, t + i++ * 45);
+        if (lit) lits.push(w);
         frag.append(w);
       });
       n.replaceWith(frag);
-    } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n, isLit || n.tagName === "EM" || n.classList.contains("lit"));
+    } else if (n.nodeType === 1 && n.tagName !== "BR") {
+      if (n.classList.contains("hang")) { n.classList.add("w"); setD(n, t); return; }
+      walk(n, lit || n.classList.contains("lit"), grey || n.classList.contains("grey"));
+    }
   });
-  walk(root, false);
-  // long lines (quotes) keep the whole arrival under about 0.8 s: the stagger shrinks with the word count
-  const st = i > 20 ? Math.max(12, Math.round(760 / i)) : 38;
-  if (st !== 38) root.style.setProperty("--stagger", st + "ms");
-  const landed = (i - 1) * st + 850 + 150;
-  lit.forEach((w, j) => w.style.setProperty("--litoff", (landed + j * 90) + "ms"));
+  const wasLit = [...root.querySelectorAll(".lit")]; walk(root, false, false); wasLit.forEach(e => e.classList.remove("lit"));
+  return { n: i, lits };
 }
-
-/* ── Glyph figures (data-gfig) ───────────────────────────────────────────────
-   One object drawn from glyph cells, like the figure on sanna.no's jobs card. Use it inside a construction frame:
-   <figure class="cframe" data-label="neste-kollega.jpg" style="left;top;width;height;--d;--cf-pad:24px">
-     <div class="cf-body" data-gfig="person" aria-label="…"></div></figure>
-   Shapes: person, receipt, stack, bars, calendar, house, chat. Exactly one orange cell, which lands last. */
-const GSHAPES = {
-  person: [".......####o#.......", "......########......", "......########......", "......########......", "......########......", "......########......", "......########......", ".......######.......", "....................", "....................", "........####........", "......########......", "....############....", "...##############...", "..################..", "..################..", ".##################.", ".##################.", ".##################.", "####################", "####################", "####################"],
-  receipt: ["#.#.#.#.#.#.#", "#############", "#############", "#############", "##.......####", "#############", "##.....######", "#############", "##........###", "#############", "#############", "##......#####", "#############", "#############", "#############", "##.....###o##", "#############", "#############", "#############", "#############", "#.#.#.#.#.#.#"],
-  stack: ["....###############", "..................#", "..###############.#", "................#.#", "###############.#.#", "###############.#.#", "###############.#.#", "##........#####.#.#", "###############.#.#", "##......#######.#.#", "###############.#.#", "##.........####.#.#", "###############.#.#", "###############.#.#", "###############.#.#", "###############.#.#", "###############.#.#", "##.....#####o##.#..", "###############.#..", "###############....", "###############...."],
-  bars: ["...................", "................#o#", "................###", "................###", "................###", "................###", "............###.###", "............###.###", "............###.###", "....###.....###.###", "....###.....###.###", "....###.###.###.###", "....###.###.###.###", "###.###.###.###.###", "###.###.###.###.###", "###.###.###.###.###", "###.###.###.###.###", "###.###.###.###.###", "###.###.###.###.###", "###################"],
-  calendar: ["...##.......##...", "...##.......##...", "#################", "#################", "#################", "#################", "#...............#", "#.#.#.#.#.#.#.#.#", "#...............#", "#.#.#.#.#.#.#.#.#", "#...............#", "#.#.#.#.#.o.#.#.#", "#...............#", "#.#.#.#.#.#.#.#.#", "#...............#", "#.#.#.#.........#", "#...............#", "#################"],
-  house: ["........#........", ".......###..##...", "......#####.##...", ".....#########...", "....##########...", "...###########...", "..#############..", ".###############.", "..#############..", "..#############..", "..#...#####...#..", "..#.o.#####...#..", "..#...#####...#..", "..#####...#####..", "..#####...#####..", "..#####...#####..", "..#####...#####..", "..#####...#####.."],
-  chat: [".##################.", "####################", "####################", "####################", "###..............###", "###..##..##..##..###", "###..##..#o..##..###", "###..##..##..##..###", "###..............###", "####################", "####################", "####################", ".##################.", "...###..............", "...##...............", "...#................", "...................."]
-};
-const SEQ = [2, 6, 5, 3, 8, 7, 4];
-let gfigDefs = false;
-function buildGfig(box) {
-  if (!gfigDefs) {
-    gfigDefs = true;
-    const sym = k => {
-      const lw = 1, s = 10, h = lw / 2, i = 2.8, n = 3, st = s / (n + 1);
-      let d = `<rect x="${h}" y="${h}" width="${s - lw}" height="${s - lw}" stroke-width="${lw}"/>`;
-      if (k === 2) return d + `<rect x="${i}" y="${i}" width="${s - 2 * i}" height="${s - 2 * i}" fill="currentColor" stroke="none"/>`;
-      let p = "";
-      if (k === 3 || k === 5) for (let j = 1; j <= n; j++) p += `M0 ${j * st}H${s}`;
-      if (k === 4 || k === 5) for (let j = 1; j <= n; j++) p += `M${j * st} 0V${s}`;
-      if (k === 6 || k === 8) for (let j = -n; j <= n; j++) p += `M${j * st * 1.4} ${s}L${j * st * 1.4 + s} 0`;
-      if (k === 7 || k === 8) for (let j = -n; j <= n; j++) p += `M${j * st * 1.4} 0L${j * st * 1.4 + s} ${s}`;
-      return d + (p ? `<path d="${p}" stroke-width=".8" clip-path="url(#gfclip)"/>` : "");
-    };
-    document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-      <clipPath id="gfclip"><rect x="1" y="1" width="8" height="8"/></clipPath>
-      ${[...new Set(SEQ)].map(k => `<symbol id="gfg${k}" viewBox="0 0 10 10" overflow="hidden">${sym(k)}</symbol>`).join("")}</defs></svg>`);
-  }
-  const rows = GSHAPES[box.dataset.gfig] || GSHAPES.person, H = rows.length, W = Math.max(...rows.map(r => r.length));
-  const frame = box.closest(".cframe");
-  const d0 = (frame ? delayOf(frame) : 0) + 350 + (+box.dataset.d || 0);
-  const step = Math.min(55, 1100 / H);
-  let cells = "", lit = "";
-  rows.forEach((row, r) => [...row].forEach((ch, c) => {
-    if (ch !== "#" && ch !== "o") return;
-    const k = SEQ[(c * 3 + r * 5 + ((c * r) % 4)) % 7];
-    const on = ch === "o", d = REDUCED ? d0 : on ? d0 + H * step + 450 : d0 + (H - 1 - r) * step + ((c * 7) % 5) * 14;
-    const u = `<use${on ? ' class="lit"' : ""} href="#gfg${on ? 2 : k}" x="${c * 6 + .6}" y="${r * 6 + .6}" width="4.8" height="4.8" data-in="fade" style="--d:${d}ms; --dur:${on ? .7 : .45}s"/>`;
-    if (on) lit = u; else cells += u;
-  }));
-  const pad = 6 * (+box.dataset.pad || 3);
-  box.setAttribute("role", "img");
-  if (!box.hasAttribute("aria-label")) box.setAttribute("aria-label", "En figur tegnet i glyphs");
-  box.innerHTML = `<svg viewBox="${-pad} ${-pad} ${W * 6 + 2 * pad} ${H * 6 + 2 * pad}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${cells}${lit}</svg>`;
-}
-
-/* ── Glyph cells on a canvas: data-ht (a dithered raster) and data-cells (a chart) ─────────────────────────────
-   Absolutely placed with left/top/width/height in the style. Tone-on-tone, one orange. data-d delays the build (ms).
-   data-ht="right | right-top | numeral" (data-numeral="2 100"): a halftone field, densest where the shape is.
-     For numerals: data-align="left|right|center", and data-trim so the drawn figure (not the side bearing) meets the box edge.
-   data-cells="waffle" data-n="2100" data-cols="60" data-lit="8": n ▣ cells in reading order; the last data-lit orange.
-   data-cells="bars" data-values="60,120,…" data-per="10" data-labels="sep 2025,okt,…" data-tag: stacked glyph bars.
-   Custom: a fragment script sets el.cellData = { cells: [[col, row, kind, colour, order], …], cell, cellH, fill, dur }. */
-const ORANGE = "#FF4800";
-const KINDS = [0, 1, 3, 4, 6, 2, 5, 8, 9];
-const num = (el, k, d) => (el.dataset[k] !== undefined && el.dataset[k] !== "" ? +el.dataset[k] : d);
-const tone = (night, p) => { const A = rgbOf(night ? "#1A120D" : "#FBF8F0"), B = rgbOf(night ? "#F3ECE0" : "#2F1602");
-  return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * p)).join(",")})`; };
-const glyph = (c, x, y, s, k, inner) => {
-  const lw = Math.max(1, s * .09), h = lw / 2;
-  if (k === 9) { c.fillRect(x, y, s, s); return; }
-  c.lineWidth = lw; c.strokeRect(x + h, y + h, s - lw, s - lw);
-  if (k === 1) return;
-  if (k === 2) { const i = s * inner; c.fillRect(x + i, y + i, s - 2 * i, s - 2 * i); return; }
-  c.save(); c.beginPath(); c.rect(x + lw, y + lw, s - 2 * lw, s - 2 * lw); c.clip(); c.lineWidth = lw * .8; c.beginPath();
-  const st = s / 4;
-  if (k === 3 || k === 5) for (let j = 1; j <= 3; j++) { c.moveTo(x, y + j * st); c.lineTo(x + s, y + j * st); }
-  if (k === 4 || k === 5) for (let j = 1; j <= 3; j++) { c.moveTo(x + j * st, y); c.lineTo(x + j * st, y + s); }
-  if (k === 6 || k === 8) for (let j = -3; j <= 3; j++) { c.moveTo(x + j * st * 1.4, y + s); c.lineTo(x + j * st * 1.4 + s, y); }
-  if (k === 8) for (let j = -3; j <= 3; j++) { c.moveTo(x + j * st * 1.4, y); c.lineTo(x + j * st * 1.4 + s, y + s); }
-  c.stroke(); c.restore();
-};
-class CellCanvas extends Comp {
-  constructor(el, dur, ease) {
-    super(el);
-    this.cv = el.querySelector(":scope > canvas") || el.appendChild(document.createElement("canvas"));
-    this.ctx = this.cv.getContext("2d");
-    this.W = parseFloat(el.style.width) || el.offsetWidth; this.H = parseFloat(el.style.height) || el.offsetHeight;
-    this.cv.width = this.W * DPR; this.cv.height = this.H * DPR; this.ctx.scale(DPR, DPR);
-    this.dur = dur; this.ease = ease;
-  }
-  reset() { this.draw(0); }
-  frame(t) { if (REDUCED) { this.draw(1); return false; } const p = clamp(t * 1000 / this.dur); this.draw(this.ease(p)); return p < 1; }
-  final() { this.draw(1); }
-  draw() {}
-}
-const HTSHAPES = {
-  "right-top": (u, v) => sstep(0, 1, u) ** 1.5 * (1 - sstep(.6, .9, v)),
-  right: (u, v) => sstep(.1, 1, u) ** 1.6 * sstep(.08, .3, v) * (1 - sstep(.78, .9, v)),
-};
-class HT extends CellCanvas {
-  constructor(el) {
-    const numeral = el.dataset.ht === "numeral";
-    super(el, num(el, "dur", numeral ? 1500 : 1400), p => 1 - Math.pow(2, -9 * p));
-    this.opt = { cell: num(el, "cell", numeral ? 12 : 13), fill: num(el, "fill", numeral ? .8 : .76),
-      a0: num(el, "a0", numeral ? .22 : .05), a1: num(el, "a1", numeral ? .92 : .2), rgb: isNight(el) ? "243 236 224" : "47 22 2" };
-    this.cells = [];
-    if (!numeral) { this.layout(HTSHAPES[el.dataset.ht] || HTSHAPES.right); return; }
-    const { W, H } = this, txt = el.dataset.numeral || "";
-    this.ready = document.fonts.load('500 700px "Geist"').then(() => {
-      const c = document.createElement("canvas"); c.width = W; c.height = H;
-      const x = c.getContext("2d"); let fs = H * 1.25;
-      x.font = `500 ${fs}px Geist`; x.letterSpacing = `${-fs * .055}px`;
-      const w = x.measureText(txt).width; if (w > W) { fs *= W / w; x.font = `500 ${fs}px Geist`; x.letterSpacing = `${-fs * .055}px`; }
-      x.textAlign = el.dataset.align || "left"; x.textBaseline = "alphabetic";
-      // data-trim: the drawn figure, not the font's side bearing, touches the box edge (left or right) and its foot
-      const mt = x.measureText(txt), trim = "trim" in el.dataset;
-      const tx = (x.textAlign === "right" ? W : x.textAlign === "center" ? W / 2 : 0) + (trim ? (x.textAlign === "right" ? -mt.actualBoundingBoxRight : x.textAlign === "left" ? mt.actualBoundingBoxLeft : 0) : 0);
-      x.fillText(txt, tx, trim ? H - mt.actualBoundingBoxDescent : H - 6);
-      const a = x.getImageData(0, 0, W, H).data, at = (u, v) => a[((Math.min(H - 1, v * H | 0)) * W + Math.min(W - 1, u * W | 0)) * 4 + 3] / 255;
-      this.layout((u, v) => (at(u, v) < .5 ? 0 : .5 + .5 * v));
-    });
-  }
-  layout(shape) {
-    const { W, H } = this, { cell, fill, a0, a1 } = this.opt, s = Math.round(cell * fill);
-    const cols = Math.floor(W / cell), rows = Math.floor(H / cell), ox = (W - cols * cell) / 2 + (cell - s) / 2, oy = (H - rows * cell) / 2 + (cell - s) / 2;
-    this.s = s; this.cells = [];
-    for (let cy = 0; cy < rows; cy++) for (let cx = 0; cx < cols; cx++) {
-      const u = cols > 1 ? cx / (cols - 1) : 0, v = rows > 1 ? cy / (rows - 1) : 0, b = BAYER[(cy % 8) * 8 + (cx % 8)];
-      const L = Math.max(0, Math.min(8, Math.floor(shape(u, v, cx, cy) * 8.6 + b - .5)));
-      if (L) this.cells.push([ox + cx * cell, oy + cy * cell, KINDS[L], a0 + (a1 - a0) * (L - 1) / 7, .6 * u + .4 * b]);
-    }
-  }
-  draw(p) {
-    const { ctx, W, H, s } = this, col = `rgb(${this.opt.rgb})`;
-    ctx.clearRect(0, 0, W, H);
-    for (const [x, y, k, a, th] of this.cells) {
-      const q = Math.min(1, Math.max(0, (p * 1.35 - th) / .35));
-      if (q <= 0) continue;
-      ctx.globalAlpha = a * q; ctx.fillStyle = ctx.strokeStyle = col; glyph(ctx, x, y, s, k, .3);
-    }
-    ctx.globalAlpha = 1;
-  }
-}
-const PRESETS = {
-  waffle(el) {
-    const n = num(el, "n", 100), cols = num(el, "cols", 10), lit = num(el, "lit", 0), ink = num(el, "tone", .5), cells = [];
-    for (let i = 0; i < n; i++) {
-      const cx = i % cols, cy = (i / cols) | 0, fresh = i >= n - lit;
-      cells.push([cx, cy, 2, fresh ? "orange" : ink, fresh ? .9 + (i - n + lit) * .008 : .82 * i / n + .06 * BAYER[(cy % 8) * 8 + (cx % 8)]]);
-    }
-    return { cells, cell: num(el, "cell", 16), fill: num(el, "fill", .78), dur: num(el, "dur", 2200) };
-  },
-  bars(el) {
-    const V = el.dataset.values.split(",").map(Number), per = num(el, "per", 1), n = V.length;
-    const W = parseFloat(el.style.width), H = parseFloat(el.style.height), rows = num(el, "rows", Math.ceil(Math.max(...V) / per));
-    const cw = W / (n * 3 - 1), ink = num(el, "tone", .42), cells = [];
-    V.forEach((v, b) => {
-      const h = v / per, last = b === n - 1;
-      for (let r = 0; r < h; r++) for (let k = 0; k < 2; k++)
-        cells.push([b * 3 + k, rows - 1 - r, 2, last ? "orange" : ink, (last ? .8 : .7 * b / (n - 1)) + .16 * r / rows]);
-    });
-    if (el.dataset.labels) {
-      const L = el.dataset.labels.split(","), ax = document.createElement("div"), v = V[n - 1];
-      ax.className = "cells-ax"; ax.dataset.in = "fade"; ax.setAttribute("aria-hidden", "true");
-      ax.style.cssText = `left:${parseFloat(el.style.left)}px; top:${parseFloat(el.style.top) + H + 20}px; width:${W}px; --d:${delayOf(el) + 400}ms`;
-      ax.innerHTML = L.map((s, b) => { const [m, y] = s.trim().split(/\s+/); return `<span class="meta" style="left:${b * 3 * cw - 10}px; width:${2 * cw + 20}px">${m}<b>${y || "&nbsp;"}</b></span>`; }).join("") +
-        ("tag" in el.dataset ? `<span class="meta cells-v" style="left:${(n - 1) * 3 * cw - 30}px; width:${2 * cw + 60}px; top:${-20 - v / per * (H / rows) - 36}px">${NB.format(v)}</span>` : "");
-      el.after(ax);
-    }
-    return { cells, cell: cw, cellH: H / rows, fill: num(el, "fill", .78), dur: num(el, "dur", 2000) };
-  },
-};
-class Cells extends CellCanvas {
-  constructor(el) {
-    const d = PRESETS[el.dataset.cells] ? PRESETS[el.dataset.cells](el) : el.cellData || { cells: [] };
-    super(el, d.dur || 1600, p => (p < 1 ? 1 - Math.pow(1 - p, 2.2) : 1));
-    const night = isNight(el), cw = d.cell, ch = d.cellH || cw, s = Math.round(Math.min(cw, ch) * (d.fill || .76));
-    const colour = c => (typeof c === "number" ? tone(night, c) : c === "orange" ? ORANGE : c);
-    Object.assign(this, { cw, ch, s, ox: (cw - s) / 2, oy: (ch - s) / 2, cells: d.cells.map(([x, y, k, c, o]) => [x, y, k, colour(c), o]) });
-  }
-  draw(p) {
-    const { ctx, W, H, cw, ch, s, ox, oy } = this;
-    ctx.clearRect(0, 0, W, H);
-    for (const [cx, cy, k, col, ord] of this.cells) {
-      const q = Math.min(1, Math.max(0, (p * 1.2 - ord) / .2));
-      if (q <= 0 || !k) continue;
-      ctx.globalAlpha = q; ctx.fillStyle = ctx.strokeStyle = col; glyph(ctx, cx * cw + ox, cy * ch + oy, s, k, .28);
-    }
-    ctx.globalAlpha = 1;
-  }
-}
-
-/* ── data-fit: equal margins for app cards ──────────────────────────────────
-   Put data-fit on the post, a .tile or an .inset. Every .inset inside it holding an .app as its direct child gets the
-   same margin on all four sides: the smallest that fits the tallest card. Shorter cards stretch to the same height.
-   Typed bubbles (data-type) are measured at their full text, so typing never grows the card. */
-function fitOne(s) {
-  const ins = [...(s.matches(".inset") ? [s] : []), ...s.querySelectorAll(".inset")].filter(i => i.querySelector(":scope > .app") && i.dataset.fit !== "crop");
-  if (!ins.length) return;
-  const apps = ins.map(i => i.querySelector(":scope > .app"));
-  // measure typed bubbles (data-type) at their full text, so the card has room for the answer before it is typed
-  const typed = apps.flatMap(a => [...a.querySelectorAll("[data-type]")]), was = typed.map(t => t.textContent);
-  typed.forEach(t => (t.textContent = t.dataset.type));
-  apps.forEach(a => { a.style.minHeight = ""; });
-  const gap = () => Math.floor(Math.min(...ins.map((i, j) => (i.clientHeight - apps[j].offsetHeight) / 2)));
-  const setW = m => ins.forEach((i, j) => { apps[j].style.width = (i.clientWidth - 2 * m) + "px"; });
-  let m = gap();
-  for (let k = 0; k < 14; k++) { setW(m); m = Math.floor((m + gap()) / 2); }
-  for (let k = 0; k < 6; k++) { setW(m); const g = gap(); if (g >= m) break; m = g; }
-  ins.forEach((i, j) => { apps[j].style.width = (i.clientWidth - 2 * m) + "px"; apps[j].style.minHeight = (i.clientHeight - 2 * m) + "px"; });
-  typed.forEach((t, j) => (t.textContent = was[j]));
-  s.dataset.m = m;
-}
-
-/* Big numbers (.display, .kpi, .kpi-s) start with their ink on the column, not their side bearing: measure the first
-   character in its own font and pull the block left by exactly that much (a "1" moves more than a "4"). */
-const trimCtx = document.createElement("canvas").getContext("2d");
-function trimNumbers(post) {
-  post.querySelectorAll(".display, .kpi, .kpi-s").forEach(el => {
-    if (getComputedStyle(el).textAlign !== "left" && getComputedStyle(el).textAlign !== "start") return;
-    const c = el.querySelector("[data-count]"), first = ((c && el.textContent.trim().startsWith(c.textContent.trim()) ? NB.format(+c.dataset.count) : el.textContent).trim())[0];
-    if (!first) return;
-    const cs = getComputedStyle(el); trimCtx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    el.style.marginLeft = trimCtx.measureText(first).actualBoundingBoxLeft + "px";
-  });
-}
-
-/* ── Mosaic fields: the tint's picture from www.sanna.no, wide or tall by the element's own aspect ─────────────
-   .mosaic and .inset[data-tint] take data-tint, a pane data-mosaic; sand, peach or green (anything else is sand).
-   A team card gets its tint's frame, unless it stands on a field (then the field is its frame). The picture is a CSS
-   background set inline, so wire() loads it before the post is ready and the downloads inline it like any picture.
-   An element that already has a background-image in its style keeps it (another sand inset: inset-1…3). */
-const FLATE = "https://www.sanna.no/opco/flate/";
-const MOSAIC_ART = { sand: ["inset-0", "panel-sand", "frame-3"], peach: ["inset-0-peach", "panel-peach", "frame-0"], green: ["inset-2-green", "panel-green", "frame-1"] };
-const FIELD = ".mosaic, .pane[data-mosaic], .inset[data-tint]";
-function mosaic(el) {
-  if (el.style.backgroundImage) return;
-  const card = el.matches(".tcard");
-  if (card && el.parentElement && el.parentElement.closest(FIELD)) return;
-  const art = MOSAIC_ART[el.dataset.mosaic || el.dataset.tint] || MOSAIC_ART.sand;
-  const file = card ? art[2] : el.offsetWidth / Math.max(1, el.offsetHeight) > 1.1 ? art[0] : art[1];
-  el.style.backgroundImage = `url("${FLATE}${file}.webp")`;
-}
-
-/* ── Wire a post ────────────────────────────────────────────────────────── */
-/* data-texture on a drawing fills its solids with sanna.no's glyph cells (▢ ▤ ▣ ■), tone on tone, the way an engraving
-   shades a surface: the glyphs become the drawing's material, not a background. Hairlines texture their silhouettes;
-   teardowns their plate tops (light) and sides (dense). Peach and white faces and the orange accent stay flat.
-   data-texture="light" (default) or "dense". Cells are 5 px on the post at any drawing size. */
-let texN = 0;
-function texture(svg) {
-  const NS = "http://www.w3.org/2000/svg", vb = svg.viewBox.baseVal, N = 8, n = texN++;
-  const c = 5 * vb.width / (parseFloat(svg.style.width) || vb.width), sw = .09 * c, g = .78 * c, o = (c - g) / 2;
-  let defs = svg.querySelector("defs"); if (!defs) { defs = document.createElementNS(NS, "defs"); svg.prepend(defs); }
-  const make = (key, bg, p, a) => {
-    let cells = "";
-    for (let i = 0; i < N * N; i++) {
-      const cx = i % N, cy = (i / N) | 0, b = BAYER[cy * 8 + cx];
-      if (b >= p) continue;
-      const x = cx * c + o, y = cy * c + o, t = 1 - b / p;   // t: how deep inside the tone this cell sits
-      const box = `<rect x="${x + sw / 2}" y="${y + sw / 2}" width="${g - sw}" height="${g - sw}" style="fill:none; stroke:currentColor; stroke-width:${sw}"/>`;
-      cells += t > .85 ? `<rect x="${x}" y="${y}" width="${g}" height="${g}" style="fill:currentColor; stroke:none"/>`
-        : t > .55 ? box + `<rect x="${x + g * .3}" y="${y + g * .3}" width="${g * .4}" height="${g * .4}" style="fill:currentColor; stroke:none"/>`
-        : t > .3 ? box + `<path d="M${x + g * .25} ${y + g * .4}h${g * .5}M${x + g * .25} ${y + g * .6}h${g * .5}" style="fill:none; stroke:currentColor; stroke-width:${sw}"/>`
-        : box;
-    }
-    const id = `gtex-${n}-${key}`;
-    defs.insertAdjacentHTML("beforeend", `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${N * c}" height="${N * c}">` +
-      `<rect width="${N * c}" height="${N * c}" style="fill:${bg}; stroke:none"/><g style="fill-opacity:${a}; stroke-opacity:${a}">${cells}</g></pattern>`);   // not opacity: ?still forces it to 1
-    return `url(#${id})`;
-  };
-  const dense = svg.dataset.texture === "dense";
-  if (svg.querySelector(".top, .side")) {
-    const top = make("t", "var(--card)", dense ? .3 : .18, .13), side = make("d", "var(--inset)", .4, .18);
-    svg.querySelectorAll(".top:not(.peach):not(.white)").forEach(el => (el.style.fill = top));
-    svg.querySelectorAll(".side").forEach(el => (el.style.fill = side));
-  } else {
-    const f = make("s", "var(--bg)", dense ? .34 : .22, dense ? .18 : .13);
-    svg.querySelectorAll(".sil:not(.nf):not([data-accent])").forEach(el => (el.style.fill = f));
-  }
-}
-
 function wire(post) {
-  if (post._kit) return post._kit;
-  if (post.dataset.chrome !== "off" && post.dataset.logo !== "off") {
-    const c = document.createElement("div"); c.className = "chrome";
-    const h = post.dataset.format === "landscape" ? 26 : 30;
-    c.innerHTML = `<div class="logo"${post.dataset.logoIn ? ` data-in="fade" style="--d:${post.dataset.logoIn}ms"` : ""}>${sannaLogo(h)}</div>`;
-    post.append(c);
-  }
-  post.querySelectorAll("[data-sanna]").forEach(el => (el.innerHTML = sannaLogo(+el.dataset.sanna || 30)));
+  const size = (post.dataset.size || "").match(/^(\d+)x(\d+)$/);   // data-size="1280x720": any other canvas a platform asks for
+  if (size) { post.style.width = size[1] + "px"; post.style.height = size[2] + "px"; }
+  if (post.dataset.logo !== "off" && !post.querySelector(".mark")) post.insertAdjacentHTML("beforeend", `<div class="logo mark${post.dataset.logo === "split" ? " split" : ""}"></div>`);
+  post.querySelectorAll(".mark").forEach(m => (m.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="${BOLT}"/></svg><svg viewBox="0 0 69.998 12.013" aria-hidden="true"><path fill="currentColor" d="${WORDMARK}"/></svg>`));
   post.querySelectorAll("[data-icon]").forEach(el => (el.innerHTML = ICONS[el.dataset.icon] || ""));
-  post.querySelectorAll("[data-words]").forEach(splitWords);
-  post.querySelectorAll(FIELD + ", .tcard").forEach(mosaic);
-  post.querySelectorAll(".cframe").forEach(buildFrame);
-  post.querySelectorAll("[data-gfig]").forEach(buildGfig);
-  post.querySelectorAll("svg[data-texture]").forEach(texture);
-  if (post.matches("[data-fit]")) fitOne(post);
-  post.querySelectorAll("[data-fit]").forEach(fitOne);
-  const comps = [];
-  post.querySelectorAll("[data-count]").forEach(el => comps.push(new Counter(el)));
-  post.querySelectorAll("[data-type]").forEach(el => comps.push(new Typer(el)));
-  post.querySelectorAll("[data-glyph]").forEach(el => comps.push(new GlyphImage(el)));
-  post.querySelectorAll("[data-field]").forEach(el => comps.push(new Field(el)));
-  post.querySelectorAll("[data-ht]").forEach(el => comps.push(new HT(el)));
-  post.querySelectorAll("[data-cells]").forEach(el => comps.push(new Cells(el)));
-  comps.forEach(c => c.reset());
-  const imgs = [...post.querySelectorAll("img")].map(im => (im.complete ? Promise.resolve() : new Promise(r => { im.addEventListener("load", r, { once: true }); im.addEventListener("error", r, { once: true }); })).then(() => im.decode && im.decode().catch(() => {})));
-  // pictures drawn by CSS (logo masks, backgrounds) count too: load them before the post says it is ready
-  const css = new Set();
-  [post, ...post.querySelectorAll("*")].forEach(el => { const cs = getComputedStyle(el); [cs.maskImage, cs.webkitMaskImage, cs.backgroundImage].forEach(v => v && v.replace(/url\("?([^")]+)"?\)/g, (_, u) => css.add(u))); });
-  const bgs = [...css].map(u => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = u; }));
-  post._kit = { comps, ready: Promise.all([...comps.map(c => c.ready), ...imgs, ...bgs]) };
-  return post._kit;
-}
-
-const restart = post => { post.classList.remove("is-on"); void post.offsetWidth; post.classList.add("is-on"); };
-
-const SannaKit = {
-  sannaLogo, ICONS, STILL,
-  /* Wire every post under root; resolves when fonts and images are in. */
-  init(root = document) {
-    const posts = [...root.querySelectorAll(".post")];
-    const kits = posts.map(wire);
-    return document.fonts.ready.then(() => {
-      posts.forEach(trimNumbers);
-      posts.forEach(p => p.querySelectorAll("[data-fit]").forEach(fitOne));
-      posts.forEach(p => p.matches("[data-fit]") && fitOne(p));
-      return Promise.all(kits.map(k => k.ready));
+    post.querySelectorAll(".tcard").forEach(c => { const a = document.createElement("div"); a.className = "art"; a.dataset.art = "frame-" + (c.dataset.frame || "sand"); c.prepend(a); });
+  const list = [...post.querySelectorAll(".art")].map((e, i) => new Art(e, i));
+  arts.set(post, list);
+  const of = el => list.find(a => a.el === el);
+  let t = 100, lits = [], printEnd = 0;
+  // Inside a product card: the card and its words stand from the first frame. Ticks land, bars grow, bubbles and a flagged row arrive.
+  const inCard = (app, from) => {
+    let k = from;
+    const rows = app.querySelectorAll(".app-body > *, .app-body .ui-row, .app-body .ui-box, .app-body .ui-fig, .app-body .chart > i, .app-body .bubble");
+    const seen = new Set();
+    rows.forEach(r => {
+      if (r.matches(".app-body > :not(.ui-sep)") && r.querySelector(".ui-row, .ui-box, .ui-fig, .bubble, .chart")) return;
+      if (seen.has(r) || r.matches(".ui-title, .ui-sub, .ui-sep, .chart")) return; seen.add(r);
+      if (r.matches(".chart > i")) { r.classList.add("grow"); setD(r, k); k += 60; return; }
+      if (r.matches(".bubble")) {
+        if (!r.classList.contains("me")) {
+          const w = document.createElement("div"); w.className = "bub-w"; r.before(w); w.append(r);
+          w.insertAdjacentHTML("afterbegin", `<span class="typing" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></span>`);
+          setD(w.firstChild, k); w.firstChild.querySelectorAll("i").forEach(i => setD(i, k)); k += 650;
+        }
+        if (r.classList.contains("me")) return;                               // the question stands from the first frame; the answer arrives
+        r.classList.add("m"); setD(r, k); k += 260; return;
+      }
+      const ticks = r.querySelectorAll('[data-icon="dcheck"]');
+      if (ticks.length) {                                                    // as on sanna.no: the words stand, the ticks land
+        ticks.forEach(c => { c.classList.add("pop"); setD(c, k); });
+        const note = r.querySelector(":scope > .ui-note:last-child, :scope > .pill:last-child");
+        if (note) { note.classList.add("m-rest"); setD(note, k + 60); }
+        k += 80; return;
+      }
+      
     });
+    return k;
+  };
+  const place = el => {
+    if (el.matches("style, script, .logo, .mark")) return;
+    if (el.matches(".col, .words, .band, .strip")) { [...el.children].forEach(place); return; }
+    const a = of(el);
+    if (a) { a.d = t; t += 60; return; }                                    // art is on the post from the first frame
+    if (el.matches(".hero, .head, .say")) { const r = splitWords(el, t); lits.push(...r.lits); t += r.n * 45 + 80; return; }
+    if (el.matches(".receipt")) { el.classList.add("print"); setD(el, t); el.querySelectorAll(".art").forEach(n => { const m = of(n); if (m) m.d = t + 900; }); el.querySelectorAll(".lit").forEach(l => { l.classList.add("lone"); lits.push(l); }); printEnd = t + 1700; t += 400; return; }
+    if (el.matches(".pic")) { el.querySelector("img")?.classList.add("settle"); return; }
+    if (el.matches(".tiles, .cells")) { [...el.children].forEach(place); return; }
+    const inner = el.querySelectorAll(".art");
+    if (inner.length || el.matches(".tile, .inset, .tcard")) {       // what holds a picture stands; a card on it speaks
+      inner.forEach(n => { const m = of(n); if (m) m.d = t; });
+      el.querySelectorAll(".pic img").forEach(i => i.classList.add("settle"));
+      el.querySelectorAll(".receipt").forEach(r => { r.classList.add("print"); setD(r, t); printEnd = t + 1700; });
+      let k = t + 200;
+      el.querySelectorAll(".app").forEach(app => { k = inCard(app, k); });
+      t = Math.max(t + 80, Math.min(k, t + 1100)); return;
+    }
+    if (el.matches(".app")) { t = Math.max(t, inCard(el, t)); return; }
+    if (el.matches(".bars")) { el.querySelectorAll("i").forEach(i => { i.classList.add("grow"); setD(i, t); t += 60; }); return; }
+    if (el.matches(".chart")) { [...el.children].forEach(i => { i.classList.add("grow"); setD(i, t); t += 60; }); return; }
+    el.querySelectorAll(".lit").forEach(l => { l.classList.add("lone"); lits.push(l); });   // text stands from the first frame
+  };
+  [...post.children].forEach(place);
+  const end = Math.max(t + 200, list.length ? 1300 : 0, printEnd);
+  lits.forEach((w, j) => w.style.setProperty("--lit", Math.min(end, 2100) + j * 45 + "ms"));
+}
+/* The logo stands on a picture in whichever colour reads: it looks at what's under it. Set .ink or .milk on it to decide by hand. */
+function logoTone(post) {
+  const m = post.querySelector(":scope > .logo"); if (!m || m.matches(".ink, .milk")) return;
+  const box = el => { let x = 0, y = 0, e = el; while (e && e !== post) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { l: x, t: y, r: x + el.offsetWidth, b: y + el.offsetHeight }; };
+  const L = box(m), under = [...post.querySelectorAll(".pic img, .art > canvas")].reverse().find(el => { const b = box(el.closest(".pic, .art")); return b.l <= L.l && b.t <= L.t && b.r >= L.r && b.b >= L.b; });
+  m.style.color = ""; if (!under) return;
+  const c = document.createElement("canvas"); c.width = 48; c.height = 12; const x = c.getContext("2d", { willReadFrequently: true }), H = under.closest(".pic, .art"), B = box(H);
+  try {
+    if (under.tagName === "IMG") {
+      const f = Math.max(H.offsetWidth / under.naturalWidth, H.offsetHeight / under.naturalHeight), [px, py] = getComputedStyle(under).objectPosition.split(" ").map(v => parseFloat(v) / 100);
+      const ox = (under.naturalWidth * f - H.offsetWidth) * px, oy = (under.naturalHeight * f - H.offsetHeight) * py;
+      x.drawImage(under, (L.l - B.l + ox) / f, (L.t - B.t + oy) / f, m.offsetWidth / f, m.offsetHeight / f, 0, 0, 48, 12);
+    } else { const k = under.width / H.offsetWidth; x.drawImage(under, (L.l - B.l) * k, (L.t - B.t) * k, m.offsetWidth * k, m.offsetHeight * k, 0, 0, 48, 12); }
+    const d = x.getImageData(0, 0, 48, 12).data, n = d.length / 4; let s = 0, q = 0; for (let i = 0; i < d.length; i += 4) { const v = (d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114) / 255; s += v; q += v * v; }
+    const mean = s / n, spread = Math.sqrt(Math.max(0, q / n - mean * mean));
+    m.style.color = mean < .46 ? "var(--white)" : "var(--ink)";
+    m.dataset.under = mean.toFixed(2) + " " + spread.toFixed(2);   // the check reads this: a logo needs a calm, clearly light or dark place
+  } catch { /* a picture the browser won't let the page read keeps the ink */ }
+}
+const SannaKit = {
+  wired: new Set(),
+  async init(root) {
+    const posts = [...root.querySelectorAll(".post")];
+    posts.forEach(p => { if (!this.wired.has(p)) { wire(p); this.wired.add(p); } });
+    await document.fonts.ready;
+    // data-fill: a picture takes all the room a .band or .strip leaves, so a surface can hug its words and nobody does the sum
+    posts.forEach(p => { const b = p.querySelector(":scope > .band"), s = p.querySelector(":scope > .strip"); p.querySelectorAll(":scope > [data-fill]").forEach(el => { el.style.top = (s ? s.offsetHeight : 0) + "px"; el.style.bottom = (b ? b.offsetHeight : 0) + "px"; el.style.left = el.style.right = 0; }); });
+    await Promise.all(posts.flatMap(p => [...arts.get(p).map(a => a.ready), ...[...p.querySelectorAll("img")].map(i => i.complete ? null : new Promise(r => { i.onload = i.onerror = r; }))]));
+    posts.forEach(p => { this.final(p); logoTone(p); });
   },
+  dot(post) { const l = arts.get(post) || []; let best = 4, area = 0; l.forEach(a => { const s = a.el.clientWidth * a.el.clientHeight; if (a.dot && s > area) { area = s; best = a.dot; } }); return best; },
+  stop(post) { const r = post._raf; if (r) cancelAnimationFrame(r); post._raf = 0; },
   play(post) {
-    const k = wire(post);
-    if (STILL) return this.final(post);
-    k.comps.forEach(c => c.stop());
-    restart(post);
-    k.comps.forEach(c => c.start());
+    this.stop(post);
+    post.classList.remove("is-on"); void post.offsetWidth; post.classList.add("is-on");
+    if (REDUCED) { arts.get(post).forEach(a => a.final()); return; }
+    const t0 = performance.now(), list = arts.get(post);
+    list.forEach(a => { if (a.order) { a.done = 0; a.at = -1; a.cv.getContext("2d").clearRect(0, 0, a.cols, a.rows); } });
+    const loop = now => { const ms = now - t0; list.forEach(a => a.draw(ms)); if (ms < 2600) post._raf = requestAnimationFrame(loop); else list.forEach(a => a.final()); };
+    post._raf = requestAnimationFrame(loop);
   },
-  stop(post) { if (post._kit) post._kit.comps.forEach(c => c.stop()); },
-  final(post) {
-    const k = wire(post);
-    k.comps.forEach(c => c.stop());
-    post.classList.add("is-on");
-    post.getAnimations({ subtree: true }).forEach(a => a.finish());
-    k.comps.forEach(c => c.final());
-  },
-  /* The exact frame at ms after the post starts: CSS animations paused at ms, canvases drawn at ms. */
+  final(post) { this.stop(post); post.classList.remove("is-on"); arts.get(post).forEach(a => a.final()); },
   seek(post, ms) {
-    const k = wire(post);
-    if (!post.classList.contains("is-on")) restart(post);
+    this.stop(post);
+    if (!post.classList.contains("is-on")) { post.classList.add("is-on"); void post.offsetWidth; }
     post.getAnimations({ subtree: true }).forEach(a => { a.pause(); a.currentTime = ms; });
-    k.comps.forEach(c => c.seek(ms));
+    arts.get(post).forEach(a => a.draw(ms));
   },
   duration(post) {
-    const k = wire(post);
-    if (!post.classList.contains("is-on")) restart(post);
-    let end = 0;
-    // the slow photo drift keeps going under the hold; it doesn't make the clip longer
-    post.getAnimations({ subtree: true }).forEach(a => { if (a.animationName === "drift") return; const t = a.effect.getComputedTiming(); end = Math.max(end, t.endTime); });
-    k.comps.forEach(c => (end = Math.max(end, c.delay + c.dur)));
-    return Math.ceil(end);
+    post.classList.add("is-on"); void post.offsetWidth;
+    let end = 0; post.getAnimations({ subtree: true }).forEach(a => { const c = a.effect.getComputedTiming(); end = Math.max(end, c.endTime); });
+    arts.get(post).forEach(a => { end = Math.max(end, a.end()); });
+    return Math.min(end, 3000);
   },
 };
-/* ?check: the grid, the zones and the rules drawn over a post, for people and agents, and returned as a summary
-   (the export script prints it). Columns in blue; the format's own zones (title line and bottom line, the story's
-   safe zone 250–1580, the banner's profile-picture corner) in blue with the forbidden strips tinted red; text under
-   22 px outlined red; text, pictures and visible boxes outside the zones outlined orange-red (drawings, photos and
-   a pane may bleed off the edge); lines counted for titles, statements and quotes. Orange is counted as things:
-   an element (CSS colour, background, border, SVG fill or stroke) counts once with everything inside it, a lit
-   <em> once however many words or lines it has, and a canvas with orange cells once. Its area is added up too (fills,
-   lines, canvas pixels; not text) and should stay under 1.5 % of the canvas. Photos are not counted. Mosaic fields
-   (a pane, a band, a team card's frame) are surfaces, not glyph art: the check counts them (one field per post), flags
-   text on a field or a frame outside a white card, a field over the whole canvas, any blurred shadow except the soft one
-   under a white card on a mosaic, and a lit word inside a quote or the grey line. */
-SannaKit.check = post => {
-  post.querySelectorAll(":scope > .kit-check").forEach(o => o.remove());
-  post.querySelectorAll("[data-check-mark]").forEach(el => { el.style.outline = ""; delete el.dataset.checkMark; });
-  const W = post.offsetWidth, H = post.offsetHeight, fmt = post.dataset.format || "portrait", pr = post.getBoundingClientRect(), k = pr.width / W || 1;
-  const Z = {
-    portrait: { m: 72, top: 200, bottom: H - 72, soft: H - 120, hi: 0, zone: "the 72 px margin frame" },
-    square: { m: 72, top: 200, bottom: H - 72, soft: H - 120, hi: 0, zone: "the 72 px margin frame" },
-    story: { m: 72, top: 250, bottom: 1580, hi: 250, zone: "the story's safe zone, y 250–1580" },
-    landscape: { m: 60, top: 0, bottom: H - 60, hi: 0, zone: "the 60 px margins" },
-    banner: { m: 72, top: 0, bottom: H - 56, hi: 0, left: 420, zone: "x 420 and up (the profile picture covers the corner), y 0–" + (H - 56) },
-  }[fmt] || {};
-  const m = Z.m || 72, pitch = (W - 2 * m + 24) / 12, o = document.createElement("div");
-  o.className = "kit-check";
-  o.style.cssText = "position:absolute;inset:0;z-index:99;pointer-events:none";
-  const add = h => o.insertAdjacentHTML("beforeend", h);
-  for (let i = 0; i < 12; i++) add(`<i style="position:absolute;top:0;bottom:0;left:${m + i * pitch}px;width:${pitch - 24}px;background:rgb(0 120 255 / .06)"></i>`);
-  const hline = y => add(`<i style="position:absolute;left:0;right:0;top:${y}px;height:1px;background:rgb(0 120 255 / .6)"></i>`);
-  const strip = (x, y, w, h) => add(`<i style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:rgb(255 0 0 / .08)"></i>`);
-  if (Z.top) hline(Z.top);
-  if (Z.bottom) { hline(Z.bottom); strip(0, Z.bottom, W, H - Z.bottom); }
-  if (Z.hi) strip(0, 0, W, Z.hi);
-  if (Z.left) { strip(0, H - 300, Z.left, 300); }
-  const rel = r => ({ x: (r.left - pr.left) / k, y: (r.top - pr.top) / k, r: (r.right - pr.left) / k, b: (r.bottom - pr.top) / k, w: r.width / k, h: r.height / k });
-  const label = el => { const t = (el.textContent || el.getAttribute("alt") || el.getAttribute("aria-label") || "").trim().replace(/\s+/g, " "); return t ? `«${t.length > 28 ? t.slice(0, 27) + "…" : t}»` : `<${el.tagName.toLowerCase()}${el.className && typeof el.className === "string" ? "." + el.className.split(" ")[0] : ""}>`; };
-  const mark = (el, c) => { el.style.outline = `2px solid ${c}`; el.style.outlineOffset = "2px"; el.dataset.checkMark = ""; };
-  const ownText = el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
-  const union = rs => { rs = rs.filter(r => r.width > .5 || r.height > .5); if (!rs.length) return null; const u = { left: Math.min(...rs.map(r => r.left)), top: Math.min(...rs.map(r => r.top)), right: Math.max(...rs.map(r => r.right)), bottom: Math.max(...rs.map(r => r.bottom)) }; return rel({ ...u, width: u.right - u.left, height: u.bottom - u.top }); };
-  // text: its line boxes (the glyphs' content area is taller than a tight line-height); a drawing: its strokes, not its padding
-  const textBox = el => { const rg = document.createRange(), L = parseFloat(getComputedStyle(el).lineHeight) * k; rg.selectNodeContents(el);
-    return union([...rg.getClientRects()].map(r => { const cut = L && r.height > L ? (r.height - L) / 2 : 0; return { left: r.left, right: r.right, top: r.top + cut, bottom: r.bottom - cut, width: r.width, height: r.height - 2 * cut }; })); };
-  const inkBox = el => el.tagName === "svg" ? union([...el.querySelectorAll("path, line, rect, circle, ellipse, polyline, polygon, text")].map(g => g.getBoundingClientRect())) : rel(el.getBoundingClientRect());
-  const visible = el => { const cs = getComputedStyle(el); return el.getClientRects().length && cs.visibility !== "hidden" && +cs.opacity !== 0; };
-  const OR = "rgb(255, 72, 0)", isOr = c => c === OR || /^rgba\(255, 72, 0, (1|0\.[5-9])/.test(c || "");
-  // what may bleed off the canvas edge: a hairline drawing, a photo that is not in a construction frame, a pane, a mosaic
-  // band (a .mosaic, or a tinted inset placed straight on the post), the scrims (and old glyph fields)
-  const BLEED = "svg.hfig, svg[data-drawing], .photo:not(.cframe > .photo), .field, [data-field], .scrim-b, .scrim-t, .pane, .mosaic, :is(.post, .pane) > .inset[data-tint]";
-  const seen = c => c && c !== "transparent" && !/^rgba\(.*,\s*0\)$/.test(c);
-  const painted = (el, cs) => !/^(svg|IMG|CANVAS)$/.test(el.tagName) && !(el instanceof SVGElement) && (seen(cs.backgroundColor) || cs.backgroundImage !== "none" || cs.boxShadow !== "none" ||
-    ["Top", "Right", "Bottom", "Left"].some(s => parseFloat(cs[`border${s}Width`]) > 0 && seen(cs[`border${s}Color`])));
-  // a box cut by an ancestor with overflow hidden only shows inside it
-  const clip = (el, b) => { if (!b) return b; let { x, y, r, b: bt } = b;
-    for (let p = el.parentElement; p && p !== post; p = p.parentElement) {
-      const c = getComputedStyle(p); if (c.overflowX === "visible" && c.overflowY === "visible") continue;
-      const q = rel(p.getBoundingClientRect()); x = Math.max(x, q.x); y = Math.max(y, q.y); r = Math.min(r, q.r); bt = Math.min(bt, q.b); }
-    return r > x && bt > y ? { x, y, r, b: bt, w: r - x, h: bt - y } : null; };
-  const counted = [], small = [], outside = [], broken = [], boxes = [], hints = [];
-  let css = 0, area = 0;
-  post.querySelectorAll("*").forEach(el => {
-    if (el.closest(".kit-check, .chrome") || !visible(el)) return;
-    const cs = getComputedStyle(el);
-    if (ownText(el) && parseFloat(cs.fontSize) < 22) { mark(el, "red"); small.push(`${label(el)} ${parseFloat(cs.fontSize)} px`); }
-    // outside the zones: text, pictures, and every box you can see (a fill, a border, a ruled line). Clipped boxes count
-    // only where they show. What may bleed (a drawing, a photo, a pane, the scrims) may cross the canvas edge:
-    // the sides it bleeds off are exempt, the others are checked, and ending in the margin is still outside.
-    // Big numbers are trimmed to their ink, so only their height counts.
-    if (!el.closest(".cf-deco, .cframe .cf-h") && !(el.parentElement && el.parentElement.closest(BLEED))) {
-      const bleed = el.matches(BLEED), pic = /^(IMG|CANVAS|svg)$/.test(el.tagName), box = painted(el, cs);
-      if (bleed || ownText(el) || pic || box) {
-        let b = (box || bleed) && el.tagName !== "svg" ? rel(el.getBoundingClientRect()) : ownText(el) ? textBox(el) : inkBox(el);
-        if (!bleed) b = clip(el, b);
-        if (b && b.w > .5 && b.h > .5 && !el.matches(".field, [data-field], .scrim-b, .scrim-t, .pane, .mosaic") && !(b.w >= W - 2 && b.h >= H - 2)) boxes.push({ el, y: Math.max(0, b.y), b: Math.min(H, b.b) });
-        const tol = ownText(el) && !box ? 1 : 4, num = el.closest(".display, .kpi, .kpi-s");
-        const hang = el.closest(".hang") ? parseFloat(getComputedStyle(el.closest(".hang")).fontSize) * .5 : 0;   // a hanging « may sit in the margin
-        if (b && b.w > .5 && b.h > .5 && !(!bleed && (b.w >= W - 2 || b.h >= H - 2))) {
-          const off = { l: bleed && b.x <= 1, r: bleed && b.r >= W - 1, t: bleed && b.y <= 1, b: bleed && b.b >= H - 1 };
-          const outAt = bottom => (!off.b && b.b > bottom + tol) || (!off.t && b.y < Z.hi - tol) || (!num && ((!off.l && b.x < m - tol - hang) || (!off.r && b.r > W - m + tol))) || (!bleed && Z.left && b.x < Z.left && b.b > H - 300);
-          const out = outAt(Z.bottom), where = `${label(el)} at x ${Math.round(b.x)}–${Math.round(b.r)}, y ${Math.round(b.y)}–${Math.round(b.b)}`;
-          // text outside the margin frame is an error; a box or picture there, or text below H − 120, is only a hint
-          if (out && ownText(el)) { mark(el, "#ff5a00"); outside.push(where); }
-          else if (out) hints.push(`${where} ends in the margin: bleed it off the edge, or keep it inside`);
-          else if (Z.soft && outAt(Z.soft) && ownText(el)) hints.push(`${where} sits below H − ${H - Z.soft}: the bottom margin breathes better at 120`);
-        }
-      }
-    }
-    // orange things: count an element once, with everything inside it, and add up the orange area
-    if (el.closest(".hl") || counted.some(c => c.contains(el))) return;
-    const be = getComputedStyle(el, "::before"), af = getComputedStyle(el, "::after"), svgShape = el instanceof SVGGeometryElement || el.tagName === "text";
-    const pseudo = [be, af].filter(p => p.content !== "none" && isOr(p.backgroundColor)), bd = parseFloat(cs.borderTopWidth) > 0 && isOr(cs.borderTopColor);
-    const fill = svgShape && cs.fill !== "none" && isOr(cs.fill), stroke = svgShape && cs.stroke !== "none" && isOr(cs.stroke);
-    const hit = (ownText(el) && isOr(cs.color)) || isOr(cs.backgroundColor) || pseudo.length || bd ||
-      (parseFloat(cs.outlineWidth) > 0 && isOr(cs.outlineColor) && !el.dataset.checkMark) || fill || stroke;
-    if (hit) {   // the orange thing is the outermost element that is orange the same way (a lit word, not its letters)
-      // a lit <em> or <span class="lit"> is one thing however many words it has: take its outermost lit ancestor
-      let top = el.closest("[data-accent]") || (() => { let t = null; for (let e = el; e && e !== post; e = e.parentElement) if (e.matches(".lit:not(use), [data-words] em")) t = e; return t; })() || el;
-      const same = p => { const c = getComputedStyle(p); return isOr(c.color) && isOr(cs.color) || svgShape && (isOr(c.fill) && isOr(cs.fill) || isOr(c.stroke) && isOr(cs.stroke)); };
-      while (top.parentElement && top.parentElement !== post && same(top.parentElement)) top = top.parentElement;
-      if (!counted.some(c => c.contains(top))) { counted.push(top); css++; }
-      // the area, in px on the canvas: fills count whole, lines by their length × width, orange text not at all (a word is a mark)
-      const r = clip(el, rel(el.getBoundingClientRect())), A = r ? r.w * r.h : 0;
-      if (isOr(cs.backgroundColor) || fill) area += A;
-      pseudo.forEach(p => (area += (parseFloat(p.width) || 0) * (parseFloat(p.height) || 0)));
-      if (bd) area += 2 * (r ? r.w + r.h : 0) * parseFloat(cs.borderTopWidth);
-      if (stroke && !fill) try { const s = el.ownerSVGElement, vb = s && s.viewBox.baseVal, u = vb && vb.width ? s.getBoundingClientRect().width / k / vb.width : 1;
-        area += el.getTotalLength() * u * parseFloat(cs.strokeWidth) * u; } catch {}
-    }
-  });
-  // canvases (cells, glyph numbers): one orange thing per canvas that has orange in it; its area is its orange pixels
-  let canvas = 0;
-  post.querySelectorAll("canvas").forEach(cv => {
-    try {
-      const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data; let n = 0;
-      for (let i = 0; i < d.length; i += 16) if (d[i + 3] > 200 && d[i] > 230 && d[i + 1] > 50 && d[i + 1] < 100 && d[i + 2] < 40) n++;
-      if (n > 20) { canvas++; area += n * 4 * cv.offsetWidth * cv.offsetHeight / (cv.width * cv.height); }
-    } catch {}
-  });
-  // orange is a mark (a dot, a ring, a thin line, a word, one cell, a tab), never a field: at most 1.5 % of the canvas
-  const pct = Math.round(area / (W * H) * 1000) / 10;
-  const orange = { total: css + canvas, css, canvas, pct, big: pct > 1.5 };
-  if (orange.total > 1) broken.push("orange");
-  if (orange.big) broken.push("orange area");
-  // the band under a title pair at the top: air belongs round a group, not as a hole between the title and its content
-  let band = null;
-  const head = [...post.querySelectorAll(".title, .statement")].filter(visible).map(el => ({ el, b: textBox(el) })).filter(h => h.b && h.b.y < (Z.top || 200) + 160).sort((a, b) => a.b.y - b.b.y)[0];
-  if (head) {
-    const below = boxes.filter(x => !head.el.contains(x.el) && !x.el.contains(head.el) && x.y > head.b.b + 1);
-    if (below.length) {
-      const top = Math.min(...below.map(x => x.y)), bot = Math.max(...below.map(x => x.b)), gap = top - head.b.b;
-      if (gap > 160 && gap > bot - top) band = { gap: Math.round(gap), from: Math.round(head.b.b), to: Math.round(top), h: Math.round(bot - top) };
-    }
-  }
-  if (small.length) broken.push("small");
-  if (outside.length) broken.push("zones");
-  // lines: titles and statements 2–3 (never 4); a verbatim quote follows its template's budget
-  const lines = [];
-  post.querySelectorAll(".statement, .title, .h2, .quote").forEach(el => {
-    if (!visible(el)) return;
-    const rg = document.createRange(); rg.selectNodeContents(el);
-    const lh = parseFloat(getComputedStyle(el).lineHeight) * k || 40, tops = [];
-    [...rg.getClientRects()].forEach(r => { if (r.width > 1 && !tops.some(t => Math.abs(t - r.top) < lh / 2)) tops.push(r.top); });
-    const cls = [...el.classList].find(c => /^(statement|title|h2|quote)$/.test(c)), quote = cls === "quote" || el.closest("blockquote") || /^\s*«/.test(el.textContent);
-    const over = !quote && tops.length > 3 ? "more than 3 lines: shorten it" : "";
-    if (over) hints.push(`${label(el)} has ${tops.length} lines: shorten it`);
-    const t = el.textContent.trim().replace(/\s+/g, " ");
-    lines.push({ cls: quote && cls !== "quote" ? cls + " (quote)" : cls, n: tops.length, over, text: t.length > 40 ? t.slice(0, 39) + "…" : t });
-  });
-  const txt = `orange ${orange.total}${canvas ? ` (${css} CSS/SVG + ${canvas} canvas)` : ""}${pct ? `, ${pct} %` : ""} · under 22 px ${small.length} · outside ${outside.length}`;
-  add(`<b style="position:absolute;right:8px;top:8px;padding:4px 6px;background:rgb(255 255 255 / .85);font:500 20px/1.2 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace;color:${broken.length ? "red" : "rgb(0 120 255)"}">${txt}</b>`);
-  post.append(o);
-  // glyphs are texture and transition, never the subject
-  const glyph = [...post.querySelectorAll("[data-gfig], [data-cells], [data-ht], [data-glyph=art], [data-field]")].filter(visible)
-    .map(g => g.dataset.gfig ? `a glyph figure (${g.dataset.gfig})` : g.dataset.cells !== undefined ? "a glyph chart" : g.dataset.ht === "numeral" ? "a glyph numeral" : g.dataset.ht || g.dataset.field !== undefined ? "a glyph pattern behind the post" : "a glyph picture");
-  // separators: a hairline only where it carries information (inside UI, cards and drawings it is the part's own)
-  const seps = [...post.querySelectorAll("*")].filter(el => visible(el) && !el.closest(".app, .tile, .cframe, .tcard, svg, .field, .chrome, .kit-check") && !el.matches(".pane, .mosaic") && (() => {
-    const cs = getComputedStyle(el), thin = sd => { const w = parseFloat(cs["border" + sd + "Width"]); return w > 0 && w <= 2; };
-    return el.matches(".rule") || thin("Top") || thin("Bottom") || (/inset/.test(cs.boxShadow) && /0px (-?1|2)px 0px/.test(cs.boxShadow)); })()).map(label);
-  // mosaic fields: surfaces in three places (a split pane, the band under a white card, a team card's frame). One field
-  // per post (frames don't count), never the whole canvas, and no text on one except inside a white card standing on it.
-  const fields = [...post.querySelectorAll(FIELD)].filter(visible), mosaic = [];
-  if (fields.length > 1) hints.push(`${fields.length} mosaic fields: one usually reads stronger`);
-  fields.forEach(f => { const r = rel(f.getBoundingClientRect()); if (Math.min(r.r, W) - Math.max(r.x, 0) >= W - 2 && Math.min(r.b, H) - Math.max(r.y, 0) >= H - 2) hints.push(`${label(f)} covers the whole canvas: the words need a plain ground`); });
-  const grounds = [...fields, ...[...post.querySelectorAll(".tcard")].filter(t => visible(t) && !(t.parentElement && t.parentElement.closest(FIELD)))]
-    .map(f => ({ f, r: clip(f, rel(f.getBoundingClientRect())) })).filter(g => g.r);
-  const onField = new Set();
-  post.querySelectorAll("*").forEach(el => {
-    if (!ownText(el) || !visible(el) || el.closest(".kit-check, .chrome, .app, .tc-card")) return;
-    const t = textBox(el); if (!t) return;
-    const g = grounds.find(({ r }) => t.x < r.r && t.r > r.x && t.y < r.b && t.b > r.y), who = el.closest("[data-words]") || el;   // a heading once, not word by word
-    if (g && !onField.has(who)) { onField.add(who); mark(who, "red"); mosaic.push(`${label(who)} sits on ${g.f.matches(".tcard") ? "a team card's frame" : "a mosaic field"}: text goes on Paper, Night or inside a white card`); }
-  });
-  if (mosaic.length) broken.push("mosaic");
-  // depth: no shadows, except sanna.no's soft shadow under a white card on a mosaic (the kit draws it, as ::after)
-  const blurred = v => v && v !== "none" && v.split(/,(?![^(]*\))/).some(sh => !/inset/.test(sh) && +((sh.replace(/\([^)]*\)/g, "").match(/-?[\d.]+px/g) || [])[2] || "0").replace("px", "") > 0);
-  const shadow = [];
-  post.querySelectorAll("*").forEach(el => {
-    if (el.closest(".kit-check, .chrome") || !visible(el)) return;
-    const own = getComputedStyle(el), allowed = el.matches(`:is(${FIELD}) > .app, .tcard > .tc-card`);
-    if (blurred(own.boxShadow) || /drop-shadow/.test(own.filter) || (["::before", "::after"].some(p => { const c = getComputedStyle(el, p); return c.content !== "none" && blurred(c.boxShadow) && !(allowed && p === "::after"); })))
-      shadow.push(label(el));
-  });
-  if (shadow.length) broken.push("shadow");
-  // a lit word is the closing words of a statement or a title's ink line: never in a quote, never in the grey line
-  const lit = [...post.querySelectorAll(".lit:not(use)")].filter(l => !l.parentElement.closest(".lit") && l.closest("blockquote, .quote, .grey")).map(label);
-  if (lit.length) broken.push("lit");
-  // layout findings are hints (consider), never errors: the band, glyphs as the subject, separators
-  if (band) hints.push(`${band.gap} px between the title (ends y ${band.from}) and the content (y ${band.to}, ${band.h} px tall): move the content up, scale it up, or anchor the title at the bottom`);
-  if (glyph.length) hints.push(`${glyph.join(", ")}: is the glyph pattern the subject? keep text off it and let it fall off into the surface`);
-  if (seps.length) hints.push(`${seps.length} hairline${seps.length > 1 ? "s" : ""} (${seps.slice(0, 3).join(", ")}): if space already groups them, take the lines out`);
-  return { format: fmt, zone: Z.zone, orange, small, outside, lines, band, glyph, seps, mosaic, shadow, lit, hints, broken };
-};
-if (params.has("check")) addEventListener("load", () => setTimeout(() => document.querySelectorAll(".post").forEach(SannaKit.check), 1500));
 window.SannaKit = SannaKit;
-window.sannaLogo = sannaLogo;
 })();
-/* Hooks for the export script (sanna-shoot.mjs): window.__ready, __final(), __seek(ms), __duration() on the one post shown. */
+
+/* Hooks for the render script: window.__ready, __final(), __seek(ms), __duration() on the one post shown. */
 window.__hook = post => {
   const frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   window.__final = () => { SannaKit.final(post); return frame(); };
@@ -1322,60 +546,46 @@ window.__hook = post => {
   window.__duration = () => SannaKit.duration(post);
   window.__ready = true;
 };
-/* Viewer for a post file: every <article class="post"> side by side (a carousel reads left to right), scaled to the
-   window, playing its arrival once the fonts and pictures are in. Click or R replays; S shows the resting frame.
-   Options: wrap each option in <section class="variant" data-name="…"> and a bar at the top switches between them
-   (keys 1–9 and ← →; ?v=2 opens the second). ?post=2 shows only that post at 1:1 (for the export script; it counts
-   posts through the whole file); ?still the resting frames; ?t=1200 the frame at 1.2 s. */
+
+/* Viewer: one canvas with every option on it, each with its name and its own buttons. A carousel's frames sit side by side. M shows phone size; + and − zoom. ?post=2 shows that post alone at 1:1 (for the render script). */
 (() => {
   const P = new URLSearchParams(location.search);
   const posts = [...document.querySelectorAll(".post")];
-  const groups = [...document.querySelectorAll(".variant")];
-  const DIMS = { portrait: [1080, 1350], square: [1080, 1080], story: [1080, 1920], landscape: [1200, 627], banner: [1584, 396] };
-  const dims = p => DIMS[p.dataset.format || "portrait"] || DIMS.portrait;
+  const DIMS = { portrait: [1080, 1350], square: [1080, 1080], landscape: [1200, 627], story: [1080, 1920] };
+  const dims = p => { const s = (p.dataset.size || "").match(/^(\d+)x(\d+)$/); return s ? [+s[1], +s[2]] : DIMS[p.dataset.format || "portrait"] || DIMS.portrait; };
   if (P.has("post")) {
     const post = posts[+P.get("post") - 1] || posts[0];
     document.documentElement.classList.add("solo");
-    groups.forEach(g => g.classList.add("on"));
-    posts.forEach(p => p !== post && p.remove());
-    SannaKit.init(document).then(() => { if (P.has("t")) SannaKit.seek(post, +P.get("t")); else SannaKit.final(post); __hook(post); });
+    posts.forEach(p => { if (p !== post) p.remove(); });
+    SannaKit.init(document).then(() => __hook(post));
     return;
   }
-  let cur = groups.length ? Math.min(Math.max((+P.get("v") || 1) - 1, 0), groups.length - 1) : 0;
-  const shown = () => (groups.length ? [...groups[cur].querySelectorAll(".post")] : posts);
+  const main = document.querySelector(".posts");
+  if (!document.querySelector(".variant")) { const v = document.createElement("section"); v.className = "variant"; [...main.children].forEach(c => v.append(c)); main.append(v); }
+  const groups = [...document.querySelectorAll(".variant")];
+  groups.forEach(g => {
+    const frames = document.createElement("div"); frames.className = "frames";
+    [...g.children].forEach(c => { if (c.matches(".post")) { const box = document.createElement("div"); box.className = "frame"; box.append(c); frames.append(box); } else frames.append(c); });
+    const name = document.createElement("p"); name.className = "opt-name"; name.textContent = g.dataset.name || "";
+    const tools = document.createElement("div"); tools.className = "tools";
+    g.append(name, frames, tools);
+  });
+  let zoom = 3, phone = false;
   const fit = () => {
-    const ps = shown(), top = groups.length ? 64 : 0;
-    const W = ps.reduce((s, p) => s + dims(p)[0], 0) + (ps.length - 1) * 48, H = Math.max(...ps.map(p => dims(p)[1]));
-    const s = Math.min((innerWidth - 80) / W, (innerHeight - 128 - top) / H, 1);
-    (groups.length ? groups : [document.querySelector(".posts")]).forEach(g => (g.style.gap = 48 * s + "px"));
+    const dpr = devicePixelRatio || 1, step = 1 / (dpr * 4);
+    // a dot lands on whole screen pixels at every zoom; the first zoom shows the posts about as large as a phone does
+    const s = phone ? 390 / 1080 : Math.max(step, Math.round((.2 + zoom * .0667) / step) * step);
     posts.forEach(p => { const [w, h] = dims(p), box = p.parentElement; box.style.width = w * s + "px"; box.style.height = h * s + "px"; p.style.transform = `scale(${s})`; });
   };
-  posts.forEach(p => { const box = document.createElement("div"); box.className = "frame"; p.before(box); box.append(p); });
   const busy = () => window.SannaExport && SannaExport.busy;
-  const play = () => { if (!busy()) shown().forEach(p => (P.has("still") ? SannaKit.final(p) : P.has("t") ? SannaKit.seek(p, +P.get("t")) : SannaKit.play(p))); };
-  const picker = document.createElement("nav");
-  const select = i => {
-    if (busy()) return;
-    cur = (i + groups.length) % groups.length;
-    groups.forEach((g, j) => g.classList.toggle("on", j === cur));
-    picker.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", j === cur));
-    try { const q = new URLSearchParams(location.search); q.set("v", cur + 1); history.replaceState(null, "", "?" + q); } catch { /* sandboxed */ }
-    fit(); play();
-    if (window.SannaExport) SannaExport.refresh();
-  };
-  if (groups.length) {
-    picker.className = "bar picker"; picker.setAttribute("aria-label", "Forslag");
-    groups.forEach((g, i) => {
-      const b = document.createElement("button"); b.type = "button"; b.textContent = `${i + 1} · ${g.dataset.name || "Forslag " + (i + 1)}`;
-      b.addEventListener("click", e => { e.stopPropagation(); select(i); }); picker.append(b);
-    });
-    document.body.append(picker);
-    groups.forEach((g, j) => g.classList.toggle("on", j === cur));
-    picker.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", j === cur));
-  }
   addEventListener("resize", fit); fit();
-  window.SannaViewer = { shown, name: () => (groups.length ? groups[cur].dataset.name || `forslag-${cur + 1}` : "") };
-  SannaKit.init(document).then(() => { play(); window.__ready = true; });
+  window.SannaViewer = { groups, postsOf: g => [...g.querySelectorAll(".post")] };
+  SannaKit.init(document).then(() => {
+    fit(); window.__ready = true;
+    // Stills by default. A post with data-motion plays once when it comes into view; «Spill av» plays it again.
+    const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !busy()) { seen.unobserve(e.target); SannaKit.play(e.target); } }), { threshold: .5 });
+    posts.filter(p => p.hasAttribute("data-motion")).forEach(p => seen.observe(p));
+  });
   // Drop your own photo on a picture in a post: the page uses it from then on, and the downloads include it.
   const photoAt = e => document.elementsFromPoint(e.clientX, e.clientY).find(el => el.matches(".post img"));
   addEventListener("dragover", e => { if (photoAt(e)) e.preventDefault(); });
@@ -1384,26 +594,26 @@ window.__hook = post => {
     if (!img || !file || !file.type.startsWith("image/")) return;
     e.preventDefault();
     const r = new FileReader();
-    r.onload = () => { img.removeAttribute("srcset"); img.src = r.result; img.decode().then(play, play); };
+    r.onload = () => { img.removeAttribute("srcset"); img.src = r.result; };
     r.readAsDataURL(file);
   });
-  addEventListener("click", play);
   addEventListener("keydown", e => {
-    if (e.key === "r" || e.key === "R") play();
-    if ((e.key === "s" || e.key === "S") && !busy()) shown().forEach(p => SannaKit.final(p));
-    if (groups.length && /^[1-9]$/.test(e.key) && +e.key <= groups.length) select(+e.key - 1);
-    if (groups.length && e.key === "ArrowRight") select(cur + 1);
-    if (groups.length && e.key === "ArrowLeft") select(cur - 1);
+    if (e.metaKey || e.ctrlKey) return;
+    if (e.key === "m" || e.key === "M") { phone = !phone; fit(); }
+    if (e.key === "+" || e.key === "=") { zoom = Math.min(12, zoom + 1); phone = false; fit(); }
+    if (e.key === "-") { zoom = Math.max(0, zoom - 1); phone = false; fit(); }
   });
 })();
-/* Download buttons: the post as PNG, as MP4 (H.264, 30 fps, plays once and holds the end, at least 6 s) and, for a
-   carousel, as a PDF for LinkedIn. It all happens in this browser (Chrome or Edge): every frame is drawn from the page
-   itself through SannaKit.seek(), so what you download is what you see. Nothing is uploaded anywhere. */
+
+/* Download buttons: the post as PNG, as MP4 (H.264, 30 fps, plays once and holds the end, at least 6 s) and, for a carousel, as
+   a PDF for LinkedIn. MP4 only on a post with data-motion. It all happens in this browser (Safari, Chrome, Edge or Dia): every frame is drawn from the page itself through
+   SannaKit.seek(), so what you download is what you see. Nothing is uploaded anywhere. */
 (() => {
   const FPS = 30, HOLD = 2500, MIN = 6000, XHTML = "http://www.w3.org/1999/xhtml";
   const P = new URLSearchParams(location.search);
-  if (P.has("post") || P.has("check")) return;   // the export script and the check overlay have no buttons
+  if (P.has("post")) return;   // the render script has no buttons
 
+  const SAFARI = /^((?!chrome|chromium|android).)*safari/i.test(navigator.userAgent), primed = new WeakSet();
   const cache = new Map();
   const asData = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); });
   const inline = url => {
@@ -1416,7 +626,19 @@ window.__hook = post => {
     const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
     c.getContext("2d").drawImage(img, 0, 0);
     try { return /\.jpe?g($|\?)/i.test(img.src) ? c.toDataURL("image/jpeg", 0.92) : c.toDataURL(); }
-    catch { throw new Error(`bildet ${img.getAttribute("src")} er en lokal fil. Dra bildet inn på fotoet i siden, be Claude legge det inn i filen (sanna-social: scripts/new_post.py --photo), eller bruk bildet fra sanna.no`); }
+    catch { throw new Error(`bildet ${img.getAttribute("src")} er en lokal fil. Dra bildet inn på fotoet i siden, be Claude legge det inn i filen (sanna-social: scripts/assemble.py --photo), eller bruk bildet fra sanna.no`); }
+  };
+  // A picture at twice the size it has on the post, no more: every frame carries it, and a 2400 px photo makes each one slow.
+  const fittedCache = new Map();
+  const fitted = img => {
+    if (/\.(svg|png)(\?|$)|^data:image\/(png|svg)/i.test(img.src)) return Promise.reject();   // logos keep their transparency, as they are
+    const box = img.parentElement.clientWidth * 2, k = img.style.transform ? 1 : Math.min(1, Math.max(box, img.parentElement.clientHeight * 2) / Math.max(img.naturalWidth, img.naturalHeight)), key = img.src.slice(-64) + img.src.length + k;
+    if (!fittedCache.has(key)) {
+      const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(img, 0, 0, c.width, c.height);
+      fittedCache.set(key, c.toDataURL("image/jpeg", .92));   // throws on a picture the browser won't let the page read
+    }
+    return Promise.resolve(fittedCache.get(key));
   };
   const URLS = /url\((['"]?)([^'")]+)\1\)/g;
   const inlineUrls = async css => {
@@ -1425,7 +647,7 @@ window.__hook = post => {
       .map(async u => { try { map[u] = await inline(new URL(u, location.href).href); } catch { /* left as is */ } }));
     return css.replace(URLS, (m, q, u) => (map[u] ? `url("${map[u]}")` : m));
   };
-  // The fonts (latin subset of Geist and Geist Mono) and every <style> on the page, with their pictures inlined.
+  // The fonts and every <style> on the page, with their pictures inlined.
   let base;
   const getBase = () => base ||= (async () => {
     const fonts = (await Promise.all([...document.querySelectorAll('link[rel="stylesheet"]')].map(async link => {
@@ -1460,8 +682,7 @@ window.__hook = post => {
     const pictures = [...copy.querySelectorAll("img")].map((img, i) => [img, originals[i]]);
     copy.querySelectorAll("canvas").forEach((c, i) => { const img = document.createElement("img"); img.setAttribute("src", canvases[i].src); img.setAttribute("style", canvases[i].style); c.replaceWith(img); });
     await Promise.all([
-      ...pictures.filter(([i]) => i.src && !i.src.startsWith("data:")).map(async ([i, o]) => { i.removeAttribute("srcset"); i.setAttribute("src", await inline(i.src).catch(() => pixels(o))); }),
-      ...[...copy.querySelectorAll("image")].map(async i => { const h = i.getAttribute("href") || i.getAttribute("xlink:href"); if (h && !h.startsWith("data:")) i.setAttribute("href", await inline(new URL(h, location.href).href)); }),
+      ...pictures.filter(([i]) => i.src).map(async ([i, o]) => { i.removeAttribute("srcset"); i.setAttribute("src", await fitted(o).catch(() => (i.src.startsWith("data:") ? i.src : inline(i.src).catch(() => pixels(o))))); }),
       ...[copy, ...copy.querySelectorAll("[style*='url(']")].map(async el => el.getAttribute("style") && el.setAttribute("style", await inlineUrls(el.getAttribute("style")))),
     ]);
     const W = post.offsetWidth, H = post.offsetHeight, wrap = document.createElementNS(XHTML, "div"), style = document.createElementNS(XHTML, "style");
@@ -1471,6 +692,11 @@ window.__hook = post => {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><foreignObject width="100%" height="100%">${new XMLSerializer().serializeToString(wrap)}</foreignObject></svg>`;
     const img = new Image(); img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     await img.decode();
+    if (SAFARI && !primed.has(post) && post.querySelector("img, canvas")) {   // Safari leaves embedded pictures out of its first draws
+      primed.add(post);
+      const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+      for (let k = 0; k < 3; k++) { x.drawImage(img, 0, 0); await new Promise(r => setTimeout(r, 120)); }
+    }
     return img;
   }
   const settle = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -1489,7 +715,7 @@ window.__hook = post => {
 
   // ── MP4: WebCodecs H.264, wrapped in a small MP4 (moov first, so it starts playing before it has downloaded).
   async function mp4(posts, progress) {
-    if (typeof VideoEncoder === "undefined") throw new Error("Denne nettleseren kan ikke lage video. Åpne filen i Chrome eller Edge.");
+    if (typeof VideoEncoder === "undefined") throw new Error("Denne nettleseren kan ikke lage video. Åpne filen i Safari, Chrome, Edge eller Dia.");
     const cv = document.createElement("canvas"), W = posts[0].offsetWidth, H = posts[0].offsetHeight;
     const w = W + (W & 1), h = H + (H & 1), chunks = []; let avcC = null, failed = null;
     const enc = new VideoEncoder({
@@ -1501,7 +727,7 @@ window.__hook = post => {
       const c = { codec, width: w, height: h, bitrate: 12e6, framerate: FPS, avc: { format: "avc" } };
       if ((await VideoEncoder.isConfigSupported(c).catch(() => ({}))).supported) { config = c; break; }
     }
-    if (!config) throw new Error("Denne nettleseren kan ikke lage H.264-video. Åpne filen i Chrome eller Edge.");
+    if (!config) throw new Error("Denne nettleseren kan ikke lage H.264-video. Åpne filen i Safari, Chrome, Edge eller Dia.");
     enc.configure(config);
     const plan = posts.map(p => Math.ceil(Math.max(SannaKit.duration(p) + HOLD, MIN) * FPS / 1000)), total = plan.reduce((a, b) => a + b, 0);
     let n = 0;
@@ -1576,44 +802,43 @@ window.__hook = post => {
 
   // ── The buttons
   const slug = s => s.toLowerCase().normalize("NFKD").replace(/æ/g, "ae").replace(/ø/g, "o").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  const stem = () => {
+  const stem = name => {
     const file = decodeURIComponent(location.pathname.split("/").pop() || "");
     const base = /\.html?$/i.test(file) ? file.replace(/\.html?$/i, "") : slug(document.title) || "sanna-innlegg";
-    const v = window.SannaViewer && SannaViewer.name();
-    return v ? `${base}-${slug(v)}` : base;
+    return name ? `${base}-${slug(name)}` : base;
   };
   const save = (blob, name) => {
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   };
-  const shown = () => (window.SannaViewer ? SannaViewer.shown() : [...document.querySelectorAll(".post")]);
-  const bar = document.createElement("nav"), status = document.createElement("span");
-  bar.className = "bar dl"; bar.setAttribute("aria-label", "Last ned");
-  status.className = "status"; status.setAttribute("role", "status");
   const SannaExport = { busy: false };
-  const run = async (btn, label, job) => {
-    if (SannaExport.busy) return;
-    SannaExport.busy = true; bar.querySelectorAll("button").forEach(b => (b.disabled = true)); status.textContent = "";
-    const posts = shown();
-    try { await job(posts, f => (btn.textContent = `${label} · ${Math.round(f * 100)} %`)); }
-    catch (e) { status.textContent = `Fikk ikke laget ${label}: ${e.message || e}`; console.error(e); }
-    finally { btn.textContent = label; bar.querySelectorAll("button").forEach(b => (b.disabled = false)); SannaExport.busy = false; posts.forEach(p => SannaKit.final(p)); }
-  };
-  const button = (label, job) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.addEventListener("click", () => run(b, label, job)); return b; };
-  SannaExport.refresh = () => {
-    const many = shown().length > 1;
-    bar.replaceChildren(Object.assign(document.createElement("span"), { className: "lbl", textContent: "Last ned" }),
-      button(many ? `PNG (${shown().length})` : "PNG", async (posts, step) => {
-        for (const [i, p] of posts.entries()) { save(await png(p), many ? `${stem()}-${i + 1}.png` : `${stem()}.png`); step((i + 1) / posts.length); if (many) await new Promise(r => setTimeout(r, 400)); }
+  window.SannaExport = SannaExport;
+  const allButtons = () => document.querySelectorAll(".tools button");
+  SannaViewer.groups.forEach(g => {
+    const tools = g.querySelector(".tools"), posts = SannaViewer.postsOf(g), many = posts.length > 1, name = g.dataset.name || "", moving = posts.some(p => p.hasAttribute("data-motion"));
+    const status = Object.assign(document.createElement("span"), { className: "status" }); status.setAttribute("role", "status");
+    const button = (label, job) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = label;
+      b.addEventListener("click", async () => {
+        if (SannaExport.busy) return;
+        SannaExport.busy = true; allButtons().forEach(x => (x.disabled = true)); status.textContent = "";
+        try { await job(f => (b.textContent = `${label} · ${Math.round(f * 100)} %`)); }
+        catch (e) { status.textContent = `Fikk ikke laget ${label}: ${e.message || e}`; console.error(e); }
+        finally { b.textContent = label; allButtons().forEach(x => (x.disabled = false)); SannaExport.busy = false; posts.forEach(p => SannaKit.final(p)); }
+      });
+      return b;
+    };
+    const replay = Object.assign(document.createElement("button"), { type: "button", textContent: "Spill av" });
+    replay.addEventListener("click", () => { if (!SannaExport.busy) posts.forEach(p => SannaKit.play(p)); });
+    tools.append(
+      ...(moving ? [replay] : []),
+      button(many ? `PNG (${posts.length})` : "PNG", async step => {
+        for (const [i, p] of posts.entries()) { save(await png(p), many ? `${stem(name)}-${i + 1}.png` : `${stem(name)}.png`); step((i + 1) / posts.length); if (many) await new Promise(r => setTimeout(r, 400)); }
       }),
-      button("MP4", async (posts, step) => save(await mp4(posts, step), `${stem()}.mp4`)),
-      ...(many ? [button("PDF", async (posts, step) => save(await pdf(posts, step), `${stem()}.pdf`))] : []),
+      ...(moving ? [button("MP4", async step => save(await mp4(posts, step), `${stem(name)}.mp4`))] : []),
+      ...(many ? [button("PDF", async step => save(await pdf(posts, step), `${stem(name)}.pdf`))] : []),
       status);
-  };
-  bar.addEventListener("click", e => e.stopPropagation());
-  bar.addEventListener("keydown", e => e.stopPropagation());
-  document.body.append(bar);
-  SannaExport.refresh();
+  });
   Object.assign(SannaExport, { png, mp4, pdf, shot });
   window.SannaExport = SannaExport;
 })();

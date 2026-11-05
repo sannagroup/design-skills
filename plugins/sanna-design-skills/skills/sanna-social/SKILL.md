@@ -1,151 +1,141 @@
 ---
 name: sanna-social
-description: "Makes on-brand Sanna posts for LinkedIn and Instagram (innlegg, SoMe-poster, feed posts, karuseller and carousels, stories, social video, link images, page banners), or updates an existing Sanna post. Use whenever anyone at Sanna asks for a post, an innlegg, a LinkedIn or Instagram image, a carousel, a story or a social video: announcements, funding, partners, new customers, customer stories and quotes, launches, new colleagues, job openings, team and culture, deadlines, tips, events and invitations, milestones, holidays and seasonal greetings, in Norwegian or English. Composes every post fresh on the Sanna brand system (Geist, Paper and Night, one orange, the 12-column grid, the kit's motion and parts) and delivers one HTML page with five distinct options and download buttons for PNG, MP4 and PDF, with the captions and the alt text in the reply. Works with the person's own photos, in Claude, Claude Code, Lovable, Cursor or similar. Needs no other skill."
+description: "Makes and updates Sanna's social posts in sanna.no's look. LinkedIn by default: LinkedIn-innlegg, feed images, document carousels (karuseller) and link images. When asked, also Instagram, stories, reels, TikTok, X, Facebook or any other platform's format. Stills by default, and animated video (MP4) when asked. Use whenever someone asks for a Sanna post, innlegg or SoMe image, in Norwegian or English: news, funding, customers, quotes, launches, colleagues, jobs, culture, deadlines, tips, events, milestones, greetings. Builds one HTML canvas showing every option, with download buttons, and writes captions and alt text. Uses Geist, warm Paper, one orange, dithered art, the white product card and real photos. Principles rather than templates: two calm planes, the logo and the words on Paper, pictures edge to edge, generous pacing, nothing squeezed. Claude composes each post itself, and a check judges every post. Needs no other skill."
 ---
 
-# Sanna social posts
+# Sanna on social
 
-Version 3.0 · 30 October 2026. Company-wide. The sister of the Sanna slides skill: the same brand, re-scaled for a phone held at arm's length.
+**Version 4.0 · 5 November 2026.** Paths are relative to this folder. Write posts to your own working folder. Two defaults: a post is for **LinkedIn** and it is a **still**. Do something else only when asked: see «Platforms» and «Motion».
 
-All paths in this skill are relative to its folder. Run the scripts from the folder where the post should go, giving each script's full path. Never write posts into the skill's folder.
+A post should look as if it came from sanna.no and work as a picture in a feed: a big image, few words, calm type, room to breathe. The kit holds the look and all the motion. You find the idea, write the words and decide what goes where. There are no layouts to fill in: the principles below make the result Sanna's, and inside them every post is composed fresh.
 
-The skill has three layers. **The essence** is fixed: break it and it isn't Sanna. **The techniques** are the toolbox, with the values that make each one look right. **The composition** is yours: which techniques, where, and how the post arrives. Two people given the same brief should make clearly different posts that are both unmistakably Sanna.
+## How a post is composed
+
+These are what a great designer would check: layout, pacing, sizes, proportions. Most weak posts fail here, so go through them one by one.
+
+**Two planes.** Most posts are Paper and one picture, stacked, edge to edge, meeting in one clean straight line. Nothing floats and nothing is rounded on a margin. That is the whole look: calm, with no decoration, and the picture does the talking. Put the Paper on top when the sentence should be read first, and below when a person or a moment should be seen first.
+
+**The Paper block holds the logo and the words.** It hugs them, with the full 64 px frame on every side, and the picture takes whatever is left. The logo stays off the picture.
+
+**One logo size.** The logo is 40 px high on every post, unless someone asks otherwise. In a block on top, the glyph goes in the left corner and SANNA in the right. In a block below, and in a wide post's column, glyph and word stay together above the words. Never the glyph or the word alone, and never beside a headline.
+
+**A calm headline.** 64 px in a block: ink first, then a grey second line that finishes the thought. Going bigger is for words alone. Then a big step down to text at 36. A quote is 50.
+
+**A picture plane can be many things.** A photo, the art with one white card or receipt on it, or a grid of pictures. A grid is still one plane: it runs to the edges with thin seams, no margins and no corners.
+
+**Colour comes from images.** Whatever needs a background stands on the art, edge to edge: a product card, a receipt, a logo. No flat tile behind a logo. Up to four logos get a cell of art each, and more than four share one art. Either way they sit on white chips of one size, weighed by eye until they match.
+
+**Composition follows the canvas.** Tall and square posts stack. Only a wide post goes side by side: a column of words, and the picture running off the top, right and bottom.
+
+**Words alone are a real option.** With no good picture, or with news that shouldn't be dressed up, leave the post as Paper: logo pinned to the top, words pinned to the bottom, and open space between them. One big open area looks intended, several middling gaps look unresolved.
+
+**Be generous, and don't be afraid.** A cramped post is a more common failure than an empty one. Inside a group, 20–32 px. Between groups, 64 px or more. If two groups feel close, they are too close.
+
+**Nothing shrinks to make room.** If several things compete, show fewer, each at its natural size. The picture gives way before the type does. When the picture is under about a third of the post, cut words or make a carousel.
+
+**A real picture beats a drawing.** Reach for a real person, a real place, the product or the art first. A drawn object is for when the object itself is the idea: rare, and never a default. Look at every crop: no reflections across a face, no half-faces at an edge, the whole face clear of the block, and a face on a job post mustn't look like the role is filled.
+
+**One level of box.** A tile holding a picture holding a card holding a panel is boxes in boxes. If you can drop one, drop it.
+
+**Repeat the system, not the post.** Range comes from what's in the planes and where the block sits, not from new layouts: a block on top or below; a photo, art with a card, or a grid; words alone; a wide post. In three options, no two should share both block position and picture type.
+
+## When a post is awkward
+
+The same rules hold. Don't invent a layout for the odd case, find where it fits:
+
+- **A long quote or headline:** the block grows and the picture shrinks.
+- **Many faces:** one seam-only grid, up to twelve. A spare cell gets art, never a stretched photo. Past twelve, use a team photo.
+- **People who need naming:** in the words, not on the pictures.
+- **A table or a list of dates:** rows on Paper, pinned to the bottom, headline on top. Hairlines are allowed here because columns need them.
+- **A chart:** flat bars on Paper, without axes or grids, and only if the shape is the point. Otherwise say the number in a sentence.
+- **Serious news:** words alone, with no picture and no orange.
+- **A partner with no logo file:** their name in Geist 500 beside the logo, with a thin line between them.
+- **A greeting:** one big word in the block is enough, over quiet one-colour art.
+- **A carousel:** one layout repeated. Either a new photo per frame, or one picture walking across the frames. For a walk, keep every block shorter than the height the art starts at. The hill reaches the desk by the third frame, so a four-step walk passes it.
+
+## What's in the box
+
+Real photos of the team and the office · the painted hill and meadow in hard dots, or rising out of the Paper as a horizon · one Sanna colour at a time (`mono-green`, `mono-peach`, `mono-sand`) · the product's white card on art · a customer's sepia portrait and verbatim words · logos on white chips on art · a seam-only grid of pictures · rows and flat bars on Paper · a carousel where one picture runs across the frames · the receipt · a drawn object. `references/parts.md` has the markup. `examples/` shows the bar: match the quality and proportions.
+
+## Platforms
+
+LinkedIn unless the person names another. The brand and the rules stay the same everywhere; the canvas and the caption change. Recompose for each format, and never stretch or crop a finished post into another.
+
+| Where | Canvas | Markup on the `article` |
+|---|---|---|
+| LinkedIn feed (default), Instagram or Facebook feed | 1080 × 1350 | nothing |
+| Any feed, square | 1080 × 1080 | `data-format="square"` |
+| LinkedIn link image | 1200 × 627 | `data-format="landscape"` |
+| Instagram or Facebook story, reel, TikTok, YouTube Shorts | 1080 × 1920 | `data-format="story"` |
+| Facebook link image | 1200 × 630 | `data-format="landscape" data-size="1200x630"` |
+| X | 1600 × 900 | `data-format="landscape" data-size="1600x900"` |
+| YouTube thumbnail | 1280 × 720 | `data-format="landscape" data-size="1280x720"` |
+| Anything else | as the platform asks | the nearest format plus `data-size="WxH"` |
+
+Platforms change their sizes, so check the current one when it matters, and ask if the placement is unclear. A wide canvas goes side by side, with the column's width and the picture's `left` set to suit it.
+
+- **Story or reel:** the app covers the top and bottom, so the kit keeps the words 250 px from the top and 340 px from the bottom, and the picture still runs to the edges. A reel or TikTok also covers the right side, so keep words about 120 px clear of it.
+- **Carousel:** a LinkedIn carousel is uploaded as the PDF. On Instagram it is a PNG per frame.
+- **Caption:** Instagram has no links in captions, so write «lenke i bio». Write for the platform, and use the accounts in `references/facts.md`.
+
+## Motion
+
+A still, unless the person asks for animation, video or motion. Then put `data-motion` on the `article`. The post plays when it comes into view, and the canvas adds «Spill av» and MP4 buttons. Add it to the frames that should move; nothing else in the post changes.
+
+The kit holds all the motion, so don't write your own: the art develops dot by dot, a photo settles, ticks land, an answer arrives in a card, bars grow, a receipt prints, and words warm from brown to ink. Choose a post with something to move, as a photo and words alone barely change.
+
+The MP4 is H.264 at 30 fps with no sound, and lasts at least 6 seconds, holding the end. A carousel plays its frames in turn. The headline stands from the first frame and the last frame is the finished post, because a feed shows both without sound. Look at the moments in between as well: `node scripts/render.mjs post.html --frames 400,900,1600`.
 
 ## What you deliver
 
-- **One HTML page** per format (a feed post and its story are two files). In Chrome or Edge it has an options bar (keys 1–5), plays each option once, and has download buttons for **PNG**, **MP4** and, for a carousel, **PDF**.
-- **Five options**, each a different answer to the brief (see [The five options](#the-five-options)).
-- **A caption** for each option, **the alt text**, and **the list to confirm**, in your reply (the page has no place for them). When the reply can't hold them, as in a tool that only shows files, write them to a `.txt` next to the HTML file.
+- **One HTML canvas with every option on it,** each with its name and its own download buttons, so all of them can be seen at once. Three options that are different ideas, unless someone asks for another number. Put the one you recommend first and say why in a line.
+- **In your reply:** a caption for each option, written for its platform, a short first-person version for whoever shares it, the alt text, and a list of what to confirm.
 
-## 1 · Essence: never broken
+## Make a post
 
-- **Geist and Geist Mono, 400 and 500.** No other font, no italics, no caps, nothing heavier: size and grey carry the hierarchy, so the voice stays calm.
-- **Colour only through the kit's tokens:** Paper and Night surfaces, ink or milk type with grey for the second voice, the mosaic tints, green for done (never text). A colour of your own is no longer Sanna's.
-- **Orange is optional: none, or one mark at most,** on the thing to remember, landing last: a word, a dot, a thin line, a drawing's accent, under 1.5 % of the canvas. Two orange things mark nothing. Lit words are one way among several, not the default; many good posts have no orange at all.
-- **One Sanna logo, the kit's.** Customer and partner logos only as content, in ink. `data-logo="off"` when the post shows the logo as content.
-- **Real facts, real people, real words.** Numbers, dates and names from `references/facts.md` or the brief, else on the confirm list. Real photos only under real names; quotes verbatim, with no orange, highlight or cut inside them.
-- **Real pictures only:** our photos, our product redrawn, hairline drawings, glyphs, or type. No stock, no AI imagery, no emoji, no icon packs, no invented logos, because they read as anyone's.
-- **No URLs on the artwork:** no «sanna.no», QR codes or hashtags; the link goes in the caption. Contact is `hei@sanna.co` as plain text.
-- **Nothing under 22 px,** including inside drawn UI, because a phone shows the post at a third of its size. **Text never on a busy pattern or a face:** on Paper, Night, the scrim or inside a white card.
-- **The frame:** the canvases are fixed (portrait 1080 × 1350, square 1080 × 1080, story 1080 × 1920, landscape 1200 × 627, banner 1584 × 396) and text stays inside the 72 px margins (60 on landscape; a story's text in y 250–1580, under Instagram's bars). Pictures, panes, fields and drawings may bleed off the canvas edge.
-- **The kit's chrome stays:** the logo, the options bar, the downloads, `?still` and reduced motion. Never retype or edit `assets/kit.html`; the script copies it.
-- **Motion explains, then rests:** one ease-out curve, no bounce, nothing loops, everything landed by 2.5 s. t=0 is the thumbnail, so the first frame is already a post: when type is the picture, the main statement or title is there at t=0 (no `data-words`, no `data-in`), and only the smaller parts arrive.
-
-**Not Sanna:** gradients beyond the scrim and the kit's own top light, glass, neon, confetti, clip-art; fake phones, tweets or newspapers; flags, nisser and seasonal props; washed-out orange; «link in bio» banners; walls of text.
-
-## 2 · Techniques: the toolbox
-
-**Read [references/techniques.md](references/techniques.md).** It describes each technique as craft: what it is, when it shines, the values that matter and the markup. In short:
-
-- **Type as the image:** statements, title pairs (ink and grey), big numbers in type, the date lockup, lit words.
-- **Hairline drawings and teardowns:** isometric figures from `assets/drawings/` or drawn new with `scripts/sanna-iso.js`, glyph-textured, their accent as the orange.
-- **Glyphs:** texture on drawings, glyph fields as a surface or a band, a photo resolving out of glyphs, glyph cells counting real things.
-- **Mosaic fields** in sand (calm), peach (people) and green (done).
-- **Photography:** full bleed with the scrim, on the grid, in a construction frame, duotones.
-- **Cards:** the app card on a Flate tile, the status card, the team card.
-- **Surfaces and splits:** Paper, Night, panes at any proportion.
-- **Quotes, two ways:** the duotone as the field, or the portrait resolving in a construction frame.
-- **Charts and lists:** bars, meters, counters, steps, facts grouped by space.
-- **Motion:** rise, lift, fade, words, counters, drawings assembling, glyph resolve, lit words.
-
-**The grid** is the tool that holds them: 12 columns, 72 px margins, 24 px gutters. Column *n* starts at x = 72 + (n − 1) × 80, *k* columns are 80k − 24 wide. The logo sits at (72, 72).
-
-## 3 · Composition: your job
-
-- **Find the idea before the layout.** What should the reader remember after 1.5 seconds at a third of the size? That decides the rest.
-- **One idea, one bold move:** a huge number, a drawing bled off the edge, a photo across two thirds, a glyph band, an unexpected crop. Keep everything else quiet. **Take one thing away** before you call it done.
-- **Align to the grid; break it with intent.** Tops align, groups hold together, air does the work a line would. Leave at least 40 % of the post empty.
-- **Combine techniques freely:** a drawing over a glyph band, a big number beside a team card, a status card on a green mosaic, a photo with a statement on a Night pane. The essence is the only limit.
-- **Compose the feed, not the post:** vary scale, surface and technique from post to post; alternate Paper and Night; an emotional turn gets the photo.
-- **Editorial, not SaaS:** generous air, big confident type, small mono details, cinematic photos. No feature grids or icon rows.
-- **Stage the arrival:** the first frame is a poster, the motion shows the reading order, then the post rests.
-- **Let real things carry it:** a real photo beats a drawing, a drawing beats invented UI, and type alone beats all of them when the sentence is strong.
-
-**Story shapes to think with:** hiring shows the work and the people, not «Vi ansetter» (only when the brief says Sanna is hiring). New colleagues and customers: their name, photo or words carry the post. Events: what, when, where as facts. Seasons: one object, drawn, and one warm line. Deadlines and tips: the date or the rule is the hero. Milestones: the number in type with a source. A LinkedIn banner stays up for months: no dates. A carousel is 2–5 frames: frame 1 hooks, the inner frames share a rhythm, the last one closes.
-
-## The five options
-
-The options are where the creativity shows. Each is a composition you design, not a variation of one layout.
-- **Ideas before layout.** Before you design anything, write 8–10 rough ideas in a line each: a metaphor, an object, a crop, a number, a person, a sentence. Drop the first, most obvious one, then pick the five that differ most from each other. Two people with the same brief should get different posts, and the obvious idea is the one everybody gets.
-- **At least one option uses something the library doesn't hand you:** a newly drawn object (`scripts/sanna-iso.js`), a new glyph pattern, an unexpected crop of a photo. The library drawings, the approved lines and the study examples are a resource, not the default answer.
-- **Build each from a different technique** (type alone, a drawing, a glyph field, a photo, the product, a quote, a counted quantity) or a different angle (the number, the people, the object, the feeling). If two options use the same technique, redesign one.
-- **Never make an option by changing colours, sizes or the grid.** Every option obeys the essence.
-- **Name each by what it is:** «Tallet først», «Kundens ord», «Lyset». Never «A» or «Variant 2».
-- **Recommend one:** put it first and say why in one line. Make one option only when the person asks for exactly one, or when you change an existing post.
-
-## Making a post
-
-1. **Read** `references/techniques.md` and `references/facts.md`. Read `references/brand.md` for tokens and formats, `references/parts.md` for photos, people, logos and the product, `references/drawings.md` for a drawing, `references/motion.md` before you change a timing.
-2. **Ask for missing facts first, in one message:** the number, the date, the format, which photo, names and titles, and permission from the people shown. If nobody can answer, assume, build, and put every assumption on the confirm list.
-3. **Write 8–10 rough ideas, then the sentences.** Drop the obvious first idea and keep the five that differ most (see [The five options](#the-five-options)). Write each option's sentence first, then its caption.
-4. **Design the five options,** each as a fragment file: a `<style>` with every rule prefixed by the post's scope class (`.p-…`, unique in the file), and one `<article class="post p-…" data-surface="…" aria-label="…">` per frame. Prefix your own classes too (`.p-pris .p-pris-bar`): the kit uses short names such as `.bar` and `.frame`.
-5. **Build the file:**
-   ```sh
-   python3 scripts/new_post.py fjordbank.html \
-     --option "Banken i appen=banken.html" --option "Avstemt før du våkner=avstemt.html" \
-     --option "To lag=lag.html" --option "Tallet=tallet.html" --option "Klokka sju=morgen.html"
+1. Read `references/parts.md` and `references/facts.md`, and look at `examples/`.
+2. Ask for missing facts in one message. If nobody can answer, assume, build, and list every assumption.
+3. Write 6–8 ideas in a line each, drop the first obvious one, and keep the ones that differ most. The idea stops the thumb, not the styling: a named person, a customer's words, the product saying «Ferdig». If a competitor could sign the sentence, write another.
+4. Write one fragment per option, one `<article class="post p-name" aria-label="…">` per frame. Build and render:
    ```
-   It writes the kit, Geist and the drawings in place, and prints the checks for each option. `--post one.html` makes a single post. If you can't run code, copy `assets/kit.html` whole and paste each fragment, inside `<section class="variant" data-name="…">`, where it says `<!-- posts go here -->`.
-6. **Add the person's photo last:** `python3 scripts/new_post.py --edit fjordbank.html --photo team.jpg` (or `--photo dsc04478=team.jpg`). The file then holds a long `data:` line: make targeted edits and never print it whole.
-7. **Check it:** `node scripts/sanna-shoot.mjs fjordbank.html --frames 0,300,900,1600 --check`. Look at every PNG at full size, t=0 included, and critique each option as a design lead who wants to reject it. After any edit, run `--edit` again. With no browser, see `references/export.md`.
-8. **Deliver:** the file, and in your reply a caption for each option, the alt text and the confirm list (or a `.txt` next to the file when the reply can't hold them). Ask which option to keep.
-9. **When they pick one,** make their changes in the same file and delete the other `<section>`s. Export files (`--video`, `--pdf`) only when they ask.
+   python3 scripts/assemble.py bytte.html --option "Name=a.html" --option "Name=b.html" --option "Name=c.html"
+   node scripts/render.mjs bytte.html
+   ```
+   `--force` overwrites when you rebuild from fragments. For each post the render writes `-phone.jpg` (as a phone shows it) and `.png`. It starts its own browser: if the person would rather you didn't, open the page in their browser and look there.
+5. **Look at the phone picture first,** then the full size, as a design lead who wants to reject it. Go through «How a post is composed» one by one. Is anything squeezed? Is everything on the frame? Do the options look alike? Fix every ✗, weigh every «consider», render again. Don't say it is done if you did not look.
+6. Add the person's photo last: `python3 scripts/assemble.py --edit bytte.html --photo dsc04478=team.jpg`. Deliver, and ask which to keep.
 
-**What the checks print.** `✗` is the essence broken: fix it. That is two orange things or an orange field, text under 22 px, text outside the frame, text on a mosaic field, a font, weight or colour outside the kit, a shadow, a URL, a wrong weekday. `consider` is a layout hint (an empty band, a hairline, a box ending in the margin, a glyph pattern, two fields): weigh it, and keep what you did on purpose. `numbers not in facts.md` goes on the confirm list.
+## The brand
 
-## Writing the post, the caption and the alt text
+- **Warm Paper and flat colour, tokens only.** No dark posts, gradients, glow, scrims or shadows of your own. The art and the photos bring the colour.
+- **No words or logos on a picture.** Words and Sanna's logo go on the Paper, and other companies' logos on a white chip. A white card on art may hold words.
+- **Art never moves or scales.** It develops dot by dot, and the kit keeps every dot hard. Crop tight with `data-pos`: a whole scene turns to mush on a phone. Use only the art and photos in `references/assets.md`. No stock, no new AI images, no emoji, no icon packs.
+- **At most one orange moment, landing last.** It marks, it never fills: closing words in a headline, a pill, a flagged row. Many posts have none, and a quote never has one. If a big desk fills the picture it is already the orange.
+- **The news goes in ink.** Grey is the second voice: it finishes or qualifies, and only at large sizes. Small text is `--body` or `--fine`.
+- **Numbers live in a sentence or a product card,** never as a giant figure.
+- **A post is a picture.** No buttons, links, arrows, URLs, QR codes or hashtags on it.
+- **A tick means done.** For steps or anything still ahead, use a number or a date.
+- **Geist, 400 and 500.** No italics; sentence case except a receipt's printed words. Geist Mono only on the receipt.
+- **Real facts, real people, verbatim quotes.** Every figure from `references/facts.md` or the brief, else listed to confirm. Don't claim more than the facts say: «fire dager i uka» doesn't say which day is free. Real photos only under real names, with permission. A quote is whole and verbatim.
 
-- **Claims, not labels:** «Regnskapsførerne våre jobber fire dager i uka.», not «Nyhet: firedagersuke». An invitation may use the event's name; a greeting may simply greet.
-- **The image carries the news, the caption the detail:** who, why, the link and the thanks.
-- **The voice:** short, concrete and warm, like sanna.no. Sentence case, «guillemets», an en dash for ranges, no exclamation marks, Norwegian bokmål by default. English is rewritten, not translated, with dates as «5 November».
-- **No placeholders ship.** Advice beyond the brief goes to an accountant to approve.
-- **LinkedIn caption:** the first line works alone (it shows before «…se mer»); then 2–4 short paragraphs and the link on its own line. Tag real people and companies by name and ask for handles. Three hashtags at most, at the end.
-- **Instagram caption:** shorter; the first sentence hooks. «Lenke i bio» only if the link matters. Five hashtags at most.
-- **Alt text:** written fresh, describing the picture and including every word on the post.
-- **The confirm list:** every assumption, every piece of example data, people's titles and handles, numbers the build flagged, permission from everyone shown.
+## Tokens and canvases
 
-## Changing an existing post
+`--ground` #FBF8F0 the post · `--paper` #FBF8F0 · `--card` #F2EDE3 · `--inset` #E8E0D2 · `--line` #E4DCCD · `--ink` #2F1602 never black · `--body` #5E4F44 · `--grey` #9C8F84 · `--fine` #76675C · `--orange` #FF692E · `--orange-deep` #D24F17 · `--green` #9EAB29 · `--olive` #5D6611.
 
-Edit the file in place. Look first, change only what was asked, and keep the kit. A new photo goes in with `--edit --photo`. Add no new options unless asked. Say in one line what changed. Start again only for a different post, a change that touches nearly everything, or a file not made with this skill, and say so in one sentence.
+Frame 64, and 44 on a wide post. A carousel has 2–5 frames. «Platforms» has the canvases.
 
-| They ask | Offer instead |
-|---|---|
-| «Make the logo bigger» | One logo at the kit's size, or a post where the logo *is* the content |
-| «Add our URL» or «a QR code» | The link in the caption, a call to action in the grey line |
-| «Make the text smaller so it fits» | Shorter copy, or a carousel |
-| «Use this stock photo» or «an AI image» | Our photo library, a hairline drawing, or type alone |
-| «Put the price, both logos and five points in it» | One idea per post, or a carousel |
+## Writing
 
-## Study examples
+Claims, not labels: «Regnskapsførerne våre jobber fire dager i uka.», not «Nyhet: firedagersuke». Short, concrete and warm, like sanna.no: sentence case, «guillemets», no exclamation marks, bokmål by default; English is rewritten, not translated. The image carries the news, the caption the detail. A caption has a first line that works alone, before «…se mer», then 2–4 short paragraphs and the link on its own line, with real people and companies tagged and three hashtags at most. Alt text is written fresh and includes every word on the post. Advice beyond the brief goes to an accountant to approve.
 
-`examples/` holds nine finished posts. Each is **one way it was done**, never a template or a catalogue: study them for craft, then make your five options look unlike them. Everything specific in them is example data. `python3 scripts/new_post.py --list` lists them.
+## Changing a post
 
-| Example | The craft to take from it |
-|---|---|
-| `bookend-drawing` | A textured drawing bled decisively off the edge, its accent as the one orange |
-| `bookend-split` | Two surfaces: the words on Paper, one drawing centred in a Night pane; a greeting with no props |
-| `photo-bleed` | Words over a photo: the scrim, the milk logo, a slow drift |
-| `app-card` | The product without a screenshot: equal margins, the tile as the poster |
-| `quote-field` | The duotone as the field, the verbatim quote on Paper with a hanging « |
-| `quote-frame` | The portrait resolving out of glyphs in a construction frame, a face at t=0 |
-| `number-hero` | A number that is the post, in type, still in the thumbnail |
-| `carousel-launch` | Rhythm across frames; a teardown with labels; a done card on a green mosaic |
-| `story-invite` | The story's safe zone and an invitation's facts grouped by space |
+Edit the file in place, change only what was asked, and run `python3 scripts/assemble.py --edit post.html` if you named new art. If someone asks for a bigger logo, a sentence on a photo, a dark post or smaller text so it fits, offer what the brand does instead. A post from an older version has the old look: rebuild it, keeping its copy and facts.
+
+## Viewing and posting
+
+Open the file in Chrome, Edge, Safari or Dia. M shows phone size, + and − zoom. PNG for an image; PDF for a LinkedIn carousel; MP4 for an animated post. Paste the alt text into LinkedIn's alt text field. `render.mjs` needs Node 22 and an installed Chrome, Edge, Brave or Chromium (`$CHROME` chooses one); with no browser, ask for a screenshot.
 
 ## Files
 
-| File | What it is |
-|---|---|
-| `references/techniques.md` | The toolbox: every technique as craft, with values and markup. Read it. |
-| `references/facts.md` | Facts, deadlines, approved lines, verbatim customer quotes. Read it. |
-| `references/brand.md` | Colour tokens, type scale, canvases, zones, panes, carousels and stories |
-| `references/parts.md` | Photos, portraits, duotones, logos, the person's photos, and the kit's components with markup |
-| `references/drawings.md` | The drawing library, labelling a teardown, drawing a new one |
-| `references/motion.md` | The timing table and every motion attribute |
-| `references/export.md` | Viewing, the download buttons, the export script, posting, no browser |
-| `examples/` | Nine study posts (fragments) |
-| `assets/kit.html` | The kit: CSS, motion engine, viewer, options bar, downloads. Never read or retype it. |
-| `assets/drawings/`, `assets/fonts/` | The hairline drawings; Geist and Geist Mono (SIL Open Font License) |
-| `scripts/new_post.py` | Builds the post file, places drawings, embeds fonts and photos, prints the checks (Python 3) |
-| `scripts/sanna-shoot.mjs` | Renders PNG, motion frames, the check, MP4 and PDF (Node 22+, a Chromium browser, ffmpeg for video) |
-| `scripts/sanna-iso.js` | The isometric helper for drawing a new figure |
+`references/parts.md` the markup · `references/facts.md` facts and copy · `references/assets.md` pictures · `references/drawing.md` drawing an object · `examples/` the bar (`assemble.py --list`) · `assets/` kit, art, drawings, fonts · `scripts/` `assemble.py`, `render.mjs`, `post-check.js`, `sanna-dots.js`. Run scripts, don't read them.
