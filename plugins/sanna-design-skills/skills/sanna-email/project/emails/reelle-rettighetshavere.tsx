@@ -1,7 +1,7 @@
 import { HorizonEmail, P } from '../components/horizon';
 
 // Migrert fra TipTap-malen «Reelle rettighetshavere (Copy)» (bee47d64). Teksten er beholdt (ett langt avsnitt delt i to, «klager til Brønnøysundregisteret» rettet);
-// åpningen er gjort om til tittelparet. Klageteksten legges ved når e-posten sendes.
+// åpningen er gjort om til tittelen. Klageteksten legges ved når e-posten sendes.
 interface ReelleRettighetshavereProps {
   firstName: string;
 }
@@ -11,7 +11,6 @@ export default function ReelleRettighetshavere({ firstName }: ReelleRettighetsha
     <HorizonEmail
       preview="Mange har fått tvangsmulkt etter det nye kravet – her er hva du kan gjøre."
       title="Har du fått tvangsmulkt?"
-      titleGrey="Det kan være mulig å klage."
       firstName={firstName}
     >
       <P>

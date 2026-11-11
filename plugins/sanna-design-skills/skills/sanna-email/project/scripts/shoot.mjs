@@ -4,7 +4,7 @@
      node scripts/shoot.mjs out/<name>.html              → out/<name>-600.png, -375.png, -dark-600.png, -dark-375.png
      node scripts/shoot.mjs out/<name>.html --light      → light only (--dark: dark only)
      node scripts/shoot.mjs out/<name>.html --widths 600,375,320
-   It prints how many lines the title block takes and warns when it runs over 2 lines at desktop width.
+   It prints how many lines the title takes and warns when it runs over 1 line at desktop width.
    Dark is the real dark design (the browser reports prefers-color-scheme: dark), as Apple Mail shows it.
    Images that don't load (www.sanna.no can be unreachable from a sandbox) are listed as a warning, not an error.
    CHROME=/path/to/chrome chooses the browser. */
@@ -84,11 +84,10 @@ const LOADED = `(async () => {
   await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 5000))]);
   const visible = [...document.images].filter(i => i.getBoundingClientRect().width > 0);
   const missing = visible.filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute("src"));
-  const h1 = document.querySelector("h1.h1"), grey = h1 && h1.querySelector(".hz-grey");
+  const h1 = document.querySelector("h1.h1");
   const lh = h1 ? parseFloat(getComputedStyle(h1).lineHeight) : 0;
-  const total = h1 && lh ? Math.round(h1.getBoundingClientRect().height / lh) : 0;
-  const greyLines = grey ? new Set([...grey.getClientRects()].map(r => Math.round(r.top))).size : 0;
-  return { missing, height: Math.ceil(document.documentElement.scrollHeight), title: { total, ink: total - greyLines, grey: greyLines } };
+  const lines = h1 && lh ? Math.round(h1.getBoundingClientRect().height / lh) : 0;
+  return { missing, height: Math.ceil(document.documentElement.scrollHeight), title: lines };
 })()`;
 
 try {
@@ -124,9 +123,9 @@ try {
     const { data } = await s("Page.captureScreenshot", { format: "png" });
     const out = `${stem}${mode === "dark" ? "-dark" : ""}-${w}.png`;
     fs.writeFileSync(out, Buffer.from(data, "base64"));
-    const t = title.total ? `, title ${title.total} lines (${title.ink} + ${title.grey} grey)` : "";
+    const t = title ? `, title ${title} line${title > 1 ? "s" : ""}` : "";
     console.log(`✓ ${out}  (${mode}, ${w} × ${height} px, @2x${t})`);
-    if (mode === MODES[0] && w > 520 && title.total > 2) console.warn(`! The title block runs to ${title.total} lines at ${w} px (aim for 2: about 26 characters each for title and titleGrey). Shorten it.`);
+    if (mode === MODES[0] && w > 520 && title > 1) console.warn(`! The title runs to ${title} lines at ${w} px (aim for 1: about 35 characters). Shorten it.`);
     await cdp("Target.closeTarget", { targetId });
   }
 } catch (e) {

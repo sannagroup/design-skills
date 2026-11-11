@@ -12,8 +12,7 @@ import { HorizonEmail, P, Strong, A, nb } from '../components/horizon';
 | Prop | Type | Notes |
 |---|---|---|
 | `preview` | string | Inbox preview line |
-| `title` | string | Ink line of the title pair |
-| `titleGrey` | string | Grey line of the title pair |
+| `title` | string | The one title line: a plain sentence, no full stop |
 | `firstName` | string | Greeting «Hei {firstName},» |
 | `cta` | `{ label, href }` | Primary button. Omit for FYI emails — «Kontakt oss» then becomes the one button |
 | `secondary` | `{ label, href } \| false` | Defaults to «Kontakt oss» → `mailto:hei@sanna.co`; `false` hides it |
@@ -60,13 +59,12 @@ export default function TaxReturnFiled({ firstName, companyName, organizationNum
   return (
     <HorizonEmail
       preview="Skattemeldingen for 2025 er ferdigstilt og levert. Du finner den i Sanna."
-      title="Skattemeldingen er levert."
-      titleGrey="Du trenger ikke gjøre noe."
+      title="Skattemeldingen er levert"
       firstName={firstName}
       cta={{ label: 'Se skattemeldingen', href: `https://app.sanna.co/NO_${organizationNumber}/reports/annual/tax-return` }}
     >
       <P>Vi har ferdigstilt og levert skattemeldingen for 2025 for <Strong>{nb(companyName)}</Strong>.</P>
-      <P>En kopi ligger i Sanna, sammen med resten av regnskapet.</P>
+      <P>Du trenger ikke gjøre noe. En kopi ligger i Sanna, sammen med resten av regnskapet.</P>
     </HorizonEmail>
   );
 }

@@ -17,8 +17,7 @@ export default function StarterEmail({ firstName, companyName, organizationNumbe
   return (
     <HorizonEmail
       preview="Én setning som legger noe til emnefeltet."
-      title="Hva som har skjedd."
-      titleGrey="Hva det betyr for deg."
+      title="Hva som har skjedd"
       firstName={firstName}
       cta={{ label: 'Verb og objekt', href: `https://app.sanna.co/NO_${organizationNumber}` }}
     >

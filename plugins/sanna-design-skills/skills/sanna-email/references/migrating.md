@@ -19,7 +19,7 @@ Any of these means it predates Horizon:
 - A minimalist variant (no card, 540px column, small centred logo, «Sanna AS ·
   Oslo, Norge» footer) is old too.
 
-Horizon has a paper page, a `#F3EEE4` card with a two-line title (ink + grey),
+Horizon has a paper page, a `#F3EEE4` card with one plain title,
 espresso buttons, a glyph strip and a faded SANNA wordmark.
 
 ## Find out how it was made
@@ -35,8 +35,8 @@ Read the live template first (Resend MCP `get-template`, or the API
 
 ## Map the copy
 
-1. Opening sentence → `title` (what happened / what to do) + `titleGrey`
-   (effort, consequence, reassurance). Both short, both end with a full stop.
+1. Opening sentence → `title` (what happened / what to do), one short sentence
+   without a full stop. Effort, consequence or reassurance stays in the body.
 2. Remaining sentences → `<P>` paragraphs. Split long paragraphs; fix only clear
    typos; say what you changed.
 3. The button → `cta`, with a sharper label (verb + object). No button in the

@@ -1,11 +1,11 @@
 /**
  * Horizon — Sanna's email layout (October 2026).
  *
- * Paper page, a warm card with a two-line title (ink + grey), the landing-page
+ * Paper page, a warm card with one plain title, the landing-page
  * buttons, a faint glyph landscape closing the card, and the SANNA wordmark
  * faded and trimmed at the very bottom. Every email supplies only its copy:
  *
- *   <HorizonEmail preview="…" title="…" titleGrey="…" firstName={firstName}
+ *   <HorizonEmail preview="…" title="…" firstName={firstName}
  *                 cta={{ label: 'Logg inn', href: '…' }}>
  *     <P>Første avsnitt med <Strong>uthevet</Strong> tekst.</P>
  *   </HorizonEmail>
@@ -21,7 +21,6 @@ export const K = {
   card: '#F3EEE4',
   ink: '#2F1602',
   body: '#3E2D21',
-  grey: '#8C7E72',
   fine: '#76675C',
 };
 /** Dark mode: sanna.no's night tokens. Only clients that honour prefers-color-scheme use them (Apple Mail, Outlook for Mac). */
@@ -30,7 +29,6 @@ export const D = {
   card: '#231812',
   ink: '#F3ECE0',
   body: '#CDBFAE',
-  grey: '#9A8B7D',
   fine: '#8C7D70',
 };
 export const FONT =
@@ -71,8 +69,8 @@ export function A({ href, children }: { href: string; children: ReactNode }) {
 
 const label: CSSProperties = {
   fontFamily: FONT,
-  fontSize: 16,
-  lineHeight: '22px',
+  fontSize: 15,
+  lineHeight: '20px',
   fontWeight: 500,
   letterSpacing: '-0.24px',
   whiteSpace: 'nowrap',
@@ -105,7 +103,7 @@ function PrimaryButton({ href, children }: { href: string; children: ReactNode }
           backgroundImage: 'linear-gradient(#573c25, #3a210c)',
           boxShadow: 'inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 1px 1px rgba(255,255,255,.08)',
           color: '#ffffff',
-          padding: '9px 18px',
+          padding: '8px 16px',
         }}
       >
         {children}
@@ -114,7 +112,7 @@ function PrimaryButton({ href, children }: { href: string; children: ReactNode }
   );
 }
 
-/** btn-ghost: same 44px box, no face, no edge. */
+/** btn-ghost: the same 40px box as the primary (44px on phones), text centred, so the hover tint sits evenly around it. */
 function GhostButton({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a
@@ -127,7 +125,7 @@ function GhostButton({ href, children }: { href: string; children: ReactNode }) 
         textDecoration: 'none',
         borderRadius: 8,
         color: K.ink,
-        padding: '9px 18px 13px',
+        padding: '10px 16px',
       }}
     >
       {children}
@@ -142,9 +140,11 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 .btng:hover{background:rgba(47,22,2,.05)!important}
 @media (max-width:520px){
   .card{padding:32px 24px 0!important}
-  .h1{font-size:30px!important;line-height:32px!important;letter-spacing:-1.2px!important}
+  .h1{font-size:26px!important;line-height:32px!important;letter-spacing:-0.9px!important}
   .logo-row{padding-left:24px!important}
   .btns a{display:block!important;margin:0 0 8px!important;text-align:center!important}
+  .btns .face{font-size:16px!important;line-height:22px!important;padding:9px 18px!important}
+  .btns .btng{font-size:16px!important;line-height:22px!important;padding:11px 18px!important}
   .lg-only{display:none!important}
   .sm-only{display:block!important;max-height:none!important}
   .sm-only.hz-dark{display:none!important}
@@ -160,7 +160,6 @@ const darkCss = `
   .hz-body,.hz-paper{background:${D.paper}!important}
   .hz-card{background:${D.card}!important}
   .h1,.hz-ink{color:${D.ink}!important}
-  .hz-grey{color:${D.grey}!important}
   .hz-p{color:${D.body}!important}
   .hz-fine{color:${D.fine}!important}
   .btn{background:#BFAF9C!important;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 3px 6px -1px rgba(0,0,0,.4)!important}
@@ -185,7 +184,6 @@ const darkOnly: CSSProperties = { display: 'none', maxHeight: 0, overflow: 'hidd
 export interface HorizonEmailProps {
   preview: string;
   title: string;
-  titleGrey: string;
   firstName: string;
   cta?: { label: string; href: string };
   /** Defaults to «Kontakt oss» → hei@sanna.co. Pass false to hide it. */
@@ -193,7 +191,7 @@ export interface HorizonEmailProps {
   children: ReactNode;
 }
 
-export function HorizonEmail({ preview, title, titleGrey, firstName, cta, secondary, children }: HorizonEmailProps) {
+export function HorizonEmail({ preview, title, firstName, cta, secondary, children }: HorizonEmailProps) {
   const second = secondary === false ? null : (secondary ?? { label: 'Kontakt oss', href: 'mailto:hei@sanna.co' });
   return (
     <Html lang="no">
@@ -223,18 +221,16 @@ export function HorizonEmail({ preview, title, titleGrey, firstName, cta, second
                   className="h1"
                   style={{
                     fontFamily: FONT,
-                    fontSize: 38,
-                    lineHeight: '40px',
+                    fontSize: 30,
+                    lineHeight: '36px',
                     fontWeight: 500,
-                    letterSpacing: '-1.7px',
+                    letterSpacing: '-1.1px',
                     color: K.ink,
-                    margin: '0 0 32px',
+                    margin: '0 0 28px',
                     textWrap: 'balance',
                   }}
                 >
                   {tie(title)}
-                  <br />
-                  <span className="hz-grey" style={{ color: K.grey }}>{tie(titleGrey)}</span>
                 </h1>
 
                 <P>Hei {firstName},</P>

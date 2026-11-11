@@ -5,7 +5,7 @@ description: Makes, updates and migrates Sanna emails and Resend templates (e-po
 
 # Sanna email — Horizon
 
-Version 2.0 · 28 October 2026
+Version 2.1 · 11 November 2026
 
 All paths in this skill are relative to this skill's folder (the folder that
 holds this file).
@@ -13,7 +13,7 @@ holds this file).
 Sanna is a Norwegian accounting firm. It sends transactional email from
 **`Hei <hei@mail.sanna.co>`** (reply-to `hei@sanna.co`) through **Resend
 templates**, written in React Email. **House style = Horizon**: one shared layout,
-`components/horizon.tsx`, draws everything — logo, card, two-line title,
+`components/horizon.tsx`, draws everything — logo, card, title,
 landing-page buttons, sign-off, glyph landscape, footer, faded SANNA. An email
 file supplies **copy only**.
 
@@ -23,9 +23,10 @@ file supplies **copy only**.
    come from `HorizonEmail`. No inline styling in emails beyond `<Strong>`/`<A>`,
    no own copy of the layout. Layout changes go to the email owner
    (`references/components.md` → Changing the layout itself).
-2. **Title pair** — `title` (ink) states what happened or what to do; `titleGrey`
-   finishes it (effort, consequence, reassurance). Both short sentences with a
-   full stop.
+2. **One plain title, no full stop.** `title` says what happened or what to do,
+   in one short sentence («Du har fått tilgang til Sanna»); a question keeps its
+   «?». No second line or grey subtitle: a two-part display title reads as
+   AI-written, so the effort, consequence or reassurance goes in the body.
 3. **One primary action.** `cta` is the destination; the ghost «Kontakt oss» is
    added automatically. No other buttons, no paste-this-link fallback, no
    «didn't expect this email» note, no contact sentence, no info boxes, eyebrows
@@ -70,8 +71,8 @@ command from the working folder.
 2. **Write the email.** `cp emails/starter-email.tsx emails/<name>.tsx`, rename
    the component, write the copy (`references/house-style.md` → Copy: subject,
    preview, title budget; props, helpers and the known app links in
-   `references/components.md`). Keep `title` and `titleGrey` to about 26
-   characters each, so the title block stays on two lines at 600 px.
+   `references/components.md`). Keep `title` to about 35 characters, so it
+   stays on one line at 600 px.
 3. **Render, light and forced dark:**
    ```bash
    npx tsx scripts/render.tsx emails/<name>.tsx --dark
@@ -83,8 +84,8 @@ command from the working folder.
    # → out/<name>-600.png, -375.png, -dark-600.png, -dark-375.png
    ```
    It uses `/opt/pw-browsers` in the Claude app, Chrome/Edge/Brave/Chromium on a
-   computer, or `$CHROME`. It prints the title block's line count and warns when
-   it runs over two lines at 600 px: then shorten `title` or `titleGrey`. Look at
+   computer, or `$CHROME`. It prints the title's line count and warns when it
+   runs over one line at 600 px: then shorten `title`. Look at
    every PNG: no one-word last title line, no split company name, no long
    hyphenated compound broken at its hyphen on 375 («MVA-/meldingen»; reword),
    buttons stacked on 375, in dark exactly one glyph strip
@@ -113,7 +114,7 @@ command from the working folder.
   in the project): edit its copy, then steps 3–6.
 - **A live Resend template:** read it first (Resend MCP `get-template` or
   `GET /templates/{id}`). Map its copy onto Horizon: subject stays, the first
-  sentence becomes the title pair, the rest becomes `<P>` paragraphs, the button
+  sentence becomes the title (no full stop), the rest becomes `<P>` paragraphs, the button
   becomes `cta`. Keep every `{{{variable}}}` and URL. Visual-editor templates are
   replaced, never PATCHed.
 - **An old cream-card email** (white page, cream card, autumn hero, orange links):
@@ -142,9 +143,8 @@ The project (copy it, don't edit it here):
 - `npm install` fails → check `node --version` (22+) and that the npm registry is
   reachable; nothing else needs network.
 - «image(s) are not on https://» → `HORIZON_ASSETS` is set; unset it.
-- The title wraps badly (more than two lines at 600 px) → shorten `title` or
-  `titleGrey` to about 26 characters; never change the layout's type sizes for
-  one email.
+- The title wraps at 600 px → shorten `title` to about 35 characters; never
+  change the layout's type sizes for one email.
 - «… is not in scripts/registry.ts» → only `--create`/`--update` need a registry
   entry; add one (`references/workflow.md` → Register).
 - Geist missing in screenshots → no network to Google Fonts; the system font is

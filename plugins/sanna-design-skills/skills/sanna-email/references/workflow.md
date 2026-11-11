@@ -87,12 +87,13 @@ Images that can't load (the Claude app sandbox may not reach www.sanna.no) are a
 warning, not an error: the reader's mail app loads them. Without network Geist
 falls back to the system font; that is expected too.
 
-The script prints the title block's line count for each shot and warns when it
-runs over two lines at 600 px: shorten `title` or `titleGrey` to about 26
-characters each (`references/house-style.md` → Copy).
+The script prints the title's line count for each shot and warns when it runs
+over one line at 600 px: shorten `title` to about 35 characters
+(`references/house-style.md` → Copy).
 
 Look at every PNG. Check:
-- the title block is two lines at 600 px; no title line ends on one word;
+- the title is one line at 600 px, with no full stop; on 375 px no title line
+  ends on one word;
 - no company name or amount split over lines, and no hyphenated compound broken
   at its hyphen on 375 px («MVA-/meldingen»: reword);
 - one primary button, plus «Kontakt oss»; on 375 px they stack full width;

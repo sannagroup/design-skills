@@ -10,8 +10,7 @@ export default function HorizonBankReminder({ firstName, companyName, organizati
   return (
     <HorizonEmail
       preview={`Det tar rundt fem minutter, så kan vi fullføre regnskapet for ${companyName}.`}
-      title="Knytt banken din til Sanna."
-      titleGrey="Det tar rundt fem minutter."
+      title="Knytt banken din til Sanna"
       firstName={firstName}
       cta={{
         label: 'Koble til banken',
@@ -22,7 +21,7 @@ export default function HorizonBankReminder({ firstName, companyName, organizati
         For å fullføre regnskapet for <Strong>{nb(companyName)}</Strong> trenger vi at du knytter Sanna til
         bankkontoen din.
       </P>
-      <P>Logg inn, så tar vi deg gjennom stegene.</P>
+      <P>Det tar rundt fem minutter. Logg inn, så tar vi deg gjennom stegene.</P>
     </HorizonEmail>
   );
 }
