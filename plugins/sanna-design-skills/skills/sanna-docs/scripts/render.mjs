@@ -107,7 +107,7 @@ const problem = (page, text) => { report.problems.push(page ? `page ${page}: ${t
 
 try {
   const headless = /headless/i.test(path.basename(CHROME)) ? "--headless" : "--headless=new";
-  const flags = [headless, "--remote-debugging-port=0", `--user-data-dir=${tmp}`, "--hide-scrollbars", "--no-first-run", "--no-default-browser-check",
+  const flags = [headless, "--remote-debugging-port=0", `--user-data-dir=${tmp}`, "--hide-scrollbars", "--no-first-run", "--use-mock-keychain", "--password-store=basic", "--no-default-browser-check",
     "--allow-file-access-from-files", "--force-color-profile=srgb", "--disable-gpu"];
   if (process.platform === "linux") flags.push("--disable-dev-shm-usage", ...(process.getuid && process.getuid() === 0 ? ["--no-sandbox"] : []));
   chrome = spawn(CHROME, [...flags, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });

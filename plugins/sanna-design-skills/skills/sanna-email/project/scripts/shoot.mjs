@@ -91,7 +91,7 @@ const LOADED = `(async () => {
 })()`;
 
 try {
-  chrome = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${dir}`, "--hide-scrollbars", "--no-first-run",
+  chrome = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${dir}`, "--hide-scrollbars", "--no-first-run", "--use-mock-keychain", "--password-store=basic",
     "--no-default-browser-check", "--force-color-profile=srgb", "--no-sandbox", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   const wsUrl = await new Promise((res, rej) => {
     let b = "";

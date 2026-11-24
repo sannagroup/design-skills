@@ -111,7 +111,7 @@ const CHECK = i => `${CHECK_SRC}\nsannaCheck(${i})`;
 
 let failed = 0, tipped = 0;
 try {
-  const flags = ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${dir}`, "--hide-scrollbars", "--no-first-run",
+  const flags = ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${dir}`, "--hide-scrollbars", "--no-first-run", "--use-mock-keychain", "--password-store=basic",
     "--no-default-browser-check", "--allow-file-access-from-files", "--force-color-profile=srgb", "--disable-gpu"];
   if (process.platform === "linux") flags.push("--no-sandbox", "--disable-dev-shm-usage");
   chrome = spawn(CHROME, [...flags, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });

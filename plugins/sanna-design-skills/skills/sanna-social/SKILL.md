@@ -5,7 +5,7 @@ description: "Makes and updates Sanna's social posts in sanna.no's look. LinkedI
 
 # Sanna on social
 
-**Version 4.0 · 5 November 2026.** Paths are relative to this folder. Write posts to your own working folder. Two defaults: a post is for **LinkedIn** and it is a **still**. Do something else only when asked: see «Platforms» and «Motion».
+**Version 4.1 · 24 November 2026.** Paths are relative to this folder. Write posts to your own working folder. Two defaults: a post is for **LinkedIn** and it is a **still**. Do something else only when asked: see «Platforms» and «Motion».
 
 A post should look as if it came from sanna.no and work as a picture in a feed: a big image, few words, calm type, room to breathe. The kit holds the look and all the motion. You find the idea, write the words and decide what goes where. There are no layouts to fill in: the principles below make the result Sanna's, and inside them every post is composed fresh.
 
@@ -37,7 +37,7 @@ These are what a great designer would check: layout, pacing, sizes, proportions.
 
 **One level of box.** A tile holding a picture holding a card holding a panel is boxes in boxes. If you can drop one, drop it.
 
-**Repeat the system, not the post.** Range comes from what's in the planes and where the block sits, not from new layouts: a block on top or below; a photo, art with a card, or a grid; words alone; a wide post. In three options, no two should share both block position and picture type.
+**Repeat the system, not the post.** Range comes from what's in the planes and where the block sits, not from new layouts: a block on top or below; a photo, art with a card, or a grid; words alone; a wide post. Across the ten options, use every kind of picture plane and both block positions, and never put two options that share both side by side.
 
 ## When a post is awkward
 
@@ -88,22 +88,23 @@ The MP4 is H.264 at 30 fps with no sound, and lasts at least 6 seconds, holding 
 
 ## What you deliver
 
-- **One HTML canvas with every option on it,** each with its name and its own download buttons, so all of them can be seen at once. Three options that are different ideas, unless someone asks for another number. Put the one you recommend first and say why in a line.
+- **One HTML canvas with every option on it,** each with its name and its own download buttons, so all of them can be seen at once. **Ten options in ten different directions,** unless someone asks for another number: each a different idea, with its own words and its own picture, not one post in ten layouts. Put the one you recommend first and say why in a line.
+- **Then wait for the pick.** Polish, extra formats, carousel frames and motion come after the person chooses a direction. Why: the first idea is rarely the best, and choosing from ten real posts is faster than reworking a finished one. When someone asks for more options, keep the ones they name and make the rest new directions. Skip the ten when changing an existing post or when the direction is already chosen.
 - **In your reply:** a caption for each option, written for its platform, a short first-person version for whoever shares it, the alt text, and a list of what to confirm.
 
 ## Make a post
 
 1. Read `references/parts.md` and `references/facts.md`, and look at `examples/`.
 2. Ask for missing facts in one message. If nobody can answer, assume, build, and list every assumption.
-3. Write 6–8 ideas in a line each, drop the first obvious one, and keep the ones that differ most. The idea stops the thumb, not the styling: a named person, a customer's words, the product saying «Ferdig». If a competitor could sign the sentence, write another.
+3. Write 14–16 ideas in a line each, drop the first obvious ones, and keep the ten that differ most in idea, words and picture. The idea stops the thumb, not the styling: a named person, a customer's words, the product saying «Ferdig». If a competitor could sign the sentence, write another.
 4. Write one fragment per option, one `<article class="post p-name" aria-label="…">` per frame. Build and render:
    ```
    python3 scripts/assemble.py bytte.html --option "Name=a.html" --option "Name=b.html" --option "Name=c.html"
    node scripts/render.mjs bytte.html
    ```
-   `--force` overwrites when you rebuild from fragments. For each post the render writes `-phone.jpg` (as a phone shows it) and `.png`. It starts its own browser: if the person would rather you didn't, open the page in their browser and look there.
+   One `--option` per option, ten by default. `--force` overwrites when you rebuild from fragments. For each post the render writes `-phone.jpg` (as a phone shows it) and `.png`. It starts its own browser: if the person would rather you didn't, open the page in their browser and look there.
 5. **Look at the phone picture first,** then the full size, as a design lead who wants to reject it. Go through «How a post is composed» one by one. Is anything squeezed? Is everything on the frame? Do the options look alike? Fix every ✗, weigh every «consider», render again. Don't say it is done if you did not look.
-6. Add the person's photo last: `python3 scripts/assemble.py --edit bytte.html --photo dsc04478=team.jpg`. Deliver, and ask which to keep.
+6. Add the person's photo last: `python3 scripts/assemble.py --edit bytte.html --photo dsc04478=team.jpg`. Deliver all ten, ask which direction to keep, and wait before polishing.
 
 ## The brand
 
