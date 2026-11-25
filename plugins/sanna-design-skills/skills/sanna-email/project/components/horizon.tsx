@@ -2,8 +2,10 @@
  * Horizon — Sanna's email layout (October 2026).
  *
  * Paper page, a warm card with one plain title, the landing-page
- * buttons, a faint glyph landscape closing the card, and the SANNA wordmark
- * faded and trimmed at the very bottom. Every email supplies only its copy:
+ * buttons, and the SANNA wordmark faded and trimmed at the very bottom.
+ * A marketing email (kind="marketing") also gets a faint glyph landscape
+ * closing the card and the footer (why, privacy, terms, address). Every
+ * email supplies only its copy:
  *
  *   <HorizonEmail preview="…" title="…" firstName={firstName}
  *                 cta={{ label: 'Logg inn', href: '…' }}>
@@ -140,6 +142,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 .btng:hover{background:rgba(47,22,2,.05)!important}
 @media (max-width:520px){
   .card{padding:32px 24px 0!important}
+  .card.closed{padding-bottom:32px!important}
   .h1{font-size:26px!important;line-height:32px!important;letter-spacing:-0.9px!important}
   .logo-row{padding-left:24px!important}
   .btns a{display:block!important;margin:0 0 8px!important;text-align:center!important}
@@ -188,10 +191,17 @@ export interface HorizonEmailProps {
   cta?: { label: string; href: string };
   /** Defaults to «Kontakt oss» → hei@sanna.co. Pass false to hide it. */
   secondary?: { label: string; href: string } | false;
+  /**
+   * 'transactional' (default): a message about the reader's own account or task. No glyph strip and
+   * no footer, because decorative art and a newsletter-style footer push it into Gmail's Promotions tab.
+   * 'marketing': news, campaigns and greetings, with the glyph strip and the full footer.
+   */
+  kind?: 'transactional' | 'marketing';
   children: ReactNode;
 }
 
-export function HorizonEmail({ preview, title, firstName, cta, secondary, children }: HorizonEmailProps) {
+export function HorizonEmail({ preview, title, firstName, cta, secondary, kind = 'transactional', children }: HorizonEmailProps) {
+  const marketing = kind === 'marketing';
   const second = secondary === false ? null : (secondary ?? { label: 'Kontakt oss', href: 'mailto:hei@sanna.co' });
   return (
     <Html lang="no">
@@ -216,7 +226,8 @@ export function HorizonEmail({ preview, title, firstName, cta, secondary, childr
             </div>
 
             <Section className="hz-card" style={{ backgroundColor: K.card, borderRadius: 24, overflow: 'hidden' }}>
-              <div className="card" style={{ padding: '48px 48px 0' }}>
+              {/* Without the strip the card closes on its own padding, as wide as its sides. */}
+              <div className={marketing ? 'card' : 'card closed'} style={{ padding: marketing ? '48px 48px 0' : '48px' }}>
                 <h1
                   className="h1"
                   style={{
@@ -257,40 +268,47 @@ export function HorizonEmail({ preview, title, firstName, cta, secondary, childr
                 </P>
               </div>
 
-              {/* The glyph landscape closes the card. Phones get their own strip at the same cell size. */}
-              <Img className="lg-only hz-light" src={`${ASSETS}/strip-600.png`} width="600" alt="" style={{ display: 'block', width: '100%', height: 'auto' }} />
-              <div className="sm-only hz-light" style={darkOnly}>
-                <Img src={`${ASSETS}/strip-336.png`} width="336" alt="" style={{ display: 'block', width: '100%', height: 'auto' }} />
-              </div>
-              <div className="lg-only hz-dark" style={darkOnly}>
-                <Img src={`${ASSETS}/strip-600-dark.png`} width="600" alt="" style={{ display: 'block', width: '100%', height: 'auto' }} />
-              </div>
-              <div className="sm-only hz-dark" style={darkOnly}>
-                <Img src={`${ASSETS}/strip-336-dark.png`} width="336" alt="" style={{ display: 'block', width: '100%', height: 'auto' }} />
-              </div>
+              {/* Marketing only: the glyph landscape closes the card. Phones get their own strip at the same cell size. */}
+              {marketing && (
+                <>
+                  <Img className="lg-only hz-light" src={`${ASSETS}/strip-600.png`} width="600" alt="" style={{ display: 'block', width: '100%', height: 'auto' }} />
+                  <div className="sm-only hz-light" style={darkOnly}>
+                    <Img src={`${ASSETS}/strip-336.png`} width="336" alt="" style={{ display: 'block', width: '100%', height: 'auto' }} />
+                  </div>
+                  <div className="lg-only hz-dark" style={darkOnly}>
+                    <Img src={`${ASSETS}/strip-600-dark.png`} width="600" alt="" style={{ display: 'block', width: '100%', height: 'auto' }} />
+                  </div>
+                  <div className="sm-only hz-dark" style={darkOnly}>
+                    <Img src={`${ASSETS}/strip-336-dark.png`} width="336" alt="" style={{ display: 'block', width: '100%', height: 'auto' }} />
+                  </div>
+                </>
+              )}
             </Section>
           </Container>
 
-          <Section style={{ padding: '40px 32px 32px', textAlign: 'center' }}>
-            <p className="hz-fine" style={{ ...text, fontSize: 13, lineHeight: '20px', color: K.fine, margin: '0 auto 16px', maxWidth: 420 }}>
-              Du får denne e-posten fordi du er kunde hos Sanna.
-            </p>
-            <p className="hz-fine" style={{ ...text, fontSize: 13, lineHeight: '20px', color: K.fine, margin: '0 auto', maxWidth: 'none' }}>
-              <a href="https://www.sanna.no/privacy_policy" className="hz-fine" style={{ color: K.fine, textDecoration: 'none' }}>Personvern</a>
-              {'\u00A0\u00A0·\u00A0\u00A0'}
-              <a href="https://www.sanna.no/terms_of_agreement" className="hz-fine" style={{ color: K.fine, textDecoration: 'none' }}>Vilkår</a>
-            </p>
-            <p className="hz-fine" style={{ ...text, fontSize: 13, lineHeight: '20px', color: K.fine, margin: '8px auto 0', maxWidth: 'none' }}>
-              Sanna Group AS{'\u00A0\u00A0·\u00A0\u00A0'}
-              {/* Our own link, so mail apps don't auto-link the address in blue and underline it. */}
-              <a href="https://maps.google.com/?q=M%C3%B8llerveien+4,+0182+Oslo" className="hz-fine" style={{ color: K.fine, textDecoration: 'none' }}>
-                Møllerveien 4, 0182 Oslo
-              </a>
-            </p>
-          </Section>
+          {/* Marketing only: the footer. A transactional email ends on the sign-off and the wordmark. */}
+          {marketing && (
+            <Section style={{ padding: '40px 32px 32px', textAlign: 'center' }}>
+              <p className="hz-fine" style={{ ...text, fontSize: 13, lineHeight: '20px', color: K.fine, margin: '0 auto 16px', maxWidth: 420 }}>
+                Du får denne e-posten fordi du er kunde hos Sanna.
+              </p>
+              <p className="hz-fine" style={{ ...text, fontSize: 13, lineHeight: '20px', color: K.fine, margin: '0 auto', maxWidth: 'none' }}>
+                <a href="https://www.sanna.no/privacy_policy" className="hz-fine" style={{ color: K.fine, textDecoration: 'none' }}>Personvern</a>
+                {'\u00A0\u00A0·\u00A0\u00A0'}
+                <a href="https://www.sanna.no/terms_of_agreement" className="hz-fine" style={{ color: K.fine, textDecoration: 'none' }}>Vilkår</a>
+              </p>
+              <p className="hz-fine" style={{ ...text, fontSize: 13, lineHeight: '20px', color: K.fine, margin: '8px auto 0', maxWidth: 'none' }}>
+                Sanna Group AS{'\u00A0\u00A0·\u00A0\u00A0'}
+                {/* Our own link, so mail apps don't auto-link the address in blue and underline it. */}
+                <a href="https://maps.google.com/?q=M%C3%B8llerveien+4,+0182+Oslo" className="hz-fine" style={{ color: K.fine, textDecoration: 'none' }}>
+                  Møllerveien 4, 0182 Oslo
+                </a>
+              </p>
+            </Section>
+          )}
 
           {/* SANNA, faded and trimmed: always the last thing, flush with the bottom edge. */}
-          <Section style={{ padding: '0 20px', textAlign: 'center' }}>
+          <Section style={{ padding: marketing ? '0 20px' : '40px 20px 0', textAlign: 'center' }}>
             <Img className="hz-light" src={`${ASSETS}/wordmark-600.png`} width="600" alt="" style={{ display: 'block', width: '100%', maxWidth: 600, height: 'auto', margin: '0 auto' }} />
             <div className="hz-dark" style={darkOnly}>
               <Img src={`${ASSETS}/wordmark-600-dark.png`} width="600" alt="" style={{ display: 'block', width: '100%', maxWidth: 600, height: 'auto', margin: '0 auto' }} />

@@ -16,10 +16,11 @@ import { HorizonEmail, P, Strong, A, nb } from '../components/horizon';
 | `firstName` | string | Greeting «Hei {firstName},» |
 | `cta` | `{ label, href }` | Primary button. Omit for FYI emails — «Kontakt oss» then becomes the one button |
 | `secondary` | `{ label, href } \| false` | Defaults to «Kontakt oss» → `mailto:hei@sanna.co`; `false` hides it |
+| `kind` | `'transactional' \| 'marketing'` | Defaults to `transactional`: no glyph strip, no footer. `marketing` adds both, for news, campaigns and greetings only (`references/house-style.md` → Transactional and marketing) |
 | `children` | `<P>` paragraphs | The body |
 
-The layout adds the logo, card, buttons, sign-off, glyph strip, footer and
-wordmark. Don't add those in an email.
+The layout adds the logo, card, buttons, sign-off and wordmark, and for
+`kind="marketing"` the glyph strip and footer. Don't add those in an email.
 
 ## Helpers
 
@@ -46,7 +47,8 @@ number prop (`organizationNumber`, Resend variable `{{{organization_number}}}`).
 | Tax return report | `` `https://app.sanna.co/NO_${organizationNumber}/reports/annual/tax-return` `` | only the example below; confirm with the email owner before sending |
 | Contact | `mailto:hei@sanna.co` | added by the layout («Kontakt oss») |
 
-The footer links (privacy policy, terms) come from the layout.
+The footer links (privacy policy, terms) come from the layout, in marketing
+email only.
 
 ## Example (complete email file)
 

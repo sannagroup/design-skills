@@ -15,7 +15,8 @@ in June 2026; the cream card with the autumn hero preceded Horizon
 
 1. **Logo** — bolt + SANNA PNG, 103×20, on the paper, aligned with the card's text
    column (48px in; 24px on phones).
-2. **Card** — `#F3EEE4`, radius 24, padding 48 / 48 / 0 (phones 32 / 24 / 0).
+2. **Card** — `#F3EEE4`, radius 24, padding 48 on every side (phones 32 / 24 / 32).
+   Marketing email: bottom padding 0, because the glyph strip closes the card.
 3. **Title** — one ink line, Geist 500, 30/36, tracking −1.1px (phones 26/32,
    −0.9px), 28px above the greeting. A headline, a step below the old display
    pair, so the letter starts quickly. The last two words are tied, so no line ends on one word.
@@ -23,17 +24,34 @@ in June 2026; the cream card with the autumn hero preceded Horizon
 5. **Buttons** — primary + ghost «Kontakt oss», 32px above. Phones: stacked, full width.
    FYI emails without a destination show «Kontakt oss» alone, as the primary button.
 6. **Sign-off** — «Med vennlig hilsen, / **Sanna**», 40px above.
-7. **Glyph strip** — faint hills of glyph cells closing the card, with rounded bottom
+7. **Glyph strip** (marketing only) — faint hills of glyph cells closing the card, with rounded bottom
    corners baked into the PNG and one orange cell (the lit desk). Desktop 600×112;
    phones get their own 336×88 (same cell size, not a shrunk copy).
-8. **Footer** on paper — «Du får denne e-posten fordi du er kunde hos Sanna.»,
+8. **Footer** (marketing only) on paper — «Du får denne e-posten fordi du er kunde hos Sanna.»,
    Personvern (`/privacy_policy`) · Vilkår (`/terms_of_agreement`),
    «Sanna Group AS · Møllerveien 4, 0182 Oslo». The address is our own link (footer
    colour, no underline) so mail apps don't auto-link it in blue; `format-detection`
    and `a[x-apple-data-detectors]` back that up.
 9. **SANNA wordmark** — faded downward and trimmed; the last element, flush with
-   the bottom edge. The paper colour sits on a wrapper, not on `<body>`, so taller
+   the bottom edge, 40px below the card (or below the footer in marketing email). The paper colour sits on a wrapper, not on `<body>`, so taller
    mail panes never show empty paper below it.
+
+## Transactional and marketing
+
+Every Sanna email goes through Resend, but Gmail still sorts it by how it looks.
+Decorative images and a newsletter footer (why you get this, privacy and terms
+links, a street address) read as bulk mail, and a request to review the
+shareholder register landed in Promotions in November 2026. So `HorizonEmail`
+takes `kind`:
+
+- **`transactional`** (default) — about the reader's own company, account or
+  task: requests, reminders, receipts, login links, «it's done» notices. Logo,
+  card, title, buttons, sign-off and wordmark; no glyph strip, no footer.
+- **`marketing`** — news, campaigns, greetings, anything sent to many people for
+  its own sake. Adds the glyph strip and the footer.
+
+When unsure, it's transactional: a task in Promotions is worse than a greeting
+in Primary.
 
 ## Tokens
 
@@ -43,8 +61,8 @@ in June 2026; the cream card with the autumn hero preceded Horizon
 | card | `#F3EEE4` | The card |
 | ink | `#2F1602` | Title, `<Strong>`, «Sanna» in the sign-off, ghost button |
 | body | `#3E2D21` | Body copy (darkened Oct 2026 for readability) |
-| fine | `#76675C` | Footer |
-| orange | `#FF692E` | Only the one lit glyph cell — never text, prices or buttons |
+| fine | `#76675C` | Footer (marketing) |
+| orange | `#FF692E` | Only the one lit glyph cell (marketing) — never text, prices or buttons |
 
 Dark tokens (`D` in `horizon.tsx`, sanna.no's night palette): paper `#1A120D`,
 card `#231812`, ink `#F3ECE0`, body `#CDBFAE` (9.6:1 on card), fine `#8C7D70` (4.65:1 on paper).
@@ -54,7 +72,7 @@ card `#231812`, ink `#F3ECE0`, body `#CDBFAE` (9.6:1 on card), fine `#8C7D70` (4
 Geist 400/500 (Google Fonts link; Gmail and sandboxes without network fall back
 to the system stack, which is fine). Body 16/26, tracking −0.16px, measure ≤ 460px.
 Spacing is on a 4px grid: 16 between paragraphs, 28 title→greeting, 32
-body→buttons, 40 buttons→sign-off, 40 card→footer. Emphasis: `<Strong>` (weight
+body→buttons, 40 buttons→sign-off, 40 card→wordmark (marketing: card→footer). Emphasis: `<Strong>` (weight
 500, ink). Never 600+, no italics, no all-caps.
 
 ## Buttons (from sanna.no `.btn-primary` / `.btn-ghost`)

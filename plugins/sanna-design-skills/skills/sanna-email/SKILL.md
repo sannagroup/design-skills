@@ -5,7 +5,7 @@ description: Makes, updates and migrates Sanna emails and Resend templates (e-po
 
 # Sanna email — Horizon
 
-Version 2.1 · 11 November 2026
+Version 2.2 · 25 November 2026
 
 All paths in this skill are relative to this skill's folder (the folder that
 holds this file).
@@ -14,8 +14,8 @@ Sanna is a Norwegian accounting firm. It sends transactional email from
 **`Hei <hei@mail.sanna.co>`** (reply-to `hei@sanna.co`) through **Resend
 templates**, written in React Email. **House style = Horizon**: one shared layout,
 `components/horizon.tsx`, draws everything — logo, card, title,
-landing-page buttons, sign-off, glyph landscape, footer, faded SANNA. An email
-file supplies **copy only**.
+landing-page buttons, sign-off, faded SANNA, and for marketing email the glyph
+landscape and footer. An email file supplies **copy only**.
 
 ## Rules you must not break
 
@@ -46,6 +46,12 @@ file supplies **copy only**.
    Never ask for a key in the chat. Never send email.
 9. **Never PATCH HTML into a template made in Resend's visual editor (TipTap)** —
    it breaks the dashboard view for good. Create a new code template instead.
+10. **Transactional unless it's marketing.** An email about the reader's own
+    company, account or task (a request, a reminder, a receipt, a login link) is
+    transactional, the default: no glyph strip and no footer, because decorative
+    art and a newsletter footer push it into Gmail's Promotions tab, where a task
+    gets missed. Only news, campaigns and greetings pass `kind="marketing"`,
+    which adds both back.
 
 Full style (anatomy, tokens, type, buttons, art, copy, dark mode):
 `references/house-style.md`.
@@ -88,8 +94,8 @@ command from the working folder.
    runs over one line at 600 px: then shorten `title`. Look at
    every PNG: no one-word last title line, no split company name, no long
    hyphenated compound broken at its hyphen on 375 («MVA-/meldingen»; reword),
-   buttons stacked on 375, in dark exactly one glyph strip
-   and a visible logo and wordmark. Unloaded images are a sandbox warning, not an
+   buttons stacked on 375, a visible logo and wordmark in dark, and no glyph
+   strip or footer unless the email is `kind="marketing"`. Unloaded images are a sandbox warning, not an
    error. No browser (exit 2): skip this and deliver the HTML for the person to
    open.
 5. **Deliver** `emails/<name>.tsx`, `out/<name>.html`, `out/<name>-dark.html`, the

@@ -97,7 +97,8 @@ Look at every PNG. Check:
 - no company name or amount split over lines, and no hyphenated compound broken
   at its hyphen on 375 px («MVA-/meldingen»: reword);
 - one primary button, plus «Kontakt oss»; on 375 px they stack full width;
-- dark: exactly one glyph strip, and a visible logo and wordmark;
+- no glyph strip and no footer, unless the email is `kind="marketing"` (then
+  exactly one strip in dark too); a visible logo and wordmark in dark;
 - copy follows `references/house-style.md` → Copy.
 
 ## 5. Deliver
