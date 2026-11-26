@@ -5,7 +5,7 @@ description: "Writes and reviews Sanna's user-facing text (tekst, UX-tekst, mikr
 
 # UX Writing — Sanna
 
-Version 1.0 · 4 November 2026. All paths here are relative to this skill's folder.
+Version 1.1 · 26 November 2026. All paths here are relative to this skill's folder.
 
 Three tiers decide what you may change. **Fixed** (the facts in `references/facts.md`, the language conventions below) keeps every Sanna text true and recognizable, so it never varies. **System** (the tone of voice, the writing principles, the character counts) keeps the copy consistent, so break a default only with intent. **Free** (the idea, the words, the angle) is your job, because no rule can write a good sentence.
 
@@ -116,7 +116,7 @@ These match the other Sanna skills and the app, so a text reads the same whereve
 ### Response format
 
 - Always give a finished draft (or 2–3 variants if context is unclear)
-- **Never implement copy changes without approval** — present suggestions first, wait for explicit go-ahead before editing files
+- **Never implement copy changes without approval** — present suggestions first, wait for explicit go-ahead before editing files. The one exception: when sanna-social (or another Sanna design skill) runs this as its copy check, apply the fixes directly; the person approves the words with the finished design
 - Mark optional parts with [brackets]
 - Explain non-obvious choices briefly
 - State the assumptions you made, and flag any fact you used from the «To confirm» part of `references/facts.md`

@@ -23,7 +23,7 @@ The single source of truth for a post. Anything that is not here or in the brief
 | Funding | «Sanna raises $3M» is announced on Sanna's own LinkedIn | Check the figure and the wording against the brief. Name no investors unless the brief does. |
 | Price, holding | From **4 490 kr/år** | |
 | Price, operating company | **Fast månedspris fra 7 990 kr. Alt inkludert.** | Public on sanna.no. «Prisen kommer an på aktiviteten i og størrelsen på selskapet.» The site's example cards (9 900 kr) are illustrations. |
-| Included (operating) | Løpende bokføring og bankavstemming · MVA-melding · Lønnskjøring og a-melding · Årsregnskap og skattemelding · Aksjonærregisteroppgave · Fast kontaktperson og spørsmål underveis · Oppdaterte tall og periodisk rapportering. Oppstart 0 kr. | Don't add services that are not on this list. Revisjon og juridisk rådgivning er ikke inkludert. «Ingen timefakturering. Ingen oppstartskostnad. Ingen overraskelser.» |
+| Included (operating) | Løpende bokføring og bankavstemming · Mva-melding · Lønnskjøring og a-melding · Årsregnskap og skattemelding · Aksjonærregisteroppgave · Fast kontaktperson og spørsmål underveis · Oppdaterte tall og periodisk rapportering. Oppstart 0 kr. | Don't add services that are not on this list. Revisjon og juridisk rådgivning er ikke inkludert. «Ingen timefakturering. Ingen oppstartskostnad. Ingen overraskelser.» |
 | Switching | 1. Få et tilbud. 2. Oppstartsmøte: du møter din nye regnskapsfører. 3. Vi tar over: dere gir oss tilgang, og vi henter det vi trenger fra forrige regnskapsfører. 4. Vi tar oss av resten. | |
 | Systems | Vi kobler oss på systemet dere bruker i dag: Tripletex, PowerOffice, Xledger, Finago. «Dere beholder regnskapssystemet.» | |
 | Credentials | Statsautoriserte regnskapsførere on the team: Truls and Hege. Godkjent regnskapsselskap hos Finanstilsynet. Medlem av Regnskap Norge. En statsautorisert regnskapsfører er alltid ansvarlig for oppdraget. | |
@@ -45,7 +45,7 @@ Dated, so check them against sanna.no or the brief.
 
 For knowledge posts; have an accountant approve the post. **Work out the weekday first:** a deadline on a weekend or public holiday normally moves to the next working day, so the date in a brief may be wrong (5 December 2026 is a Saturday). Check the year's calendar with Skatteetaten, and put the date on the confirm list.
 
-- MVA, six terms: 10 April, 10 June, 31 August, 10 October, 10 December, 10 February.
+- Mva, six terms: 10 April, 10 June, 31 August, 10 October, 10 December, 10 February.
 - A-melding: by the 5th of every month.
 - Skattemelding for AS: by 31 May.
 - Årsregnskap to Regnskapsregisteret: by 31 July.

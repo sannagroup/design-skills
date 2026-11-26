@@ -13,10 +13,12 @@ sanna.no's illustrations since 25 November 2026: green rolling hills with pale a
 | `pillars-0`, `pillars-1`, `pillars-2` | 1280 × 960 | The same land, greener, more sky | A wide plane; cells of a logo grid |
 | `frame-0`, `frame-1`, `frame-2`, `frame-3` | 880 × 1280 | Upright crops: a green valley, peaks behind | A tall column beside the words; behind a team card (`.tcard`) |
 | `row-ask`, `row-unsure` | 1400 × 784 | Wide meadow with blue flowers in front | A wide strip; a carousel walk (`data-span`) |
-| `horizon` | 2552 × 1428 | The computer on a grassy hill, dissolving into the Paper | A closing picture on Paper, whole (`data-pos="50% 50%"`), with room around it |
+| `pillars-0-soft` … `pillars-2-soft`, `frame-0-soft` … `frame-2-soft`, `inset-2-green-soft`, `inset-0-peach-soft`, `panel-meadow-soft` | small | The same pictures, softly blurred | Only inside a masked icon (`.icon-art`) |
 | `qs-engevik`, `qs-schirmer`, `qs-mats`, `qs-karen`, `qs-peder`, `qs-kjetil`, `qs-mathias` | 960 × 1200 | The quoted customers in smooth sepia, face centred | A quote, only with that customer's own words |
 
 Art is about 1100–1300 px across: it fills a 1080 post at its natural sharpness, and a carousel walk across four frames softens it. Prefer three frames, or a new photo per frame.
+
+**Green first.** The hills read greenest low in each picture: `panel-meadow`, `panel-green` and `frame-1` at `data-pos="50% 85%"` show grass and a little sky; `inset-*` and `pillars-*` show pale dunes behind the grass, so crop them low too, and zoom in (1.3) when the box has the art's own shape. Look at the crop: a post about people and good news wants green, not desert.
 
 ## Photos
 

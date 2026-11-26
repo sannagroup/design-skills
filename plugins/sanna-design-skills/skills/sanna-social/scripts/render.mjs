@@ -71,7 +71,7 @@ const html = fs.readFileSync(file, "utf8");
 const body = (html.match(/<main class="posts">([\s\S]*)<\/main>/) || [, html])[1];
 const ATTR = (tag, a) => (tag.match(new RegExp(`\\s${a}\\s*=\\s*"([^"]*)"`, "i")) || [])[1];
 const slug = s => s.toLowerCase().normalize("NFKD").replace(/æ/g, "ae").replace(/ø/g, "o").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const DIMS = { portrait: [1080, 1350], square: [1080, 1080], landscape: [1200, 627], story: [1080, 1920] };
+const DIMS = { portrait: [1080, 1350], square: [1080, 1080], wide: [1920, 1080], landscape: [1200, 627], story: [1080, 1920] };
 const dimsOf = p => { const s = (p.size || "").match(/^(\d+)x(\d+)$/); return s ? [+s[1], +s[2]] : DIMS[p.format] || DIMS.portrait; };
 const stem = path.join(OUT, path.basename(file).replace(/\.html?$/i, ""));
 const posts = []; { let opt = 0, oname = "", frame = 0;
@@ -80,7 +80,9 @@ const posts = []; { let opt = 0, oname = "", frame = 0;
     if (!/(^|\s)post(\s|$)/.test(ATTR(m[0], "class") || "")) continue;
     frame++; posts.push({ i: posts.length + 1, opt, oname, frame, format: ATTR(m[0], "data-format") || "portrait", size: ATTR(m[0], "data-size") });
   }
-  posts.forEach(p => { const n = posts.filter(q => q.opt === p.opt).length; p.count = n; p.name = stem + (p.opt ? "-" + slug(p.oname).slice(0, 28) : "") + (n > 1 ? "-" + p.frame : ""); });
+  // An option may come in several formats (4:5, 1:1, 16:9) and each format may be a carousel: name by format, then by frame.
+  const FN = { portrait: "", square: "-1x1", wide: "-16x9", landscape: "-lenke", story: "-story" };
+  posts.forEach(p => { const same = posts.filter(q => q.opt === p.opt && q.format === p.format), k = same.indexOf(p) + 1; p.count = same.length; p.name = stem + (p.opt ? "-" + slug(p.oname).slice(0, 28) : "") + (FN[p.format] ?? "-" + p.format) + (same.length > 1 ? "-" + k : ""); });
 }
 if (!posts.length) fail(`${file} holds no posts (<article class="post …">). Is it a Sanna post file made with scripts/assemble.py?`);
 const which = posts.filter(p => !ONLY || p.opt === ONLY);
@@ -204,8 +206,8 @@ try {
     if (r.status !== 0) throw new Error(`ffmpeg could not join the clips into ${name}.`);
     console.log("✓", name, "(all frames, one after the other)");
   }
-  if (PDF) for (const o of new Set(which.map(p => p.opt))) {
-    const frames = which.filter(p => p.opt === o); if (frames.length < 2) continue;
+  if (PDF) for (const key of new Set(which.map(p => p.opt + "|" + p.format))) {
+    const [o] = key.split("|"), frames = which.filter(p => p.opt + "|" + p.format === key); if (frames.length < 2) continue;
     const [w, h] = dimsOf(frames[0]), page = path.join(dir, `pdf-${o}.html`), name = stem + (o ? "-" + slug(frames[0].oname).slice(0, 28) : "") + ".pdf";
     fs.writeFileSync(page, `<!doctype html><style>@page{size:${w}px ${h}px;margin:0}html,body{margin:0}img{display:block;width:${w}px;height:${h}px;break-after:page}</style>` + frames.map(p => `<img src="${pathToFileURL(path.resolve(pngs.get(p)))}">`).join(""));
     await t.s("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: false });
@@ -213,7 +215,17 @@ try {
     const { data } = await t.s("Page.printToPDF", { printBackground: true, preferCSSPageSize: true, marginTop: 0, marginBottom: 0, marginLeft: 0, marginRight: 0 });
     fs.writeFileSync(name, Buffer.from(data, "base64")); console.log("✓", name, `${frames.length} pages`);
   }
-  console.log(`${which.length} post${which.length === 1 ? "" : "s"} rendered. ${failed ? `${failed} brand check${failed === 1 ? "" : "s"} failed (✗): fix them.` : "Every post passes the brand checks; now look: the phone picture first, then the first frame, then the full size."}` + (tipped ? ` ${tipped} hint${tipped === 1 ? "" : "s"} (consider): take them or leave them.` : "") + (warnings ? " See the picture warnings above." : ""));
+  // The set at a glance: the board itself, five across and two down, as the person will see it. Judge the set here first.
+  if (new Set(which.map(p => p.opt)).size > 1) {
+    await t.s("Emulation.setDeviceMetricsOverride", { width: 1600, height: 1000, deviceScaleFactor: 1.5, mobile: false });
+    await t.ev("window.__ready = false").catch(() => {});
+    for (const f of [...new Set(which.map(p => p.format || "portrait"))]) {
+      const out = stem + "-sheet" + (f === "portrait" ? "" : "-" + f) + ".jpg";
+      await t.s("Page.navigate", { url: url + "?f=" + f }); await t.ready().catch(() => {}); await sleep(600);
+      fs.writeFileSync(out, await t.shot("jpeg", 80)); console.log("✓", out, "(the set at a glance)");
+    }
+  }
+  console.log(`${which.length} post${which.length === 1 ? "" : "s"} rendered. ${failed ? `${failed} brand check${failed === 1 ? "" : "s"} failed (✗): fix them.` : "Every post passes the brand checks; now look: the phone picture first, then the first frame, then the full size."}` + (tipped ? ` ${tipped} hint${tipped === 1 ? "" : "s"} (consider): look at each one, and take it unless you can say why not.` : "") + (warnings ? " See the picture warnings above." : ""));
   if (STRICT && failed) process.exitCode = 1;
 } catch (e) {
   console.error("✗", e.message); process.exitCode = 1;

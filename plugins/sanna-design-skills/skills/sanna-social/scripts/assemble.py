@@ -29,7 +29,7 @@ RANGES = {
     "latin-ext": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, "
                  "U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
 }
-FORMATS = ("portrait", "square", "landscape", "story")
+FORMATS = ("portrait", "square", "wide", "landscape", "story")
 LONG = 2160
 ARTICLE = re.compile(r'<article\b[^>]*>')
 PHOTO = re.compile(r'https?://(?:www\.)?sanna\.no/opco/(?:foto|team)/[^"\'\s)]+|data:image/(?:jpeg|png|webp);base64,[^"\'\s)]+')
@@ -100,12 +100,19 @@ def fragment(key):
     t = re.sub(r"<!--\s*@meta.*?-->\s*", "", p.read_text(encoding="utf-8"), flags=re.S).strip()
     if not [a for a in ARTICLE.findall(t) if re.search(r'class="[^"]*\bpost\b', a)]:
         die(f'{key} holds no posts: write each frame as <article class="post p-name" aria-label="…">.')
+    def local(m):   # src="sondre.jpg" next to the fragment goes into the file, so the board works wherever it is moved
+        f = p.parent / m.group(2)
+        if m.group(2).startswith(("http", "data:", "/")) or not f.is_file():
+            return m.group(0)
+        data, mime, _ = jpeg(f)
+        return f'{m.group(1)}data:{mime};base64,{base64.b64encode(data).decode()}"'
+    t = re.sub(r'(<img\b[^>]*?\bsrc=")([^"]+)"', local, t)
     return t, art_used(t, p.parent)
 
 
 # ── checks you can make without a browser. scripts/render.mjs checks what only shows on the page. ─────────────────
 def visible_text(fr):
-    t = re.sub(r"<style[\s\S]*?</style>|<script[\s\S]*?</script>|<!--[\s\S]*?-->|<svg[\s\S]*?</svg>", " ", fr)
+    t = re.sub(r"<style[\s\S]*?</style>|<script[\s\S]*?</script>|<template[\s\S]*?</template>|<!--[\s\S]*?-->|<svg[\s\S]*?</svg>", " ", fr)
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t))).strip()
 
 
@@ -134,8 +141,7 @@ def check(fr, label, seen):
         fmts.add(m.group(1) if m else "portrait")
     for f in fmts - set(FORMATS):
         warn.append(f'data-format="{f}" is not a canvas: use {", ".join(FORMATS)}')
-    if len(fmts) > 1:
-        warn.append("the frames of one carousel have different formats: a carousel keeps one")
+    # an option may come in several formats (4:5, 1:1, 16:9): the board shows one at a time
     if len(arts) > 10:
         hint.append(f"{len(arts)} frames: fewer is stronger")
     for c in sorted(scopes & set(seen)):
@@ -155,6 +161,10 @@ def check(fr, label, seen):
     raw = sorted({h for h in re.findall(r"#[0-9a-fA-F]{3,8}\b", both) if h.lower() not in ("#fff", "#ffffff")})
     if raw or re.search(r"\b(?:rgba?|hsla?|oklch)\(", both):
         warn.append(f"raw colour {' '.join(raw) or 'rgb()/hsl()'}: use the tokens (var(--ink), var(--grey), var(--card) …)")
+    if re.search(r"(?:-webkit-)?mask(?:-image)?\s*:|clip-path\s*:|background-clip\s*:\s*text", css + " " + inline):
+        warn.append("a mask, clip or text-fill of your own: use the kit's (.icon-art, .art-text); hand-made ones render empty in some browsers")
+    if "glyph-pattern" in fr:
+        warn.append("the glyph pattern: a repeated logo reads cheap and noisy. The brand shows in type, colour, layout and craft")
     if re.search(r"(?:linear|radial|conic)-gradient", both):
         warn.append("a gradient: colour is flat; the kit's lit cards bring their own light")
     if re.search(r"box-shadow\s*:\s*(?!none)|drop-shadow|text-shadow\s*:\s*(?!none)", both):
@@ -221,8 +231,12 @@ def jpeg(path):
             im = ImageOps.exif_transpose(im)
             if max(im.size) > LONG:
                 im.thumbnail((LONG, LONG), Image.LANCZOS)
+            if im.mode in ("RGBA", "LA", "P") and (im.mode != "P" or "transparency" in im.info) and im.convert("RGBA").getextrema()[3][0] < 255:
+                buf = io.BytesIO()   # a logo or cut-out keeps its transparency: as a JPEG it gets a box behind it
+                im.convert("RGBA").save(buf, "PNG", optimize=True)
+                return buf.getvalue(), "image/png", f"Pillow, PNG with transparency, {im.size[0]} × {im.size[1]}"
             if im.mode != "RGB":
-                bg = Image.new("RGB", im.size, (251, 248, 240))
+                bg = Image.new("RGB", im.size, (252, 250, 244))
                 im = im.convert("RGBA")
                 bg.paste(im, mask=im.split()[-1])
                 im = bg
@@ -255,6 +269,8 @@ def put_photos(page, photos):
         plain = re.sub(r"<style[\s\S]*?</style>|<script[\s\S]*?</script>", "", body)
         if name:
             hits = sorted(set(re.findall(r'https?://[^"\'\s)]*/' + re.escape(name) + r'(?:\.\w+)?(?=["\'\s)])', plain)))
+            # a picture named by a local file next to the fragment: src="sondre.jpg"
+            hits += sorted(set(re.findall(r'(?<=src=")(?:\./)?' + re.escape(name) + r'(?:\.\w+)?(?=")', plain)))
         else:
             m = PHOTO.search(plain)
             hits = [m.group(0)] if m else []
