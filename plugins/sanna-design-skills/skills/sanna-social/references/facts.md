@@ -80,7 +80,7 @@ Learn the voice from these: short, concrete, warm, a claim rather than a label. 
 
 ## Customer quotes
 
-Verbatim, from sanna.no. In an English post, keep the Norwegian and put your translation underneath, marked "(translated)". Each has a sepia portrait (`qs-…`, `references/assets.md`). The first sentence may be in ink and the rest in grey, as on sanna.no; the words stay whole.
+Verbatim, from sanna.no. In an English post, keep the Norwegian and put your translation underneath, marked "(translated)". Each has a sepia portrait (`qs-…`, `references/photos.md`): the shorter ones fit a post best (Mathias Lia Carlsen, Karen Dolva). The first sentence may be in ink and the rest in grey, as on sanna.no; the words stay whole.
 
 - **Karen Dolva**, Gründer, No Isolation (`qs-karen`): «Autorisert regnskapsfører som gjør regnskapet for meg, til samme pris som et regnskapssystem? I’m in. Dette er en game-changer.»
 - **Mathias Lia Carlsen**, Daglig leder i Whitson (`qs-mathias`): «Autorisert regnskapsfører til prisen av et regnskapssystem? Jeg trodde ikke det var mulig.»

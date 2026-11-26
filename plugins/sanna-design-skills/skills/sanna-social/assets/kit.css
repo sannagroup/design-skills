@@ -1,0 +1,186 @@
+/* SANNA SOCIAL · kit 7.0
+   One system: every post is Paper with a header (the logo row and a two-line serif headline) over one window
+   (a framed picture). The window can hold a photo, the hills with one Sanna card on them, icon tiles, a person
+   or a number. The kit sets every size; a post only chooses words, a picture and what sits in the window. */
+
+:root {
+  --paper: #FCFAF4; --tray: #F2EDE3; --inset: #E8E0D2; --line: #E4DCCD;
+  --ink: #2F1602; --body: #5E4F44; --grey: #9C8F84;
+  --orange: #FF5A00; --green: #9EAB29; --olive: #5D6611; --green-tint: #F0F1DC;
+  --white: #FFFFFF;
+  --serif: "Geist Serif", "Times New Roman", serif;
+  --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ── The post ─────────────────────────────────────────────────────────────────
+   Sizes are written for the 1080 px wide feed post and multiplied by --s per format. */
+.post {
+  --s: 1;
+  --m: calc(64px * var(--s));         /* the margin, all four sides */
+  --gap: calc(56px * var(--s));       /* between header and window */
+  --r: calc(28px * var(--s));         /* the window's corners */
+  --pad: calc(10px * var(--s));       /* a tray's padding: a tile's corners are --r minus it */
+  position: relative; overflow: hidden; box-sizing: border-box;
+  width: 1080px; height: 1350px; padding: var(--m);
+  display: flex; flex-direction: column;
+  background: var(--paper); color: var(--ink);
+  font-family: var(--sans); font-weight: 400; letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
+}
+.post *, .post *::before, .post *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.post[data-format="square"] { height: 1080px; }
+.post[data-format="wide"]   { --s: 1.2; width: 1920px; height: 1080px; flex-direction: row; gap: calc(88px * var(--s)); --m: calc(72px * var(--s)); }
+.post[data-format="story"]  { height: 1920px; padding: 250px var(--m) 0; --s: 1.04; }
+
+/* ── Header: the logo row, an optional label, the headline ───────────────────── */
+.post > header { position: relative; flex: none; }
+.post[data-format="wide"] > header { width: 42%; display: flex; flex-direction: column; justify-content: space-between; padding-bottom: calc(8px * var(--s)); }
+
+.logos { display: flex; align-items: center; gap: calc(22px * var(--s)); height: calc(40px * var(--s)); }
+.logos .sanna { display: flex; align-items: center; gap: calc(12px * var(--s)); color: var(--ink); height: 100%; }
+.logos .sanna .glyph { height: calc(36px * var(--s)); width: auto; }
+.logos .sanna .word  { height: calc(23px * var(--s)); width: auto; }
+.logos .x { font: 300 calc(34px * var(--s))/1 var(--sans); color: var(--grey); transform: translateY(calc(-2px * var(--s))); }
+.logos img { height: calc(38px * var(--s) * var(--k, 1)); max-width: calc(260px * var(--s)); object-fit: contain; object-position: left center; }
+
+.label {
+  position: absolute; top: 0; right: 0; height: calc(40px * var(--s));
+  display: flex; align-items: center;
+  font: 500 calc(28px * var(--s))/1 var(--sans); color: var(--body); letter-spacing: -0.01em;
+}
+
+.post h1 {
+  margin-top: calc(52px * var(--s));
+  font: 400 calc(64px * var(--s))/1.06 var(--serif); letter-spacing: -0.02em;
+  color: var(--ink); text-wrap: balance;
+}
+.post h1 em { display: block; font-style: normal; color: var(--orange); }
+.post[data-format="wide"] h1 { margin-top: 0; font-size: calc(56px * var(--s)); }
+/* 16:9: the label sits under the logo row, so a partner's logo never runs into it */
+.post[data-format="wide"] .label { top: calc(58px * var(--s)); right: auto; left: 0; }
+
+/* A quote is the headline: a little smaller, the second line grey, never orange. */
+.post h1.quote { font-size: calc(54px * var(--s)); line-height: 1.12; text-wrap: pretty; }
+.post[data-format="wide"] h1.quote { font-size: calc(46px * var(--s)); }
+.post h1.quote em { display: inline; color: var(--grey); }
+.by { margin-top: calc(28px * var(--s)); font: 400 calc(30px * var(--s))/1.3 var(--sans); color: var(--body); }
+.by b { display: block; font-weight: 500; color: var(--ink); }
+
+/* ── The window ─────────────────────────────────────────────────────────────── */
+.post > figure {
+  position: relative; flex: 1; min-height: 0; margin-top: var(--gap);
+  border-radius: var(--r); overflow: hidden; background: var(--inset);
+  isolation: isolate;
+}
+.post[data-format="wide"] > figure { margin-top: 0; }
+.post[data-format="story"] > figure { margin-bottom: 340px; }
+/* a picture may run on behind the reply bar; words, names and tiles stay above it */
+.post[data-format="story"] > figure:is([data-photo], [data-art], [data-src]) { margin-bottom: var(--m); }
+/* the thin edge every picture has on sanna.no: pure black at 10 %, inside the picture */
+.post > figure::after, .frame::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 5;
+  box-shadow: inset 0 0 0 calc(2px * var(--s)) rgb(0 0 0 / .1);
+}
+.pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* A photo that runs off three edges: the picture leads (people, a moment). At most one option in four. */
+.post > figure.bleed { margin-left: calc(-1 * var(--m)); margin-right: calc(-1 * var(--m)); margin-bottom: calc(-1 * var(--m)); border-radius: 0; }
+.post > figure.bleed::after { display: none; }
+.post[data-format="wide"] > figure.bleed { margin: calc(-1 * var(--m)) calc(-1 * var(--m)) calc(-1 * var(--m)) 0; }
+.post[data-format="story"] > figure.bleed { margin-bottom: 0; }
+
+/* ── The card: sanna.no's lit white card, standing on the hills ─────────────── */
+.card {
+  position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -52%);
+  width: 72%; padding: calc(8px * var(--s)) calc(10px * var(--s)) calc(10px * var(--s));
+  background: var(--white); border-radius: calc(26px * var(--s));
+  box-shadow: 0 0 0 calc(2px * var(--s)) rgb(47 22 2 / .07), 0 calc(4px * var(--s)) calc(10px * var(--s)) rgb(47 22 2 / .10),
+              0 calc(24px * var(--s)) calc(56px * var(--s)) calc(-8px * var(--s)) rgb(47 22 2 / .28);
+}
+.post[data-format="square"] .card { width: 64%; --s: .86; }
+.post[data-format="wide"] .card { width: 76%; }
+.post[data-format="story"] .card { width: 80%; }
+.bar {
+  display: flex; align-items: center; gap: calc(12px * var(--s));
+  padding: calc(12px * var(--s)) calc(14px * var(--s)) calc(16px * var(--s));
+  font: 500 calc(26px * var(--s))/1 var(--sans); color: var(--grey); letter-spacing: -0.005em;
+}
+.bar .app { width: calc(34px * var(--s)); height: calc(34px * var(--s)); border-radius: calc(9px * var(--s)); background: var(--ink); color: var(--white); display: grid; place-items: center; flex: none; }
+.bar .app svg { width: 58%; height: 58%; }
+.pill {
+  margin-left: auto; display: inline-flex; align-items: center; gap: calc(9px * var(--s));
+  padding: calc(9px * var(--s)) calc(16px * var(--s)); border-radius: 999px;
+  background: var(--green-tint); color: var(--olive); font: 500 calc(24px * var(--s))/1 var(--sans); white-space: nowrap;
+}
+.pill::before { content: ""; width: calc(10px * var(--s)); height: calc(10px * var(--s)); border-radius: 50%; background: var(--green); }
+.body {
+  border-radius: calc(18px * var(--s)); background: var(--white); padding: calc(30px * var(--s)) calc(30px * var(--s)) calc(26px * var(--s));
+  box-shadow: 0 0 0 calc(2px * var(--s)) #EFE9DF, inset 0 calc(2px * var(--s)) 0 #FFF;
+  background: linear-gradient(#FFF, #FFF 60%, #FDFBF7);
+}
+.card h2 { font: 500 calc(40px * var(--s))/1.16 var(--sans); letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
+.card h2 small { display: block; font-size: inherit; font-weight: 400; color: var(--grey); }
+.card ul { list-style: none; margin-top: calc(24px * var(--s)); border-top: calc(2px * var(--s)) solid var(--line); padding-top: calc(8px * var(--s)); }
+.card li { display: flex; align-items: center; white-space: nowrap; gap: calc(16px * var(--s)); padding: calc(13px * var(--s)) 0; font: 400 calc(30px * var(--s))/1.2 var(--sans); color: var(--ink); }
+.card li .ic { width: calc(32px * var(--s)); height: calc(32px * var(--s)); color: var(--grey); flex: none; }
+.card li .ic.done { color: var(--green); }
+.card li > span:last-child:not(.ic) { margin-left: auto; color: var(--grey); white-space: nowrap; padding-left: calc(16px * var(--s)); }
+.card p { font: 400 calc(30px * var(--s))/1.35 var(--sans); color: var(--body); margin-top: calc(16px * var(--s)); }
+
+/* messages in a card: the customer's on the right in espresso, the accountant's on the left */
+.msg { max-width: 86%; padding: calc(18px * var(--s)) calc(22px * var(--s)); border-radius: calc(18px * var(--s)); font: 400 calc(29px * var(--s))/1.3 var(--sans); margin-top: calc(14px * var(--s)); }
+.card .msg { color: var(--ink); background: var(--white); box-shadow: 0 0 0 calc(2px * var(--s)) var(--line); }
+.card .msg.me { margin-left: auto; color: #FFF; background: linear-gradient(#6B5444, #4A3426); box-shadow: none; }
+.who { display: flex; align-items: center; gap: calc(16px * var(--s)); padding-bottom: calc(18px * var(--s)); border-bottom: calc(2px * var(--s)) solid var(--line); }
+.who img { width: calc(64px * var(--s)); height: calc(64px * var(--s)); border-radius: 50%; object-fit: cover; }
+.who b { display: block; font: 500 calc(30px * var(--s))/1.2 var(--sans); color: var(--ink); }
+.who span { display: block; font: 400 calc(26px * var(--s))/1.3 var(--sans); color: var(--grey); }
+
+/* A lockup card: two companies, side by side at a logo's size */
+.card.lockup .body { display: flex; flex-direction: column; align-items: center; padding: calc(64px * var(--s)) calc(30px * var(--s)) calc(56px * var(--s)); }
+.card.lockup .logos { height: calc(60px * var(--s)); gap: calc(30px * var(--s)); }
+.card.lockup .logos .sanna .glyph { height: calc(52px * var(--s)); }
+.card.lockup .logos .sanna .word { height: calc(33px * var(--s)); }
+.card.lockup .logos .x { font-size: calc(46px * var(--s)); }
+.card.lockup .logos { max-width: 100%; }
+.card.lockup .logos .sanna { flex: none; }
+.card.lockup .logos img { height: calc(54px * var(--s) * var(--k, 1)); max-width: calc(300px * var(--s)); min-width: 0; flex: 0 1 auto; }
+.post[data-format="wide"] .card.lockup, .post[data-format="square"] .card.lockup { --s: .9; }
+.card.lockup p { text-align: center; margin-top: calc(28px * var(--s)); color: var(--grey); }
+
+/* ── Tiles: two to four white tiles in a warm tray, an icon filled with the art in each ── */
+.post > figure.tiles { background: var(--tray); padding: var(--pad); display: grid; grid-template-columns: 1fr 1fr; gap: var(--pad); }
+.post > figure.tiles::after { display: none; }
+.tile {
+  background: var(--white); border-radius: calc(var(--r) - var(--pad));
+  padding: calc(34px * var(--s)); display: flex; flex-direction: column; justify-content: space-between; gap: calc(24px * var(--s)); min-height: 0;
+}
+.tiles[data-n="3"] .tile:first-child { grid-column: 1 / -1; }
+.tile .art-icon { width: calc(100px * var(--s)); height: calc(100px * var(--s)); }
+.tile b { display: block; font: 500 calc(36px * var(--s))/1.15 var(--sans); letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
+.tile b + span { display: block; margin-top: calc(8px * var(--s)); font: 400 calc(29px * var(--s))/1.3 var(--sans); color: var(--grey); text-wrap: pretty; }
+.post[data-format="square"] .tile .art-icon { width: calc(84px * var(--s)); height: calc(84px * var(--s)); }
+.post[data-format="square"] .tile b + span { display: none; }
+
+/* ── Person: a photo with the name under it, in a warm tray, as sanna.no's team cards ── */
+.post > figure.person { background: var(--tray); padding: var(--pad); display: flex; flex-direction: column; }
+.post > figure.person::after { display: none; }
+.frame { position: relative; flex: 1; min-height: 0; border-radius: calc(var(--r) - var(--pad)); overflow: hidden; }
+.person figcaption { flex: none; display: flex; align-items: center; gap: calc(16px * var(--s)); padding: calc(24px * var(--s)) calc(22px * var(--s)) calc(16px * var(--s)); }
+.person figcaption b { display: block; font: 500 calc(34px * var(--s))/1.2 var(--sans); letter-spacing: -0.02em; color: var(--ink); }
+.person figcaption span:not(.pill) { display: block; font: 400 calc(30px * var(--s))/1.25 var(--sans); color: var(--grey); }
+.person figcaption .pill { font-size: calc(26px * var(--s)); }
+.person .pair { display: flex; gap: var(--pad); flex: 1; min-height: 0; }
+.person .pair > div { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+/* ── Number: one figure, filled with the hills, in a warm tray ──────────────── */
+.post > figure.number { background: var(--tray); display: flex; flex-direction: column; justify-content: space-between; padding: calc(40px * var(--s)) calc(48px * var(--s)) calc(44px * var(--s)); }
+.post > figure.number::after { display: none; }
+.number .fig { display: block; width: 100%; flex: 1; min-height: 0; }
+.number .fig svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.number figcaption { font: 500 calc(36px * var(--s))/1.2 var(--sans); letter-spacing: -0.025em; color: var(--ink); }
+.number figcaption span { color: var(--grey); }
+
+/* ── Art-filled icons (sanna.no's «Alt som er inkludert»): drawn by kit.js ──── */
+.art-icon { display: block; flex: none; }
+.art-icon svg { display: block; width: 100%; height: 100%; }
