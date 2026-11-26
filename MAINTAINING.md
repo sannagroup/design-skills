@@ -6,12 +6,12 @@ How a skill must be built (folder layout, the three tiers, checks): [shared/skil
 
 Everything ships as one Claude Code plugin, `sanna-design-skills`, at `plugins/sanna-design-skills/`. Each skill is a folder under `plugins/sanna-design-skills/skills/`. For the Claude app, each skill is also zipped on its own.
 
-The plugin has one version, in `plugins/sanna-design-skills/.claude-plugin/plugin.json` (now **6.2.0**). Claude Code offers an update only when that version changes, so every change to a skill bumps it: the patch number for a fix, the minor for a new feature or rule, the major when the approach changes. Each skill also keeps its own version line in its SKILL.md, for people reading it. Never put a version in `marketplace.json`.
+The plugin has one version, in `plugins/sanna-design-skills/.claude-plugin/plugin.json` (now **6.3.0**). Claude Code offers an update only when that version changes, so every change to a skill bumps it: the patch number for a fix, the minor for a new feature or rule, the major when the approach changes. Each skill also keeps its own version line in its SKILL.md, for people reading it. Never put a version in `marketplace.json`.
 
 | Skill | Version | Check a change with |
 |---|---|---|
-| sanna-slides | 7.0 | `python3 scripts/assemble.py study.html --slides examples/*.html`, then `node scripts/render.mjs study.html --strict` |
-| sanna-social | 4.1 | `python3 scripts/assemble.py study.html --post examples/fire-dager.html` (`--list` names them), then `node scripts/render.mjs study.html --strict`, and look at the `-phone.jpg` |
+| sanna-slides | 7.1 | `python3 scripts/assemble.py study.html --slides examples/*.html`, then `node scripts/render.mjs study.html --strict`, and no «grid» hints |
+| sanna-social | 5.0 | `python3 scripts/assemble.py study.html --post examples/fire-dager.html` (`--list` names them), then `node scripts/render.mjs study.html --strict`, and look at the `-phone.jpg` |
 | sanna-docs | 3.0 | `python3 scripts/assemble.py examples/komponenter.html -o k.html`, then `node scripts/render.mjs k.html` |
 | sanna-email | 2.2 | render one email from `project/` |
 | sanna-interface | 2.0 | a fresh agent building a screen in a real shadcn/ui project, in Lovable and locally; and its two CSS blocks rendered on a plain HTML page beside the platform's UI kit |
@@ -24,6 +24,8 @@ The plugin has one version, in `plugins/sanna-design-skills/.claude-plugin/plugi
 **sanna-interface follows the platform's UI kit.** Since 2.0 its tokens and surface classes are the Sanna design system as the platform repo draws it: `src/lib/ui/staff-surface.css`, shown on the kit page (`bun run kit`). The platform styles ReUI and shadcn/ui parts by their `data-slot` attributes; the skill carries the same values as plain classes (`sanna-face`, `sanna-field`, `sanna-tone`, …), because a Lovable project's components have no such attributes. When the kit changes, change the token block and the classes here to match, and keep the two in step: a value that differs between them is a bug in one of the two. The skill's focus outlines are its own; the kit has none yet.
 
 **sanna-ux-writing started as `ux-writing` in the web-app repo.** That copy still exists there and in accountant-skills, with older facts. This one is the source: its `references/facts.md` has a «To confirm» part for the product notes nobody has checked since the operating company launch. Move a fact out of it once it's confirmed.
+
+**sanna-social and sanna-slides follow sanna.no.** Since social 5.0 and slides 7.1 their art is the site's own illustration files (`public/opco/flate/*.webp` in sannagroup/landing-page, copied as is into `assets/art/`), their titles are Geist Serif Square (from the same repo's `src/opco/options/flate/font-files/`), and their tokens and lit cards match `theme.ts` and `opco.css`. When the site changes its art, colours or cards, copy the files and values over.
 
 Fonts: `shared/fonts/` is the canonical copy of Geist and Geist Mono. Each skill keeps its own copy in `assets/fonts/`, because a skill zip must work on its own. (sanna-docs 3.0 sets everything in Geist, as sanna.no does; it keeps Geist Mono only to embed fonts in older documents.)
 

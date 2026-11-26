@@ -4,24 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sanna – Deck title</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4.5' fill='%232F1602'/%3E%3Cpath fill='%23FBF8F0' transform='translate(3.5 3.5) scale(.65)' d='M 11.667 0 C 12.178 0 12.596 0.411 12.558 0.917 C 12.457 2.22 12.146 3.499 11.634 4.705 C 11.403 5.249 11.132 5.776 10.825 6.282 C 10.472 6.86 10.296 7.15 10.402 7.336 C 10.508 7.523 10.833 7.523 11.483 7.523 L 19.074 7.523 C 19.49 7.523 19.841 7.794 19.958 8.168 C 19.985 8.254 20 8.345 20 8.44 L 20 11.472 C 20 11.978 19.584 12.383 19.076 12.444 C 15.566 12.866 12.8 15.607 12.374 19.085 C 12.313 19.588 11.904 20 11.393 20 L 8.333 20 C 7.822 20 7.404 19.589 7.441 19.083 C 7.587 17.12 8.2 15.218 9.23 13.534 C 9.584 12.956 9.76 12.667 9.654 12.48 C 9.548 12.294 9.223 12.294 8.573 12.294 L 0.926 12.294 C 0.415 12.294 0 11.883 0 11.376 L 0 8.417 C 0 7.91 0.416 7.505 0.924 7.445 C 1.616 7.363 2.294 7.189 2.94 6.928 C 3.869 6.553 4.716 6.001 5.432 5.303 C 6.143 4.609 6.709 3.782 7.097 2.87 C 7.362 2.245 7.539 1.587 7.624 0.915 C 7.687 0.412 8.096 0 8.607 0 L 11.667 0 Z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4.5' fill='%232F1602'/%3E%3Cpath fill='%23FCFAF4' transform='translate(3.5 3.5) scale(.65)' d='M 11.667 0 C 12.178 0 12.596 0.411 12.558 0.917 C 12.457 2.22 12.146 3.499 11.634 4.705 C 11.403 5.249 11.132 5.776 10.825 6.282 C 10.472 6.86 10.296 7.15 10.402 7.336 C 10.508 7.523 10.833 7.523 11.483 7.523 L 19.074 7.523 C 19.49 7.523 19.841 7.794 19.958 8.168 C 19.985 8.254 20 8.345 20 8.44 L 20 11.472 C 20 11.978 19.584 12.383 19.076 12.444 C 15.566 12.866 12.8 15.607 12.374 19.085 C 12.313 19.588 11.904 20 11.393 20 L 8.333 20 C 7.822 20 7.404 19.589 7.441 19.083 C 7.587 17.12 8.2 15.218 9.23 13.534 C 9.584 12.956 9.76 12.667 9.654 12.48 C 9.548 12.294 9.223 12.294 8.573 12.294 L 0.926 12.294 C 0.415 12.294 0 11.883 0 11.376 L 0 8.417 C 0 7.91 0.416 7.505 0.924 7.445 C 1.616 7.363 2.294 7.189 2.94 6.928 C 3.869 6.553 4.716 6.001 5.432 5.303 C 6.143 4.609 6.709 3.782 7.097 2.87 C 7.362 2.245 7.539 1.587 7.624 0.915 C 7.687 0.412 8.096 0 8.607 0 L 11.667 0 Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-/* SANNA DECK KIT v7.0. sanna.no's system at slide scale. 1920 × 1080, text inside a 96 px frame. Everything a slide holds is
+/* SANNA DECK KIT v7.1. Colours, type, art and cards as on sanna.no since 25 Nov 2026. sanna.no's system at slide scale. 1920 × 1080, text inside a 96 px frame. Everything a slide holds is
    placed absolutely by its own left, top and width; inside a placed block things flow. Motion is automatic, in reading order. */
 :root {
-  --paper: #FBF8F0; --card: #F2EDE3; --inset: #E8E0D2; --line: #E4DCCD;
+  --paper: #FCFAF4; --card: #F2EDE3; --inset: #E8E0D2; --line: #E4DCCD;
   --ink: #2F1602; --body: #5E4F44; --grey: #9C8F84; --fine: #76675C;
-  --orange: #FF692E; --orange-deep: #D24F17; --orange-tint: rgb(255 105 46 / .12);
+  --orange: #FF5A00; --orange-deep: #AD3809; --orange-tint: #FFE9DC;   /* «Ember», and its text on a tint (5.0 : 1) */
   --green: #9EAB29; --olive: #5D6611; --green-tint: rgb(158 171 41 / .14);
   --white: #FFFFFF;
-  --r-tile: 28px; --p-tile: 14px; --r-inset: 14px;      /* concentric: 14 + 14 */
+  --r-tile: 24px; --p-tile: 8px; --r-inset: 16px;       /* sanna.no's framed cards: the picture 8 px in, 16 + 8 */
   --r-app: 20px; --p-app: 8px; --r-body: 12px;          /* concentric: 12 + 8 */
   --ring: 0 0 0 1px oklch(0 0 0 / .06), 0 1px 2px -1px oklch(0 0 0 / .06), 0 2px 4px 0 oklch(0 0 0 / .04);
-  --lift: inset 0 0 0 1px #FFF, 0 0 0 1px rgb(47 22 2 / .18), 0 2px 5px rgb(47 22 2 / .24), 0 9px 21px -3px rgb(47 22 2 / .26), 0 36px 72px -15px rgb(47 22 2 / .4);
+  /* «Lit» surfaces, sanna.no's opco.css: the card lit from above, its panel set in, rows raised. */
+  --lift: inset 0 1px 0 #FFF, inset 0 -1px 0 rgb(47 22 2 / .06), 0 0 0 1px rgb(47 22 2 / .16), 0 1px 2px rgb(47 22 2 / .2), 0 6px 14px -2px rgb(47 22 2 / .24), 0 24px 48px -10px rgb(47 22 2 / .38);
+  --well: inset 0 1px 2px rgb(47 22 2 / .09), inset 0 0 0 1px rgb(47 22 2 / .06), 0 1px 0 #FFF;
+  --raised: inset 0 1px 0 #FFF, 0 0 0 1px rgb(47 22 2 / .08), 0 1px 2px rgb(47 22 2 / .08), 0 4px 10px -4px rgb(47 22 2 / .14);
   --edge: inset 0 0 0 1px var(--line);
+  --pic-ring: inset 0 0 0 1px rgb(47 22 2 / .1);
   --ease: ease-out; --in: 300ms; --in-y: 12px; --in-blur: 4px; --word: 45ms;
 }
 * { box-sizing: border-box; }
@@ -39,9 +43,10 @@ body { font-family: "Geist", system-ui, sans-serif; -webkit-font-smoothing: anti
 .foot-r { right: 96px; bottom: 96px; }
 
 /* Type: one family, two weights. */
-.statement { font: 500 96px/1.04 "Geist"; letter-spacing: -.045em; margin: 0; text-wrap: balance; }
-.title     { font: 500 72px/1.08 "Geist"; letter-spacing: -.045em; margin: 0; text-wrap: balance; }
-.quote     { font: 500 50px/1.2 "Geist"; letter-spacing: -.037em; margin: 0; text-wrap: pretty; }
+/* Titles and quotes in Geist Serif, its Square style, 400 (its only weight), as sanna.no's display titles. */
+.statement { font: 400 88px/1.05 "Geist Serif", "Geist", serif; letter-spacing: -.03em; margin: 0; text-wrap: balance; }
+.title     { font: 400 64px/1.1 "Geist Serif", "Geist", serif; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+.quote     { font: 400 48px/1.2 "Geist Serif", "Geist", serif; letter-spacing: -.015em; margin: 0; text-wrap: pretty; }
 .h3        { font: 500 36px/1.16 "Geist"; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
 .feature   { font: 500 30px/1.25 "Geist"; letter-spacing: -.03em; margin: 0; }
 .lead      { font: 400 30px/1.42 "Geist"; letter-spacing: -.016em; color: var(--body); margin: 0; text-wrap: pretty; }
@@ -65,38 +70,37 @@ body { font-family: "Geist", system-ui, sans-serif; -webkit-font-smoothing: anti
 .cap { padding: 22px 18px 10px; }
 .cap .small { color: var(--body); margin-top: 2px; }
 
-.app { position: relative; z-index: 1; background: var(--white); border-radius: var(--r-app); padding: var(--p-app); color: var(--ink); text-align: left; box-shadow: var(--ring); }
-.inset > .app { box-shadow: var(--lift); }
+.app { position: relative; z-index: 1; background: linear-gradient(#FFF 40%, #FAF6EF); border-radius: var(--r-app); padding: var(--p-app); color: var(--ink); text-align: left; box-shadow: var(--lift); }
 .app-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 12px 14px; }
 .app-name { display: flex; align-items: center; gap: 10px; font: 500 20px/1 "Geist"; color: var(--grey); white-space: nowrap; }
 .app-name [data-icon] { width: 18px; height: 18px; color: var(--ink); display: inline-flex; flex: none; }
-.app-body { background: var(--paper); border-radius: var(--r-body); padding: 24px 26px; box-shadow: var(--edge); }
+.app-body { background: linear-gradient(#F6F1E7, var(--paper) 48px); border-radius: var(--r-body); padding: 24px 26px; box-shadow: var(--well); }
 .ui-title, .ui-sub { font: 500 30px/1.22 "Geist"; letter-spacing: -.028em; margin: 0; }
 .ui-title { color: var(--ink); } .ui-sub { color: var(--grey); }
 .ui-text { font: 500 24px/1.3 "Geist"; letter-spacing: -.012em; color: var(--ink); margin: 0; }
 .ui-note { font: 400 20px/1.4 "Geist"; color: var(--fine); margin: 0; }
-.ui-sep { height: 1px; background: var(--line); margin: 20px 0; }
+.ui-sep { height: 1px; background: var(--line); box-shadow: 0 1px 0 #FFF; margin: 20px 0; }   /* engraved */
 .ui-row { display: flex; align-items: center; gap: 14px; min-height: 52px; }
 .ui-row > .ui-note:last-child, .ui-row > .pill:last-child { margin-left: auto; }
-.ui-box { display: flex; align-items: center; gap: 16px; padding: 14px 16px; background: var(--white); border-radius: 12px; box-shadow: var(--edge); }
-.ui-box.flag { background: var(--orange-tint); box-shadow: none; }
-.ui-fig { background: var(--white); border-radius: 12px; padding: 14px 16px; box-shadow: var(--edge); }
+.ui-box { display: flex; align-items: center; gap: 16px; padding: 14px 16px; background: linear-gradient(#FFF, #FCF9F4); border-radius: 10px; box-shadow: var(--raised); }
+.ui-box.flag { color: var(--orange-deep); background: linear-gradient(#FFF4ED, #FFE0CD); box-shadow: inset 0 1px 0 rgb(255 255 255 / .85), 0 0 0 1px rgb(255 90 0 / .24), 0 1px 1px rgb(47 22 2 / .05); }
+.ui-fig { background: linear-gradient(#FFF, #FCF9F4); border-radius: 10px; padding: 14px 16px; box-shadow: var(--raised); }
 .ui-fig b { display: block; font: 500 34px/1.1 "Geist"; letter-spacing: -.03em; color: var(--ink); margin: 8px 0 4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.bubble { width: fit-content; max-width: 90%; padding: 14px 18px; border-radius: 14px 14px 14px 4px; background: var(--white); box-shadow: var(--edge); font: 400 22px/1.4 "Geist"; letter-spacing: -.01em; color: var(--ink); }
-.bubble.me { margin-left: auto; border-radius: 14px 14px 4px 14px; background: var(--ink); color: var(--white); box-shadow: none; }
-.pill { display: inline-flex; align-items: center; gap: 9px; height: 36px; padding: 0 15px; border-radius: 99px; white-space: nowrap; font: 500 20px/1 "Geist"; background: var(--green-tint); color: var(--olive); }
+.bubble { width: fit-content; max-width: 90%; padding: 14px 18px; border-radius: 14px 14px 14px 4px; background: linear-gradient(#FFF, #FCF9F4); box-shadow: var(--raised); font: 400 22px/1.4 "Geist"; letter-spacing: -.01em; color: var(--ink); }
+.bubble.me { margin-left: auto; border-radius: 14px 14px 4px 14px; background: linear-gradient(#5A3E27, #2F1602); color: var(--white); box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 0 0 1px #1B0C01, 0 1px 2px rgb(27 12 1 / .3), 0 4px 8px -3px rgb(27 12 1 / .32); }
+.pill { display: inline-flex; align-items: center; gap: 9px; height: 36px; padding: 0 15px; border-radius: 99px; white-space: nowrap; font: 500 20px/1 "Geist"; color: #535D0C; background: linear-gradient(#F7F8E8, #E9EDC4); box-shadow: inset 0 1px 0 rgb(255 255 255 / .85), 0 0 0 1px rgb(142 154 31 / .3), 0 1px 1px rgb(47 22 2 / .05); }
 .pill::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
-.pill.o { background: var(--orange-tint); color: var(--orange-deep); }
+.pill.o { color: var(--orange-deep); background: linear-gradient(#FFF4ED, #FFE0CD); box-shadow: inset 0 1px 0 rgb(255 255 255 / .85), 0 0 0 1px rgb(255 90 0 / .24), 0 1px 1px rgb(47 22 2 / .05); }
 .pill.o::before { background: var(--orange); }
-.mark { background: rgb(255 105 46 / .2); color: #8F3A10; padding: 1px 5px; border-radius: 5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.chip { display: inline-grid; place-items: center; align-self: flex-start; min-width: 40px; height: 36px; padding: 0 9px; border-radius: 8px; background: var(--ink); color: var(--paper); font: 500 20px/1 "Geist"; font-variant-numeric: tabular-nums; }
+.mark { background: var(--orange-tint); color: var(--orange-deep); padding: 1px 5px; border-radius: 5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.chip { display: inline-grid; place-items: center; align-self: flex-start; min-width: 40px; height: 36px; padding: 0 9px; border-radius: 8px; background: linear-gradient(#5A3E27, #2F1602); box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 0 0 1px #1B0C01, 0 1px 2px rgb(27 12 1 / .3), 0 4px 8px -3px rgb(27 12 1 / .32); color: var(--paper); font: 500 20px/1 "Geist"; font-variant-numeric: tabular-nums; }
 [data-icon] { display: inline-flex; flex: none; }
 [data-icon] svg { width: 100%; height: 100%; display: block; }
 [data-icon="dcheck"] { width: 30px; height: 30px; color: var(--green); }
 .ui-icon { width: 46px; height: 46px; border-radius: 11px; display: grid; place-items: center; flex: none; background: var(--card); color: var(--body); }
 .ui-icon svg { width: 24px; height: 24px; }
-.ui-icon.ink { background: var(--ink); color: var(--white); }
-.ui-icon.o { background: var(--orange-tint); color: var(--orange-deep); }
+.ui-icon.ink { background: linear-gradient(#5A3E27, #2F1602); color: var(--white); box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 0 0 1px #1B0C01, 0 1px 2px rgb(27 12 1 / .3), 0 4px 8px -3px rgb(27 12 1 / .32); }
+.ui-icon.o { color: var(--orange-deep); background: linear-gradient(#FFF4ED, #FFE0CD); box-shadow: inset 0 1px 0 rgb(255 255 255 / .85), 0 0 0 1px rgb(255 90 0 / .24); }
 
 /* Art: dithered pictures drawn cell by cell on whole device pixels. It never moves: it arrives dot by dot. */
 .art { overflow: hidden; display: block; }
@@ -114,13 +118,13 @@ body { font-family: "Geist", system-ui, sans-serif; -webkit-font-smoothing: anti
 .tile > .art { position: relative; flex: none; border-radius: var(--r-inset); }
 .tile > .pic { position: relative; flex: 1; min-height: 0; }
 .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.pic::after { content: ""; position: absolute; inset: 0; border-radius: inherit; outline: 1px solid oklch(0 0 0 / .1); outline-offset: -1px; pointer-events: none; }
+.pic::after, .art.round::after, .tile > .art::after, .inset::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--pic-ring); pointer-events: none; z-index: 2; }
 .is-on .pic img { animation: settle 2s cubic-bezier(.33, 1, .68, 1) var(--d, 0ms) both; }
 @keyframes settle { from { scale: 1.035; } to { scale: 1; } }
 
 /* Team cards: an art frame, a white card, the portrait, the name over the role. */
 .tcard { margin: 0; padding: 14px; border-radius: 30px; overflow: hidden; background: var(--inset); }
-.tc-card { position: relative; background: var(--white); border-radius: 16px; padding: 8px; color: var(--ink); box-shadow: 0 0 0 1px rgb(47 22 2 / .08); }
+.tc-card { position: relative; background: linear-gradient(#FFF 40%, #FAF6EF); border-radius: 16px; padding: 8px; color: var(--ink); box-shadow: var(--lift); }
 .tc-photo { position: relative; aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; background: var(--card); }
 .tc-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; }
 .tc-photo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; outline: 1px solid oklch(0 0 0 / .1); outline-offset: -1px; }
@@ -135,7 +139,7 @@ body { font-family: "Geist", system-ui, sans-serif; -webkit-font-smoothing: anti
 /* A simple bar chart: flat bars on a line; one may be orange. */
 .chart { display: flex; align-items: flex-end; gap: 16px; box-shadow: inset 0 -1px 0 var(--line); }
 .chart > i { flex: 1; display: block; border-radius: 8px 8px 0 0; background: var(--inset); }
-.chart > i.ink { background: var(--ink); } .chart > i.now { background: var(--orange); }
+.chart > i.ink { background: linear-gradient(#5A3E27, #2F1602); } .chart > i.now { background: linear-gradient(#FF8A4A, #F04E00); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3); }
 
 /* The receipt: a thermal slip that prints up from the slide's bottom edge. */
 .receipt { background: #FFFEFA; color: var(--ink); padding: 40px 44px; font: 400 22px/1.55 "Geist Mono"; box-shadow: var(--ring), 0 24px 60px -24px rgb(47 22 2 / .3); }
@@ -201,12 +205,12 @@ body { font-family: "Geist", system-ui, sans-serif; -webkit-font-smoothing: anti
 <div class="hint" id="hint">← → · F · P = PDF</div>
 <div class="dl" id="dl"><button type="button" class="dl-btn">Last ned PDF</button><span class="dl-hint">Velg «Lagre som PDF»</span></div>
 <script>
-/* The deck's dithered art, put in by scripts/assemble.py: only what the slides use. */
+/* The deck's art, put in by scripts/assemble.py: only what the slides use. */
 window.SANNA_ART = {};
 /* art goes here */
 </script>
 <script>
-/* SANNA DECK KIT · engine: navigation, automatic motion and the dithered art. No dependencies. */
+/* SANNA DECK KIT · engine: navigation, automatic motion and the art. No dependencies. */
 const params = new URLSearchParams(location.search);
 const STILL = params.has("still");
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -254,7 +258,7 @@ document.querySelectorAll("[data-icon]").forEach(el => (el.innerHTML = ICONS[el.
 }
 
 /* Team-card frames. */
-document.querySelectorAll(".tcard").forEach(c => { const a = document.createElement("div"); a.className = "art"; a.dataset.art = "frame-" + (c.dataset.frame || "sand"); c.prepend(a); });
+document.querySelectorAll(".tcard").forEach(c => { const a = document.createElement("div"); a.className = "art"; a.dataset.art = "frame-" + (c.dataset.frame || "0"); c.prepend(a); });
 
 /* ── Motion: every block on a slide arrives in reading order, words one by one, the orange last. Nobody writes a timing. ── */
 const setD = (el, t) => el.style.setProperty("--d", Math.round(t) + "ms");
@@ -301,24 +305,22 @@ slides.forEach(s => {
 });
 
 /* ── Art ─────────────────────────────────────────────────────────────────────
-   One file pixel is one dot, drawn as a whole number of device pixels, so the dots stay hard on any screen. Pictures cover
-   their box and crop to it (data-pos). Drawings (PNG) and data-whole are never cropped: they fit inside their box, centred. */
+   sanna.no's illustrations at full resolution, drawn at the screen's own pixels. A picture covers its box and crops to it
+   (data-pos, data-zoom); data-whole fits it inside its box instead (horizon). data-edge="top": that edge dissolves into the
+   surface in small cells. data-tone="sepia": a photo in one of Sanna's tones, smooth, like the site's quote portraits. */
 const RAMPS = {
-  sepia: [[47, 22, 2], [110, 74, 45], [188, 154, 120], [244, 234, 217], [251, 248, 240]],
-  sand:  [[88, 66, 46], [160, 136, 108], [214, 198, 172], [240, 235, 225], [251, 248, 240]],
-  green: [[60, 76, 16], [142, 160, 50], [208, 216, 144], [239, 240, 221], [251, 248, 240]],
-  peach: [[186, 58, 16], [255, 132, 84], [255, 200, 165], [255, 227, 214], [251, 248, 240]],
+  sepia: [[47, 22, 2], [110, 74, 45], [188, 154, 120], [244, 234, 217], [252, 250, 244]],
+  sand:  [[88, 66, 46], [160, 136, 108], [214, 198, 172], [240, 235, 225], [252, 250, 244]],
+  green: [[60, 76, 16], [142, 160, 50], [208, 216, 144], [239, 240, 221], [252, 250, 244]],
+  peach: [[186, 58, 16], [255, 132, 84], [255, 200, 165], [255, 227, 214], [252, 250, 244]],
 };
 class Art {
   constructor(el, i) {
     this.el = el; this.i = i; this.raf = 0;
     this.cv = document.createElement("canvas"); this.cv.setAttribute("aria-hidden", "true"); el.prepend(this.cv);
-    this.nominal = +el.dataset.cell || 3;
     const src = el.dataset.src || (window.SANNA_ART || {})[el.dataset.art];
     if (!src) { console.warn("Sanna deck: no art called " + el.dataset.art); this.ready = Promise.resolve(); return; }
-    const png = /^data:image\/png/.test(src);
-    this.whole = el.hasAttribute("data-whole") || png;
-    if (png) el.dataset.kind = "drawing";
+    this.whole = el.hasAttribute("data-whole");
     const im = new Image();
     if (/^https?:/.test(src)) im.crossOrigin = "anonymous";
     im.src = src;
@@ -326,87 +328,63 @@ class Art {
   }
   layout() {
     const el = this.el, im = this.im; if (!im) return false;
-    const dpr = printing ? 1 : devicePixelRatio || 1, k = printing ? 1 : scale * dpr, W = el.clientWidth, H = el.clientHeight, nw = im.naturalWidth, nh = im.naturalHeight;
+    const k = printing ? 2 : Math.min(2, scale * (devicePixelRatio || 1)), W = el.clientWidth, H = el.clientHeight, nw = im.naturalWidth, nh = im.naturalHeight;
     if (!W || !H) return false;
-    const live = !!el.dataset.tone;
-    let dev = Math.max(1, Math.round(this.nominal * k));
-    if (this.whole) dev = Math.max(1, Math.floor(Math.min(W / nw, H / nh) * k));
-    else if (!live) while (nw * dev / k < W - .5 || nh * dev / k < H - .5) dev++;
-    const cell = dev / k, cols = this.whole ? nw : Math.ceil(W / cell), rows = this.whole ? nh : Math.ceil(H / cell), key = [dev, k, cols, rows, W, H].join();
-    if (this.key !== key) {
-      this.key = key; this.order = null;
-      const [px, py] = (el.dataset.pos || "50% 50%").split(" ").map(v => parseFloat(v) / 100);
-      const off = document.createElement("canvas"); off.width = cols; off.height = rows;
-      const ox = off.getContext("2d", { willReadFrequently: live }); ox.imageSmoothingEnabled = live;
-      if (live) {
-        const f = Math.max(cols / nw, rows / nh), sw = cols / f, sh = rows / f;
-        ox.drawImage(im, (nw - sw) * px, (nh - sh) * py, sw, sh, 0, 0, cols, rows);
-        this.dither(ox, cols, rows);
-      } else ox.drawImage(im, -Math.round((nw - cols) * px), -Math.round((nh - rows) * py));
-      if (el.dataset.edge) this.edges(ox, cols, rows);
-      this.off = off; this.cols = cols; this.rows = rows;
-      const cv = this.cv; cv.width = cols; cv.height = rows; cv.style.width = cols * cell + "px"; cv.style.height = rows * cell + "px";
-      this.ox = this.whole ? (W - cols * cell) / 2 : 0; this.oy = this.whole ? (H - rows * cell) / 2 : 0;
-    }
-    this.snap(k, dpr);
+    const key = [k, W, H].join(); if (this.key === key) return true; this.key = key;
+    const [px, py] = (el.dataset.pos || "50% 50%").split(" ").map(v => parseFloat(v) / 100), zoom = +el.dataset.zoom || 1;
+    let bw = W, bh = H, ox = 0, oy = 0;
+    if (this.whole) { const f = Math.min(W / nw, H / nh); bw = nw * f; bh = nh * f; ox = (W - bw) / 2; oy = (H - bh) / 2; }
+    const cw = Math.round(bw * k), ch = Math.round(bh * k);
+    const off = document.createElement("canvas"); off.width = cw; off.height = ch;
+    const x = off.getContext("2d", { willReadFrequently: !!el.dataset.tone || el.dataset.art === "horizon" }); x.imageSmoothingQuality = "high";
+    if (this.whole) x.drawImage(im, 0, 0, cw, ch);
+    else { const f = Math.max(cw / nw, ch / nh) * zoom, sw = cw / f, sh = ch / f; x.drawImage(im, (nw - sw) * px, (nh - sh) * py, sw, sh, 0, 0, cw, ch); }
+    if (el.dataset.tone) this.tone(x, cw, ch);
+    if (el.dataset.art === "horizon") this.melt(x, cw, ch);
+    if (el.dataset.edge) this.edges(x, cw, ch, k);
+    this.off = off;
+    const cv = this.cv; cv.width = cw; cv.height = ch; cv.style.width = bw + "px"; cv.style.height = bh + "px"; cv.style.left = ox + "px"; cv.style.top = oy + "px";
     return true;
   }
-  /* Its top-left corner on a whole device pixel, read from the screen. */
-  snap(k, dpr) {
-    const cv = this.cv; cv.style.left = this.ox + "px"; cv.style.top = this.oy + "px"; cv.style.transform = "";
-    if (printing) return;
-    const r = cv.getBoundingClientRect(), fx = ((r.left * dpr) % 1 + 1) % 1, fy = ((r.top * dpr) % 1 + 1) % 1;
-    cv.style.transform = `translate(${-fx / k}px, ${-fy / k}px)`;
-  }
-  /* data-edge="left top": those edges dissolve dot by dot into what's behind, so a crop never shows a line. */
-  edges(ox, cols, rows) {
-    const sides = this.el.dataset.edge.split(/\s+/), n = 48;
-    ox.globalCompositeOperation = "destination-out";
-    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+  edges(x, W, H, k) {
+    const sides = this.el.dataset.edge.split(/\s+/), cell = Math.max(1, Math.round(6 * k)), n = 140 * k / cell, cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
+    x.globalCompositeOperation = "destination-out";
+    for (let y = 0; y < rows; y++) for (let c = 0; c < cols; c++) {
       let m = 1;
       if (sides.includes("top")) m = Math.min(m, y / n);
       if (sides.includes("bottom")) m = Math.min(m, (rows - 1 - y) / n);
-      if (sides.includes("left")) m = Math.min(m, x / n);
-      if (sides.includes("right")) m = Math.min(m, (cols - 1 - x) / n);
-      if (m < 1 && (BAYER8[(y & 7) * 8 + (x & 7)] + .5) / 64 > m) ox.fillRect(x, y, 1, 1);
+      if (sides.includes("left")) m = Math.min(m, c / n);
+      if (sides.includes("right")) m = Math.min(m, (cols - 1 - c) / n);
+      if (m < 1 && (BAYER8[(y & 7) * 8 + (c & 7)] + .5) / 64 > m) x.fillRect(c * cell, y * cell, cell, cell);
     }
-    ox.globalCompositeOperation = "source-over";
+    x.globalCompositeOperation = "source-over";
   }
-  /* data-tone: a photo drawn in dots through one of the Sanna ramps, the art's recipe. */
-  dither(ox, cols, rows) {
-    const ramp = RAMPS[this.el.dataset.tone] || RAMPS.sepia, d = ox.getImageData(0, 0, cols, rows), a = d.data, step = 34;
-    for (let y = 0, i = 0; y < rows; y++) for (let x = 0; x < cols; x++, i += 4) {
-      const l = clamp((a[i] * .299 + a[i + 1] * .587 + a[i + 2] * .114) / 255 * 1.08), t = l * (ramp.length - 1), lo = Math.min(ramp.length - 2, Math.floor(t)), f = t - lo;
-      const m = [BAYER8[(y & 7) * 8 + (x & 7)], BAYER8[(x & 7) * 8 + (y & 7)], BAYER8[(7 - (y & 7)) * 8 + (x & 7)]];
-      for (let c = 0; c < 3; c++) { const v = ramp[lo][c] + (ramp[lo + 1][c] - ramp[lo][c]) * f; a[i + c] = clamp(Math.floor(v / step + (m[c] + .5) / 64) * step, 0, 255); }
+  /* The horizon's paper-white surround turns transparent, so the slide's own Paper shows and no box appears. */
+  melt(x, W, H) {
+    const d = x.getImageData(0, 0, W, H), a = d.data;
+    for (let i = 0; i < a.length; i += 4) { const m = Math.min(a[i], a[i + 1], a[i + 2] + 6); if (m > 236) a[i + 3] = Math.round(a[i + 3] * clamp((250 - m) / 14)); }
+    x.putImageData(d, 0, 0);
+  }
+  tone(x, W, H) {
+    const ramp = RAMPS[this.el.dataset.tone] || RAMPS.sepia, d = x.getImageData(0, 0, W, H), a = d.data;
+    for (let i = 0; i < a.length; i += 4) {
+      const l = clamp((a[i] * .299 + a[i + 1] * .587 + a[i + 2] * .114) / 255 * 1.04), t = l * (ramp.length - 1), lo = Math.min(ramp.length - 2, Math.floor(t)), f = t - lo;
+      for (let c = 0; c < 3; c++) a[i + c] = ramp[lo][c] + (ramp[lo + 1][c] - ramp[lo][c]) * f;
     }
-    ox.putImageData(d, 0, 0);
+    x.putImageData(d, 0, 0);
   }
-  /* Blocks of 2 × 2 dots, in the order they turn: a wave from a corner mixed with Bayer order. */
-  build() {
-    const c = Math.ceil(this.cols / 2), r = Math.ceil(this.rows / 2), t = new Float32Array(c * r), far = Math.hypot(c, r) || 1, right = this.i & 1, bottom = this.i & 2;
-    for (let y = 0, i = 0; y < r; y++) for (let x = 0; x < c; x++, i++) t[i] = .55 * Math.hypot(right ? c - x : x, bottom ? r - y : y) / far + .45 * BAYER8[(y & 7) * 8 + (x & 7)] / 64;
-    this.t = t; this.bw = c; this.order = Uint32Array.from({ length: c * r }, (_, i) => i).sort((a, b) => t[a] - t[b]);
-    let lo = Infinity, hi = -Infinity; for (const v of t) { if (v < lo) lo = v; if (v > hi) hi = v; } this.lo = lo; this.hi = hi;
-  }
+  paint(sc) { const c = this.cv.getContext("2d"), W = this.cv.width, H = this.cv.height; c.clearRect(0, 0, W, H); c.drawImage(this.off, W * (1 - sc) / 2, H * (1 - sc) / 2, W * sc, H * sc); }
+  /* It is there from the first frame and settles, a touch large, into place. */
   start() {
     this.stop(); this.on = true;
     if (STILL || REDUCED) return this.final();
     const t0 = performance.now() + (parseFloat(this.el.style.getPropertyValue("--d")) || 0);
     this.ready.then(() => { if (!this.on || !this.layout()) return;
-      const x = this.cv.getContext("2d"); x.imageSmoothingEnabled = false; x.clearRect(0, 0, this.cols, this.rows);
-      if (!this.order) this.build();
-      let done = 0, last = -1;
-      const loop = now => { const s = (now - t0) / 1000; if (s < 0) { this.raf = requestAnimationFrame(loop); return; }
-        const p = inOut(clamp(s));
-        if (p >= 1) return this.final();
-        if (s - last >= .033) { last = s; const cut = this.lo + (this.hi - this.lo) * p; let to = done; while (to < this.order.length && this.t[this.order[to]] <= cut) to++;
-          if (to > done) { x.save(); x.beginPath(); for (let j = done; j < to; j++) { const i = this.order[j]; x.rect((i % this.bw) * 2, ((i / this.bw) | 0) * 2, 2, 2); } x.clip(); x.drawImage(this.off, 0, 0); x.restore(); done = to; } }
-        this.raf = requestAnimationFrame(loop); };
+      const loop = now => { const p = inOut(clamp((now - t0) / 1600)); this.paint(1 + .03 * (1 - p)); if (p < 1) this.raf = requestAnimationFrame(loop); };
       this.raf = requestAnimationFrame(loop); });
   }
   stop() { cancelAnimationFrame(this.raf); this.on = false; }
-  final() { this.ready.then(() => { if (!this.layout()) return; const x = this.cv.getContext("2d"); x.imageSmoothingEnabled = false; x.clearRect(0, 0, this.cols, this.rows); x.drawImage(this.off, 0, 0); }); }
+  final() { this.ready.then(() => { if (!this.layout()) return; this.paint(1); }); }
 }
 const comps = new Map(slides.map(s => [s, [...s.querySelectorAll(".art")].map((e, i) => new Art(e, i))]));
 

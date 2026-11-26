@@ -8,8 +8,8 @@
   python3 scripts/assemble.py --list                                       the study examples
 
 A fragment holds an optional <style> (every rule starts with the post's scope class .p-…) and one <article class="post p-…"
-aria-label="…"> per frame; several articles make a carousel. Any data-art="name" pulls that picture from assets/art/ or
-assets/drawings/ into the file; data-art="my.png" takes your own drawing, next to the fragment. Geist is embedded.
+aria-label="…"> per frame; several articles make a carousel. Any data-art="name" pulls that picture from assets/art/ into
+the file; data-art="my.jpg" takes your own picture, next to the fragment. Geist and Geist Serif are embedded.
 --force overwrites a file that exists; --lang en and --title "…" set the page's language and title.
 Every build prints the checks: ✗ breaks the brand, · consider is a hint, ? is a number for the confirm list.
 """
@@ -17,7 +17,7 @@ import base64, datetime, html, io, pathlib, re, shutil, subprocess, sys, tempfil
 
 SKILL = pathlib.Path(__file__).resolve().parent.parent
 KIT, FONTS, EXAMPLES = SKILL / "assets" / "kit.html", SKILL / "assets" / "fonts", SKILL / "examples"
-ART, DRAWINGS, FACTS = SKILL / "assets" / "art", SKILL / "assets" / "drawings", SKILL / "references" / "facts.md"
+ART, FACTS = SKILL / "assets" / "art", SKILL / "references" / "facts.md"
 MARK = "<!-- posts go here -->"
 HTML_TAG = '<html lang="nb">   <!-- "en" for an English post -->'
 TITLE_TAG = "<title>Sanna – Post title</title>"
@@ -52,6 +52,9 @@ def font_block():
             data = base64.b64encode((FONTS / f"{stem}-{subset}.woff2").read_bytes()).decode()
             css.append(f"@font-face {{ font-family: '{family}'; font-style: normal; font-weight: {weight}; font-display: block;\n"
                        f"  src: url(data:font/woff2;base64,{data}) format('woff2');\n  unicode-range: {RANGES[subset]}; }}")
+    data = base64.b64encode((FONTS / "GeistSerif-Square.woff2").read_bytes()).decode()
+    css.append("@font-face { font-family: 'Geist Serif'; font-style: normal; font-weight: 400; font-display: block;\n"
+               f"  src: url(data:font/woff2;base64,{data}) format('woff2'); }}")
     return "<style>\n" + "\n".join(css) + "\n</style>\n"
 
 
@@ -61,10 +64,10 @@ def art_file(name, base):
         if not f.exists():
             die(f"There is no picture file {f}.")
         return f
-    for f in (ART / f"{name}.webp", DRAWINGS / f"{name}.png"):
-        if f.exists():
-            return f
-    have = ", ".join(sorted(p.stem for p in [*ART.glob("*.webp"), *DRAWINGS.glob("*.png")] if not p.stem.startswith("frame-")))
+    f = ART / f"{name}.webp"
+    if f.exists():
+        return f
+    have = ", ".join(sorted(p.stem for p in ART.glob("*.webp")))
     die(f"There is no art called «{name}». The art is: {have}. See references/assets.md.")
 
 
@@ -73,7 +76,7 @@ def art_used(text, base):
     used = {n: art_file(n, base) for n in re.findall(r'data-art="([^"]+)"', text)}
     for tag in re.findall(r'<figure\b[^>]*class="tcard[^"]*"[^>]*>', text):
         m = re.search(r'data-frame="(\w+)"', tag)
-        name = f"frame-{m.group(1) if m else 'sand'}"
+        name = f"frame-{m.group(1) if m else '0'}"
         used[name] = art_file(name, base)
     return used
 
@@ -82,7 +85,7 @@ def embed(page, used):
     lines = []
     for name, f in used.items():
         if f'SANNA_ART["{name}"]=' not in page:
-            mime = "image/webp" if f.suffix == ".webp" else "image/png"
+            mime = {".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}.get(f.suffix.lower(), "image/webp")
             lines.append(f'SANNA_ART["{name}"]="data:{mime};base64,{base64.b64encode(f.read_bytes()).decode()}";')
     return page.replace(ART_MARK, "\n".join(lines + [ART_MARK]))
 
@@ -153,7 +156,7 @@ def check(fr, label, seen):
     if raw or re.search(r"\b(?:rgba?|hsla?|oklch)\(", both):
         warn.append(f"raw colour {' '.join(raw) or 'rgb()/hsl()'}: use the tokens (var(--ink), var(--grey), var(--card) …)")
     if re.search(r"(?:linear|radial|conic)-gradient", both):
-        warn.append("a gradient: colour is flat")
+        warn.append("a gradient: colour is flat; the kit's lit cards bring their own light")
     if re.search(r"box-shadow\s*:\s*(?!none)|drop-shadow|text-shadow\s*:\s*(?!none)", both):
         warn.append("a shadow of your own: only the kit's cards cast one")
     if re.search(r"animation|transition|@keyframes", both):

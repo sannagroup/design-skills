@@ -5,7 +5,7 @@ A slide is a poster: every direct child of a `<section>` is placed by its own `l
 ```html
 <style>.s-proof .rows { display: grid; row-gap: 36px; }</style>
 <section class="slide s-proof" data-section="Kundene" aria-label="The sentence the slide says">
-  <h2 class="title" style="left:96px; top:192px; width:998px">Ink sentence. <span class="grey line">Grey sentence.</span></h2>
+  <h2 class="title" style="left:96px; top:192px; width:998px">Ink sentence. <span class="lit line">Orange sentence.</span></h2>
   <div class="rows" style="left:96px; top:420px; width:560px">…</div>
 </section>
 ```
@@ -16,29 +16,32 @@ A scope class (`s-proof`) unique in the deck prefixes the slide's own CSS. Use t
 
 ```html
 <section class="slide s-cover" data-foot="off" aria-label="…">
-  <h1 class="statement" style="left:96px; bottom:96px; width:800px">Effektivt regnskap og personlig oppfølging, <span class="lit">til fastpris</span></h1>
-  <div class="art" data-art="split-desk" data-pos="50% 100%" style="left:960px; top:0; width:960px; height:1080px"></div>
+  <div style="left:96px; bottom:96px; width:800px; display:flex; flex-direction:column; gap:32px">
+    <p class="eyebrow">Salgsmøte · november 2026</p>
+    <h1 class="statement">Effektivt regnskap og personlig oppfølging, <span class="lit">til fastpris</span></h1>
+  </div>
+  <div class="art" data-art="frame-0" data-pos="50% 70%" style="left:960px; top:0; width:960px; height:1080px"></div>
 </section>
 ```
 
-For a closing, end with the next step as a sentence and the contact as `.meta` labels over `.feature` values. For a photo edge to edge, here or anywhere: `<div class="pic bleed" style="…"><img …></div>`.
+For a closing, the same block at `bottom:96px` holds the next step as a sentence and, under it, the contact as `.meta` labels over `.feature` values (see `examples/08-closing.html`). For a photo edge to edge, here or anywhere: `<div class="pic bleed" style="…"><img …></div>`.
 
 ## Pictures
 
 ```html
-<div class="art" data-art="meadow-2" style="left:…; top:…; width:…; height:…"></div>   <!-- art or a drawing, always with a size -->
+<div class="art" data-art="panel-green" style="left:…; top:…; width:…; height:…"></div>   <!-- art, always with a size -->
 <div class="pic" style="left:…; top:…; width:…; height:…"><img src="https://www.sanna.no/opco/foto/dsc04348-level.webp" alt="…" style="object-position:50% 58%"></div>
 ```
 
-- Art covers its box and crops to it; `data-pos="50% 100%"` says which part shows. `data-edge="top"` (any of top, left, bottom, right) dissolves an edge into the surface.
-- A drawing fits inside its box, whole and centred, in whole-pixel dots. Size the box at its dots × 3 or × 4 (`references/assets.md` lists them), so it holds its size on any screen. `data-whole` does the same for art (`horizon`).
-- A photo dithered through a Sanna colour: `<div class="art" data-src="https://www.sanna.no/opco/team/truls.webp" data-tone="sepia" style="…"></div>` (`sepia`, `sand`, `green`, `peach`).
+- Art covers its box and crops to it; `data-pos="50% 70%"` says which part shows (`70%` keeps the grass, `20%` the peaks and sky), `data-zoom="1.3"` crops tighter. `data-edge="top"` (any of top, left, bottom, right) dissolves an edge into the surface. `data-whole` fits a picture inside its box instead (`horizon`).
+- Every picture gets the thin inner ring by itself.
+- A portrait in Sanna's sepia, as the quote portraits: `<div class="art" data-src="https://www.sanna.no/opco/team/truls.webp" data-tone="sepia" style="…"></div>`. Only for a person.
 
 ## The product: tile, inset, white card
 
 ```html
 <div class="tile" style="left:826px; top:96px; width:998px; height:888px">
-  <div class="inset"><div class="art" data-art="meadow-1"></div>
+  <div class="inset"><div class="art" data-art="panel-meadow" data-pos="50% 70%"></div>
     <div class="app" style="width:640px">
       <div class="app-bar"><span class="app-name"><span data-icon="bolt"></span>Status</span><span class="pill">Ferdig</span></div>
       <div class="app-body">
@@ -72,12 +75,12 @@ The orange ones (`.pill.o`, `.ui-box.flag`, `.ui-icon.o`, `.mark`) are the slide
 
 ```html
 <div class="bento" style="left:96px; top:236px; width:1728px; grid-template-columns:repeat(3, 1fr)">
-  <figure class="tcard" data-frame="rust"><div class="tc-card"><div class="tc-photo"><img src="https://www.sanna.no/opco/team/hege.webp" alt="Hege, statsautorisert regnskapsfører i Sanna"></div>
+  <figure class="tcard" data-frame="2"><div class="tc-card"><div class="tc-photo"><img src="https://www.sanna.no/opco/team/hege.webp" alt="Hege, statsautorisert regnskapsfører i Sanna"></div>
     <figcaption class="tc-name"><div><p>Hege</p><p>Regnskap</p></div><span class="pill">Statsautorisert</span></figcaption></div></figure>
 </div>
 ```
 
-`data-frame`: `peach`, `green`, `rust`, `sand`, so neighbours differ. Three or fewer in a row. A card is about its width + 90 px tall (the photo is square).
+`data-frame`: `0`, `1`, `2`, `3` (the upright hills), so neighbours differ. Three or fewer in a row. A card is about its width + 90 px tall (the photo is square).
 
 ## A quote
 
@@ -97,7 +100,6 @@ An itemised price, once a deck. It prints up from the slide's bottom edge; let i
 ```html
 <div class="receipt" style="left:1072px; top:96px; width:752px; bottom:-40px">
   <p class="rc-c" style="font-size:28px; letter-spacing:.1em">KVITTERING</p>
-  <div class="art" data-art="receipt-desk" style="width:392px; height:240px"></div>
   <div class="rc-cut"></div>
   <div class="rc-row"><span>Løpende bokføring</span><i></i><span>inkl.</span></div>
   <div class="rc-cut"></div>
@@ -115,7 +117,6 @@ An itemised price, once a deck. It prints up from the slide's bottom edge; let i
 | Text on a picture, or a box of text on a photo | Move the words beside it |
 | A button or «Les mer» | A sentence saying the next step |
 | A logo and footer on a slide that is one sentence | `data-logo="off" data-foot="off"` |
-| A drawing touching its words | Make the drawing's box smaller |
 | A smaller font so it fits | Fewer words |
 | A dark or tinted slide for contrast | An open slide, a photo, or a warm card on Paper |
 | A timing, `data-in` or an animation | Reorder the blocks: order is the choreography |

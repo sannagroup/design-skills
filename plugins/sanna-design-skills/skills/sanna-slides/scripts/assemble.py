@@ -6,14 +6,14 @@
   python3 scripts/assemble.py --sync deck.html                               embed art named by slides you edited by hand
 
 A slides file holds <section class="slide s-…"> blocks and their <style>, nothing else. Any data-art="name" in it pulls that
-picture from assets/art/ or assets/drawings/ into the deck; data-art="my.png" takes your own drawing, next to the slides file.
+picture from assets/art/ into the deck; data-art="my.jpg" takes your own picture, next to the slides file.
 Geist is embedded, so the deck renders the same offline.
 """
 import base64, pathlib, re, sys
 
 SKILL = pathlib.Path(__file__).resolve().parent.parent
 KIT, FONTS = SKILL / "assets" / "kit.html", SKILL / "assets" / "fonts"
-ART, DRAWINGS = SKILL / "assets" / "art", SKILL / "assets" / "drawings"
+ART = SKILL / "assets" / "art"
 PLACEHOLDER = "  <!-- slides go here -->\n"
 HTML_TAG = '<html lang="nb">   <!-- "en" for an English deck -->'
 TITLE_TAG = "<title>Sanna – Deck title</title>"
@@ -40,6 +40,9 @@ def font_block():
             data = base64.b64encode((FONTS / f"{stem}-{subset}.woff2").read_bytes()).decode()
             css.append(f"@font-face {{ font-family: '{family}'; font-style: normal; font-weight: {weight}; font-display: swap;\n"
                        f"  src: url(data:font/woff2;base64,{data}) format('woff2');\n  unicode-range: {RANGES[subset]}; }}")
+    data = base64.b64encode((FONTS / "GeistSerif-Square.woff2").read_bytes()).decode()
+    css.append("@font-face { font-family: 'Geist Serif'; font-style: normal; font-weight: 400; font-display: swap;\n"
+               f"  src: url(data:font/woff2;base64,{data}) format('woff2'); }}")
     return "<style>\n" + "\n".join(css) + "\n</style>\n"
 
 
@@ -49,10 +52,10 @@ def art_file(name, base):
         if not f.exists():
             die(f"There is no picture file {f}.")
         return f
-    for f in (ART / f"{name}.webp", DRAWINGS / f"{name}.png"):
-        if f.exists():
-            return f
-    die(f"There is no art called «{name}». See references/assets.md.")
+    f = ART / f"{name}.webp"
+    if f.exists():
+        return f
+    die(f"There is no art called «{name}». The art is: {', '.join(sorted(p.stem for p in ART.glob('*.webp')))}. See references/assets.md.")
 
 
 def art_used(html, base):
@@ -60,7 +63,7 @@ def art_used(html, base):
     used = {n: art_file(n, base) for n in re.findall(r'data-art="([^"]+)"', html)}
     for tag in re.findall(r'<figure\b[^>]*class="tcard[^"]*"[^>]*>', html):
         m = re.search(r'data-frame="(\w+)"', tag)
-        name = f"frame-{m.group(1) if m else 'sand'}"
+        name = f"frame-{m.group(1) if m else '0'}"
         used[name] = art_file(name, base)
     return used
 
@@ -69,7 +72,7 @@ def embed(html, used):
     lines = []
     for name, f in used.items():
         if f'SANNA_ART["{name}"]=' not in html:
-            mime = "image/webp" if f.suffix == ".webp" else "image/png"
+            mime = {".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}.get(f.suffix.lower(), "image/webp")
             lines.append(f'SANNA_ART["{name}"]="data:{mime};base64,{base64.b64encode(f.read_bytes()).decode()}";')
     return html.replace(ART_MARK, "\n".join(lines + [ART_MARK]))
 

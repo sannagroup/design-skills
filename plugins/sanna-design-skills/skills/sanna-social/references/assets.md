@@ -1,41 +1,28 @@
 # Pictures
 
-Art and drawings live in this skill and go into the post file when a post names them. Photos and logos load from www.sanna.no. Art looks best large and full bleed. Keep faces clear of cards.
+The art lives in this skill and goes into the post file when a post names it. Photos and logos load from www.sanna.no. Keep faces clear of cards.
 
 ## Art
 
-The same hill and meadow as sanna.no. One file pixel is one dot.
+sanna.no's illustrations since 25 November 2026: green rolling hills with pale and ochre peaks behind, at full resolution, the same files the site crops per slot. A picture covers its box: `data-pos` picks the part (`50% 70%` keeps the grass, `50% 20%` the peaks and sky), `data-zoom="1.4"` crops tighter. Never dotted, never one colour.
 
-| Name | Dots | What it is | Good for |
+| Name | Size | What it is | Good for |
 |---|---|---|---|
-| `split-desk` | 400 × 450 | The hillside with the desk in the middle | The desk as a subject. It's a summer hill: leave it out of posts about Christmas or snow |
-| `split-hill` | 400 × 450 | The hill and desk, low, under a big sunset sky | A calm picture |
-| `desk` | 660 × 380 | The desk among rocks and flowers | A wide picture |
-| `hill` | 800 × 365 | The hill and desk under an open sky | The horizon: `data-dot="3" data-pos="60% 100%" data-edge="top"` centres the desk. A walk across a carousel: `data-dot="7" data-span="3" data-pos="15% 90%"` ends at the desk |
-| `horizon` | 660 × 331 | The closer view in an oval, dissolving into Paper | With `data-whole`, on Paper, in a lot of room |
-| `panel-1`, `panel-2`, `panel-3` | 500 × 494 | A tree, a slope, a meadow | A big picture |
-| `meadow-1` … `meadow-6` | 480 × 360 | Meadow and slopes in full colour (`meadow-3` and `meadow-5` hold a small desk) | Behind a white card |
-| `mono-sand`, `mono-green`, `mono-peach` | 480 × 360 | One Sanna colour each, quiet | When a picture should step back |
-| `qs-engevik`, `qs-schirmer`, `qs-mats`, `qs-karen`, `qs-peder`, `qs-kjetil`, `qs-mathias` | 240 × 300 | The quoted customers in sepia | A quote, only with that customer's own words |
+| `panel-peach`, `panel-green`, `panel-sand`, `panel-tree`, `panel-meadow`, `panel-woods` | 1120 × 1107 | Hills under a big sky, each a different crop | Behind a white card, a logo chip or a receipt; a square or tall plane |
+| `inset-0`, `inset-1`, `inset-2`, `inset-3` | 1280 × 960 | Pale peaks over green and ochre hills | A wide plane under or over a block |
+| `pillars-0`, `pillars-1`, `pillars-2` | 1280 × 960 | The same land, greener, more sky | A wide plane; cells of a logo grid |
+| `frame-0`, `frame-1`, `frame-2`, `frame-3` | 880 × 1280 | Upright crops: a green valley, peaks behind | A tall column beside the words; behind a team card (`.tcard`) |
+| `row-ask`, `row-unsure` | 1400 × 784 | Wide meadow with blue flowers in front | A wide strip; a carousel walk (`data-span`) |
+| `horizon` | 2552 × 1428 | The computer on a grassy hill, dissolving into the Paper | A closing picture on Paper, whole (`data-pos="50% 50%"`), with room around it |
+| `qs-engevik`, `qs-schirmer`, `qs-mats`, `qs-karen`, `qs-peder`, `qs-kjetil`, `qs-mathias` | 960 × 1200 | The quoted customers in smooth sepia, face centred | A quote, only with that customer's own words |
 
-Tested through phone resampling and JPEG and H.264 recompression: 4 px keeps its dots at phone size and compresses best, 3 px stays calm behind a card, and a full-width portrait needs 5. Don't re-dither art to coarsen it: crop instead.
-
-## Drawings
-
-Dotted objects, cut to their ink. Give each a box of its dots × 3, 4 or 5. No fit? Draw one (`references/drawing.md`).
-
-| Name | Dots | What it shows |
-|---|---|---|
-| `uke` | 235 × 144 | Five days in a row: four heavy blocks, the fifth flat with an orange sun. The four-day week. It shows the free day last, so check that with the facts, which name no day |
-| `desk-dots` | 196 × 142 | The empty desk and its chair. What a `.receipt` prints, at 392 × 284 |
-| `receipts` | 183 × 116 | A stack of receipts with an orange stamp |
-| `tray` | 217 × 155 | A letter tray with one orange tab |
-| `calendar` | 179 × 94 | A desk calendar, with an orange dot on the last day. Flat: it needs 5 px a dot |
-| `layers` | 162 × 202 | Four plates over each other, with an orange dot on top |
+Art is about 1100–1300 px across: it fills a 1080 post at its natural sharpness, and a carousel walk across four frames softens it. Prefer three frames, or a new photo per frame.
 
 ## Photos
 
-`https://www.sanna.no/opco/foto/{file}.webp`, 2400 × 1600. Look before you use one: keep faces clear of the crop, and avoid readable screens. `crossorigin="anonymous"` on every `<img>`, so the downloads can read it.
+The whole shoot, full size, is on Frame.io (https://next.frame.io/share/692403b2-5509-4e75-9552-b0f235c71390/1d967042-1e36-4f04-bce5-41b9450c2ccc) and Google Drive (https://drive.google.com/drive/folders/16S8Adx7aZzWxNMHAucMIjFNHX5Z45y0k), named `DSC0xxxx.jpg`. Pick from there when the web copies below don't have the moment: download the original, and put it in with `assemble.py --edit post.html --photo <name>=DSC0xxxx.jpg`. If you can't reach either, ask the person to send a photo. Not sure who to show? Ask the person to pick a human.
+
+Web copies: `https://www.sanna.no/opco/foto/{file}.webp`, 2400 × 1600. Look before you use one: keep faces clear of the crop, and avoid readable screens. `crossorigin="anonymous"` on every `<img>`, so the downloads can read it.
 
 | File | Shot |
 |---|---|
@@ -45,6 +32,7 @@ Dotted objects, cut to their ink. Give each a box of its dots × 3, 4 or 5. No f
 | `dsc05494` | Two colleagues by a window |
 | `dsc04146` | Meeting in the wood-panelled room |
 | `dsc04291` | An accountant smiling at the desk, flowers in front |
+| `dsc05736` | On sanna.no since November: look before you use it |
 | `dsc04234`, `dsc04247`, `dsc04389`, `dsc04381` | Headset; laptop in an armchair; on the phone; on the sofa |
 | `dsc03988`, `dsc04080`, `dsc03595`, `dsc03562`, `dsc03621`, `dsc03520`, `dsc03847`, `dsc03967` | Portraits around the office. The people's names aren't listed: ask before naming anyone |
 | `dscf3314` | A desk from above |
@@ -63,6 +51,7 @@ Dotted objects, cut to their ink. Give each a box of its dots × 3, 4 or 5. No f
 | Andrea, Hallvard | Teknologi |
 | Konstantin | Teknologi og design |
 | Aurora | Forretningsutvikling |
+| Patricia | Regnskap, Sverige (sanna.co/se) |
 
 Never put a real photo under an invented name: the example accountant (Ingrid Hansen) gets initials or no picture.
 

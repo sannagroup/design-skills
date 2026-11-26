@@ -4,8 +4,8 @@ Skills that make Claude produce on-brand Sanna work without anyone from design i
 
 | Skill | What you get |
 |---|---|
-| **sanna-slides** | Decks, single slides, event and TV screens. One HTML file you present in the browser, with a «Last ned PDF» button. |
-| **sanna-social** | Social posts: LinkedIn by default, or Instagram, stories and other platforms when asked. Stills by default, or animated when asked. One page with ten options in ten directions on one canvas and download buttons, plus the captions and alt text. |
+| **sanna-slides** | Decks, single slides, event and TV screens in sanna.no's look (Geist Serif titles, the green hills, lit cards, a strict grid). One HTML file you present in the browser, with a «Last ned PDF» button. |
+| **sanna-social** | Social posts: LinkedIn by default, or Instagram, stories and other platforms when asked. Stills by default, or animated when asked. One page with ten options in ten truly different directions and download buttons, plus the captions and alt text. In sanna.no's look: Geist Serif titles, the green hills, the lit product card. |
 | **sanna-docs** | A4 documents: agreements, proposals, letters, reports. HTML that prints to a perfect PDF. |
 | **sanna-email** | Transactional emails in the Horizon house style (React Email, Resend). |
 | **sanna-interface** | App screens and internal tools in Sanna's UI style (React, shadcn/ui). Also a workspace skill in Lovable. |

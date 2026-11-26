@@ -30,7 +30,7 @@ window.sannaCheck = function () {
     if (+cs.fontWeight > 500) say("w" + who, "type: " + who + " is weight " + cs.fontWeight + " (400 and 500 only)");
     if (cs.fontStyle !== "normal") say("i" + who, "type: " + who + " is italic");
     if (cs.textTransform === "uppercase") say("u" + who, "type: " + who + " is set in capitals");
-    if (!/^Geist( Mono)?$/.test(fam)) say("f" + who, "type: " + who + " is in " + fam);
+    if (!/^Geist( Mono| Serif)?$/.test(fam)) say("f" + who, "type: " + who + " is in " + fam);
     if (fam === "Geist Mono" && !el.closest(".receipt")) say("m" + who, "type: " + who + " is in Geist Mono, which belongs to the receipt");
     if (size < FLOOR - .5 && !el.closest(".logo")) say("s" + who, "type: " + who + " is " + Math.round(size) + " px; under " + FLOOR + " nobody reads it on a phone. Cut words, never shrink");
     const rgb = cs.color.match(/\d+/g) || [], grey = +rgb[0] === 156 && +rgb[1] === 143;
@@ -57,7 +57,7 @@ window.sannaCheck = function () {
     const drawn = p.dataset.kind === "drawing", ink = drawn && p.querySelector(":scope > canvas"), z = box((ink || p).getBoundingClientRect()), need = drawn ? 56 : 32, own = p.closest(OWN);
     const vis = { l: Math.max(z.l, 0), t: Math.max(z.t, 0), r: Math.min(z.r, W), b: Math.min(z.b, H) };
     for (const { el, b } of lines) {
-      if (el.closest(".app, .tc-card, .quote-card, .cells, .receipt, .logo, .mark, .big-logo") || p.contains(el) || (own && own.contains(el))) continue;
+      if (el.closest(".app, .tc-card, .quote-card, .duo, .cells, .receipt, .logo, .mark, .big-logo") || p.contains(el) || (own && own.contains(el))) continue;
       const who = name(el.closest("h1, h2, h3, p, blockquote") || el);
       if (overlap(b, vis)) { say("pic" + who, "picture: " + who + " sits on a picture: give the picture and the words each their own space"); continue; }
       const gap = Math.max(vis.l - b.r, b.l - vis.r, vis.t - b.b, b.t - vis.b, 0);
@@ -90,15 +90,11 @@ window.sannaCheck = function () {
   for (const el of els) {
     if (el.closest(".art")) continue;
     const cs = getComputedStyle(el), own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
-    let o = (own && isOrange(cs.color)) || isOrange(cs.backgroundColor, .1);
+    let o = (own && isOrange(cs.color)) || isOrange(cs.backgroundColor, .1) || el.matches(".ui-box.flag, .ui-icon.o, .bars i.now");
     if (!o && !(el instanceof SVGElement)) { const ps = getComputedStyle(el, "::before"); if (ps.content !== "none" && isOrange(ps.backgroundColor, .1)) o = true; }
     if (o) hits.add(el.closest(".lit, .w.lit") ? el.closest("h1, h2, h3, p") || el : el.closest(".pill, .ui-box, .eyebrow") || el);
   }
-  for (const p of post.querySelectorAll('.art[data-kind="drawing"]')) { const cv = p.querySelector("canvas"); if (!cv || !cv.width) continue;
-    const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data; for (let j = 0; j < d.length; j += 4) if (d[j + 3] > 120 && d[j] > 200 && d[j + 1] < 125 && d[j + 2] < 70) { hits.add(p); break; } }
   if (hits.size > 1) say("orange", "orange: " + hits.size + " things, at most one: " + [...hits].map(name).join(" · "));
-  const hot = ["split-desk", "split-hill", "desk", "hill", "horizon"];
-  if (hits.size && [...post.querySelectorAll(".art")].some(a => hot.includes(a.dataset.art) && !a.closest(".inset"))) hint("hot", "the desk in the art is already orange on a phone: look at the phone picture, and take the lit words away if the two compete");
 
   for (const r of post.querySelectorAll(".receipt")) if (!r.matches(".push") && box(r.getBoundingClientRect()).b < H) hint("receipt", "the receipt ends inside the post: it prints from the bottom edge, so let it run off");
 
@@ -107,7 +103,7 @@ window.sannaCheck = function () {
   // the logo on a picture needs a calm place that's clearly light or dark
   { const m = post.querySelector(":scope > .logo"), u = m && m.dataset.under; if (u) { const [mean, spread] = u.split(" ").map(Number); if (spread > .17 || (mean > .38 && mean < .56)) hint("logoread", "the logo sits on a " + (spread > .17 ? "busy" : "mid-tone") + " part of the picture (brightness " + mean + ", spread " + spread + "): crop so a calm area is under it, or set it on the Paper"); } }
   // composition follows the canvas: tall and square posts stack, only a wide one goes side by side
-  if (fmt !== "landscape") for (const p of pictures) { if (p.closest(".tiles, .cells, .tile, .inset, .app")) continue; const z = box(p.getBoundingClientRect()); if (z.b - z.t > H * .55 && z.r - z.l < W * .8) { if (lines.some(l => !l.el.closest(".logo, .mark") && overlap({ l: 0, r: W, t: z.t, b: z.b }, l.b) && (l.b.r <= z.l || l.b.l >= z.r))) hint("side", "words beside a picture on a tall post: tall posts stack, and only a wide post goes side by side"); } }
+  if (fmt !== "landscape") for (const p of pictures) { if (p.closest(".tiles, .cells, .tile, .inset, .app")) continue; const z = box(p.getBoundingClientRect()); if (z.b - z.t > H * .55 && z.r - z.l < W * .8) { if (lines.some(l => !l.el.closest(".logo, .mark") && overlap({ l: 0, r: W, t: z.t, b: z.b }, l.b) && (l.b.r <= z.l || l.b.l >= z.r))) hint("side", "words beside a picture on a tall post: that is a horizontal layout. Stack them, unless the person asked for side by side"); } }
   // pacing: words too close to a logo in the same stack, one edge for everything
   for (const m of post.querySelectorAll(".mark")) { const g = box(m.getBoundingClientRect()); for (const { el, b } of lines) if (!el.closest(".mark, .lockup, .app, .tc-card") && b.l < g.r + 400 && b.t >= g.b && b.t - g.b < 40) { hint("markgap", "the logo is " + Math.round(b.t - g.b) + " px from " + name(el) + ": give it room, 56 or more"); break; } }
   { const M = Z[0]; for (const el of post.querySelectorAll(".pic, .art.round, .tiles, .cells, .inset, .tile")) { if (el.closest(".tile, .tiles, .cells") && !el.matches(".tiles, .cells, .tile")) continue; const r = box(el.getBoundingClientRect()); const edge = v => Math.abs(v) < 2 || Math.abs(v - M) < 2; if (!edge(r.l) && r.l > 0 && r.r < W && !edge(W - r.r)) hint("edge" + name(el), name(el) + " starts at x " + Math.round(r.l) + " and sits on no edge: pictures bleed, or respect the " + M + " px frame"); } }
@@ -116,14 +112,14 @@ window.sannaCheck = function () {
   // nothing shrinks to make room: a card has to read at its natural size, and a surface hugs what it holds
   for (const a of post.querySelectorAll(".app")) { const c = box(a.getBoundingClientRect()); if (c.r - c.l < W * .5) hint("small" + name(a), "the card is " + Math.round((c.r - c.l) / W * 100) + " % of the post's width: nothing shrinks to make room. Show fewer things, larger"); }
   if (fmt !== "story") for (const s of post.querySelectorAll(".band, .strip")) { const o = box(s.getBoundingClientRect()), kids = [...s.children].map(k => box(k.getBoundingClientRect())); if (kids.length) { const top = Math.min(...kids.map(k => k.t)) - o.t, bot = o.b - Math.max(...kids.map(k => k.b)); if (Math.abs(top - bot) > 24 || top > 80) hint("hug" + name(s), "the band has " + Math.round(top) + " px over and " + Math.round(bot) + " px under its words: a surface hugs what it holds, evenly"); } }
-  for (const m of post.querySelectorAll(".mark:not(.logo)")) { const g = box(m.getBoundingClientRect()); for (const { el, b } of lines) if (!el.closest(".mark, .lockup") && b.t < g.b && b.b > g.t) { hint("beside", "the logo sits beside " + name(el) + ": put it above or below the words, on the same edge"); break; } }
+  for (const m of post.querySelectorAll(".mark:not(.logo)")) { const g = box(m.getBoundingClientRect()); for (const { el, b } of lines) if (!el.closest(".mark, .lockup, .duo") && b.t < g.b && b.b > g.t) { hint("beside", "the logo sits beside " + name(el) + ": put it above or below the words, on the same edge"); break; } }
 
   // a post is a picture: nothing to click; colour is flat; only the kit casts shadows
   if (post.querySelector("button, a[href]")) say("click", "clickable: a button or link on a post. Say the next step in words");
   for (const el of els) {
     if (el instanceof SVGElement) continue;
     const cs = getComputedStyle(el);
-    if (/gradient/.test(cs.backgroundImage)) say("grad" + name(el), "gradient: " + name(el) + ": colour is flat");
+    if (/gradient/.test(cs.backgroundImage) && !el.closest(".app, .pill, .chip, .bubble, .logo-chip, .duo, .tc-card, .ui-box, .ui-icon, .bars")) say("grad" + name(el), "gradient: " + name(el) + ": colour is flat (only the kit's lit cards carry a light)");
     if (cs.textShadow !== "none" || /drop-shadow/.test(cs.filter)) say("shadow" + name(el), "shadow: " + name(el));
   }
 
@@ -141,5 +137,17 @@ window.sannaCheck = function () {
   const on = norm(post.innerText), lw = norm(label).filter(w => w.length >= 4 || /\d/.test(w)), miss = lw.filter(w => !on.some(o => o === w || (o.length >= 4 && !/\d/.test(w) && (w.startsWith(o) || o.startsWith(w)))));
   if (miss.length * 2 > lw.length || miss.some(w => /\d/.test(w))) hint("aria", "the aria-label doesn't match the post (" + miss.slice(0, 4).join(", ") + "): update it");
 
+  // proportions: a block on top or below takes 28–42 % of a tall post; a picture beside a column is at least 55 % of the width
+  if (fmt !== "landscape" && fmt !== "story") for (const b of post.querySelectorAll(":scope > .band, :scope > .strip")) {
+    const r = b.getBoundingClientRect().height / H;
+    if (r < .24) hint("prop-thin", "proportion: the Paper block is " + Math.round(r * 100) + " % of the post: a sliver. Give it about a third (28–42 %), or crop the picture");
+    else if (r > .48) hint("prop-fat", "proportion: the Paper block is " + Math.round(r * 100) + " % of the post: the picture loses. Cut words or let the picture take two thirds");
+  }
+  for (const c of post.querySelectorAll(":scope > .inset .app, :scope > .inset .logo-chip, :scope > .inset .duo, :scope > .inset .tc-card")) {
+    const i = c.closest(".inset"), ib = i.getBoundingClientRect(), cb = c.getBoundingClientRect(), share = cb.width / ib.width;
+    if (c.matches(".app, .tc-card") && share < .6 && ib.height > H * .4) hint("prop-card", "proportion: the card is " + Math.round(share * 100) + " % of its picture's width: it looks lost. 65–80 %");
+    const mid = (cb.top + cb.bottom) / 2, opt = ib.top + ib.height * .47;
+    if (Math.abs(mid - opt) > ib.height * .14 && !i.matches("[data-run]") && !c.closest(".receipt")) hint("prop-centre", "proportion: the " + (c.className.split(" ")[0]) + " sits off its picture's optical centre (a little above the middle)");
+  }
   return { out, tips, orange: hits.size, words };
 };

@@ -1,37 +1,26 @@
 # Pictures
 
-Art and drawings live in this skill and go into the deck when a slide names them. Photos and logos load from www.sanna.no. Keep faces clear of cards.
+The art lives in this skill and goes into the deck when a slide names it. Photos and logos load from www.sanna.no.
 
 ## Art
 
-The same hill and meadow as sanna.no. `<div class="art" data-art="name" style="…">`. Size is in dots; a dot is about 3 px.
+sanna.no's illustrations since 25 November 2026: green rolling hills with pale and ochre peaks behind, at full resolution, the same files the site crops per slot. A picture covers its box: `data-pos` picks the part (`50% 70%` keeps the grass, `50% 20%` the peaks and sky), `data-zoom="1.4"` crops tighter. Never dotted, never one colour.
 
-| Name | Dots | What it is | Good for |
+| Name | Size | What it is | Good for |
 |---|---|---|---|
-| `split-desk` | 400 × 450 | The whole hillside with the desk in the middle | The right half of an opening or closing: `data-pos="50% 100%"` |
-| `split-hill` | 400 × 450 | The hill and desk, low, under a big sunset sky | The same |
-| `desk` | 660 × 380 | The desk among rocks and flowers, landscape | The whole width, or a wide tile |
-| `panel-1`, `panel-2`, `panel-3` | 500 × 494 | Tall crops of a tree, a slope, a meadow | A tall picture |
-| `hill` | 800 × 365 | The hill and desk under a big open sky thinning to Paper | The whole width under the words: `data-pos="50% 100%" data-edge="top"` |
-| `horizon` | 660 × 331 | The closer view in an oval, dissolving into Paper | With `data-whole`, on Paper, in a lot of room |
-| `meadow-1` … `meadow-6` | 480 × 360 | Crops of the meadow and slopes, in full colour (`meadow-3`: a small desk among flowers) | Behind a white card |
-| `mono-sand`, `mono-green`, `mono-peach` | 480 × 360 | One Sanna colour each, quiet | When a picture should step back |
-| `qs-engevik`, `qs-schirmer`, `qs-mats`, `qs-karen`, `qs-peder`, `qs-kjetil`, `qs-mathias` | 240 × 300 | The quoted customers in sepia | A quote, about `data-pos="50% 30%"` |
+| `panel-peach`, `panel-green`, `panel-sand`, `panel-tree`, `panel-meadow`, `panel-woods` | 1120 × 1107 | Hills under a big sky, each a different crop | Behind a white card in a tile or inset |
+| `inset-0`, `inset-1`, `inset-2`, `inset-3` | 1280 × 960 | Pale peaks over green and ochre hills | A wide plane under or over a block |
+| `pillars-0`, `pillars-1`, `pillars-2` | 1280 × 960 | The same land, greener, more sky | A wide plane; cells of a logo grid |
+| `frame-0`, `frame-1`, `frame-2`, `frame-3` | 880 × 1280 | Upright crops: a green valley, peaks behind | The right half of an opening or closing slide; behind a team card (`.tcard`, `data-frame="0"`…) |
+| `row-ask`, `row-unsure` | 1400 × 784 | Wide meadow with blue flowers in front | A wide strip across a slide |
+| `horizon` | 2552 × 1428 | The computer on a grassy hill, dissolving into the Paper | A picture inside a slide, whole (`data-whole`), with room around it. Not for the opening or closing: those are a split |
+| `qs-engevik`, `qs-schirmer`, `qs-mats`, `qs-karen`, `qs-peder`, `qs-kjetil`, `qs-mathias` | 960 × 1200 | The quoted customers in smooth sepia, face centred | A quote, only with that customer's own words |
 
-## Drawings
-
-Dotted objects on a clear ground, cut to their ink. Give each a box of its dots × 3 or × 4; it fits inside, whole. No fit? Draw one (`references/drawing.md`).
-
-| Name | Dots | What it shows |
-|---|---|---|
-| `desk-dots` | 196 × 142 | The empty desk with a laptop, and its chair |
-| `receipts` | 183 × 116 | A stack of receipts; the orange stamp is the slide's orange |
-| `tray` | 217 × 155 | A letter tray with three shelves; one orange tab |
-| `calendar` | 179 × 94 | A desk calendar with its days pressed down; the last one has an orange dot |
-| `layers` | 162 × 202 | Four plates over each other; an orange dot on the top one. Label each at its height, about 40 dots apart |
-| `receipt-desk` | 196 × 120 | The desk in sparse ink, for a `.receipt` |
+Art is about 1100–1300 px across: an inset or half a slide shows it sharp; a full 1920 slide softens it, so give a full-bleed picture to a photo.
 
 ## Photos
+
+The whole shoot, full size, is on Frame.io (https://next.frame.io/share/692403b2-5509-4e75-9552-b0f235c71390/1d967042-1e36-4f04-bce5-41b9450c2ccc) and Google Drive (https://drive.google.com/drive/folders/16S8Adx7aZzWxNMHAucMIjFNHX5Z45y0k), named `DSC0xxxx.jpg`; the web copies below are the same pictures. Not sure who to show? Ask the person to pick a human.
 
 `https://www.sanna.no/opco/foto/{file}.webp`, 2400 × 1600:
 

@@ -27,7 +27,7 @@ window.sannaCheck = function (i) {
     if (+cs.fontWeight > 500) say("w" + who, "type: " + who + " is weight " + cs.fontWeight + " (400 and 500 only)");
     if (cs.fontStyle !== "normal") say("i" + who, "type: " + who + " is italic");
     if (cs.textTransform === "uppercase") say("u" + who, "type: " + who + " is set in capitals");
-    if (!/^Geist( Mono)?$/.test(fam)) say("f" + who, "type: " + who + " is in " + fam);
+    if (!/^Geist( Mono| Serif)?$/.test(fam)) say("f" + who, "type: " + who + " is in " + fam);
     if (fam === "Geist Mono" && !el.closest(".receipt")) say("m" + who, "type: " + who + " is in Geist Mono, which belongs to the receipt");
     if (size < (el.closest(".app, .tile, .receipt") ? 19.5 : 17.5)) say("s" + who, "type: " + who + " is " + Math.round(size) + " px (20 in a card, 18 elsewhere)");
     const words = el.textContent;
@@ -86,7 +86,7 @@ window.sannaCheck = function (i) {
   for (const el of els) {
     if (el.closest(".art")) continue;
     const cs = getComputedStyle(el), own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
-    let o = (own && isOrange(cs.color)) || isOrange(cs.backgroundColor, .1);
+    let o = (own && isOrange(cs.color)) || isOrange(cs.backgroundColor, .1) || el.matches(".ui-box.flag, .ui-icon.o, .mark, .chart > i.now");
     if (!o && !(el instanceof SVGElement)) { const ps = getComputedStyle(el, "::before"); if (ps.content !== "none" && isOrange(ps.backgroundColor, .1)) o = true; }
     if (o) hits.add(el.closest(".lit, .w.lit") ? el.closest("h1, h2, h3, p") || el : el.closest(".pill, .ui-box") || el);
   }
@@ -99,8 +99,21 @@ window.sannaCheck = function (i) {
   for (const el of els) {
     if (el instanceof SVGElement) continue;
     const cs = getComputedStyle(el);
-    if (/gradient/.test(cs.backgroundImage)) say("grad" + name(el), "gradient: " + name(el) + ": colour is flat");
+    if (/gradient/.test(cs.backgroundImage) && !el.closest(".app, .pill, .chip, .bubble, .tc-card, .ui-box, .ui-fig, .ui-icon, .chart")) say("grad" + name(el), "gradient: " + name(el) + ": colour is flat");
     if (cs.textShadow !== "none" || /drop-shadow/.test(cs.filter)) say("shadow" + name(el), "shadow: " + name(el));
+  }
+  // the grid: every block starts or ends on a grid line, or lines up with another block. Vertical lines: the frame (96, 984),
+  // the title line under the logo (192), the floor above the footer (912), the slide's edges; horizontal: the 12 columns and the middle.
+  {
+    const blocks = [...slide.children].filter(el => !el.matches("style, script, .logo, .foot-l, .foot-r") && el.getClientRects().length).map(el => ({ el, b: box(el.getBoundingClientRect()) }));
+    const near = (v, list) => list.some(x => Math.abs(v - x) <= 4);
+    const colL = [0, 960, ...Array.from({ length: 12 }, (_, n) => 96 + n * 146)], colR = [960, 1824, 1920, ...Array.from({ length: 12 }, (_, n) => 96 + n * 146 + 122)];
+    for (const { el, b } of blocks) {
+      const others = blocks.filter(o => o.el !== el).flatMap(o => [o.b.t, o.b.b, o.b.t - 8, o.b.b + 8]), rows = [0, 96, 192, 912, 984, 1080, ...others];
+      const centred = Math.abs((b.t + b.b) / 2 - 540) <= 8;
+      if (!near(b.t, rows) && !near(b.b, rows) && !centred) hint("gridy" + name(el), "grid: " + name(el) + " sits at y " + Math.round(b.t) + "–" + Math.round(b.b) + ": put its top on 96 or 192, its bottom on 912 or 984, or line it up with another block");
+      if (!near(b.l, colL) && !near(b.r, colR)) hint("gridx" + name(el), "grid: " + name(el) + " starts at x " + Math.round(b.l) + ", off the columns: start it on a column line (96 + n × 146) or at 960");
+    }
   }
   return { out, tips, orange: hits.size, example: slide.hasAttribute("data-example") };
 };
