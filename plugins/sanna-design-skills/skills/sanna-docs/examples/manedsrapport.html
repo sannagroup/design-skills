@@ -1,21 +1,20 @@
-<!-- @doc {"title": "Månedsrapport oktober 2026", "type": "Rapport", "example": true, "note": "Study of a numbers-led document: the cover states the month's status on a card, figures are explained in plain words, one chart on one scale, one action for the reader."} -->
+<!-- @doc {"title": "Månedsrapport oktober 2026", "type": "Rapport", "example": true, "note": "Study of a numbers-led document: the cover states the month's status in one sentence, figures are explained in plain words, one chart on one scale, one action for the reader."} -->
 <main class="doc" data-title="Månedsrapport oktober 2026" data-example>
 
-  <!-- 1 · Forside: svaret står på kortet -->
+  <!-- 1 · Forside: svaret som et utsagn, faktaene ved foten -->
   <section class="page cover" aria-label="Forside">
     <div class="pg-body">
       <p class="eyebrow">Rapport · 2. november 2026</p>
       <h1 class="d-title">Månedsrapport <span class="grey line">oktober 2026</span></h1>
-      <div class="media push" style="height: 660px; --pos: 60% 0%">
-        <img data-art="tree" alt="">
-        <div class="ui-card" style="left: 66px; right: 66px; bottom: 33px">
-          <div class="ui-bar"><span class="ui-name"><span class="ui-mark"></span>Fjord Kaffebar AS</span><span class="pill">1.–31. oktober</span></div>
-          <div class="ui-body">
-            <p class="h2">Oktober er nesten i boks <span class="grey line">dere har én ting å gjøre</span></p>
-            <div class="meter o mt2" data-of="129" data-on="128"></div>
-            <div class="spread mt05"><p class="small">128 av 129 bilag bokført</p><p class="small">Ingrid Hansen, regnskapsfører</p></div>
-          </div>
-        </div>
+      <div class="push">
+        <p class="statement w9">Oktober er nesten i boks. <span class="lit">Dere har én ting å gjøre.</span></p>
+        <div class="meter mt3 w9" data-of="129" data-on="128"></div>
+        <p class="small mt05">128 av 129 bilag bokført</p>
+      </div>
+      <div class="facts mt6">
+        <div class="fact"><p class="label">Til</p><p class="v">Fjord Kaffebar AS</p></div>
+        <div class="fact"><p class="label">Periode</p><p class="v">1.–31. oktober 2026</p></div>
+        <div class="fact"><p class="label">Regnskapsfører</p><p class="v">Ingrid Hansen</p></div>
       </div>
     </div>
   </section>
@@ -54,15 +53,11 @@
         <h2 class="h1">Salget måned for måned <span class="grey line">høyest i juli, roligere mot vinteren</span></h2>
       </header>
 
-      <div class="card nest">
-        <div class="panel">
-          <figure class="bars" data-values="452300 598400 371200 389600 427800 468100 532700 611300 664900 642500 558900 486200"
-            data-labels="nov|des|jan|feb|mar|apr|mai|jun|jul|aug|sep|okt" data-sub="2025||2026|||||||||" data-hi="12" data-div="1000" data-h="220"
-            data-label="Salg per måned fra november 2025 til oktober 2026, i tusen kroner. Høyest i juli med 664 900 kr, lavest i januar med 371 200 kr. Oktober: 486 200 kr.">
-            <figcaption class="small">Salg per måned i tusen kroner, eksklusive mva. Desember løftes av julesalget, januar er årets roligste måned.</figcaption>
-          </figure>
-        </div>
-      </div>
+        <figure class="bars" data-values="452300 598400 371200 389600 427800 468100 532700 611300 664900 642500 558900 486200"
+          data-labels="nov|des|jan|feb|mar|apr|mai|jun|jul|aug|sep|okt" data-sub="2025||2026|||||||||" data-hi="12" data-div="1000" data-h="220"
+          data-label="Salg per måned fra november 2025 til oktober 2026, i tusen kroner. Høyest i juli med 664 900 kr, lavest i januar med 371 200 kr. Oktober: 486 200 kr.">
+          <figcaption class="small">Salg per måned i tusen kroner, eksklusive mva. Desember løftes av julesalget, januar er årets roligste måned.</figcaption>
+        </figure>
 
       <section class="sec mt4">
         <h3 class="h2">Det vi har gjort</h3>

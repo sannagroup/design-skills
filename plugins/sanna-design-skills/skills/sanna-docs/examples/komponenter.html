@@ -1,105 +1,83 @@
-<!-- @doc {"title": "Komponenter i sanna-docs", "type": "Referanse", "example": true, "note": "The kit on the page: covers built from parts, the grid, the type scale and every component with its class name. Look here before you invent CSS."} -->
+<!-- @doc {"title": "Komponenter i sanna-docs", "type": "Referanse", "example": true, "note": "The kit on the page: three covers built from the same parts, the type scale, the rules and every component with its class name. Look here before you invent CSS."} -->
 <main class="doc" data-title="Komponenter i sanna-docs" data-example>
 
-  <!-- ═══ Forsider: fire måter å stable de samme delene på ═══ -->
-  <section class="page cover" aria-label="Forside: bare type">
+  <!-- ═══ Forsider: tre måter å stable de samme delene på ═══ -->
+  <section class="page cover" aria-label="Forside: tittel øverst, fakta nederst">
     <div class="pg-body">
       <p class="eyebrow">Referanse · .eyebrow</p>
-      <h1 class="d-title">Komponenter <span class="grey line">i sanna-docs</span></h1>
-      <p class="lead mt2 w9">Samme språk som nettsiden, på A4: papir og varmgrå kort, to-tone titler, luft, og én oransje ting per side.</p>
-      <div class="card facts push">
+      <h1 class="d-title mt2">Komponenter <span class="grey line">i sanna-docs</span></h1>
+      <p class="lead mt3 w9">Sanna på papir: papirtonen og skriftene fra nettsiden, satt som et dokument. Ingen bilder, ingen kort, bare type, luft og hårstreker.</p>
+      <div class="facts push">
         <div class="fact"><p class="label">Gjelder</p><p class="v">Avtaler, brev, rapporter, produktark og veiledninger</p></div>
         <div class="fact"><p class="label">Format</p><p class="v">A4, 210 × 297 mm</p></div>
-        <div class="fact"><p class="label">Versjon</p><p class="v">sanna-docs 3.0</p></div>
+        <div class="fact"><p class="label">Versjon</p><p class="v">sanna-docs 4.0</p></div>
       </div>
     </div>
   </section>
 
-  <section class="page cover" aria-label="Forside: åsen">
+  <section class="page cover" aria-label="Forside: tittel nederst">
     <div class="pg-body">
-      <p class="eyebrow">.horizon · bleed til sidens kanter, løser seg opp i papiret</p>
-      <h2 class="d-title">Regnskapet <span class="grey line">til <span class="lit">fastpris</span></span></h2>
-      <img class="horizon push" data-art="horizon" alt="">
-      <div class="facts mt2">
+      <div class="facts">
         <div class="fact"><p class="label">Til</p><p class="v">Fjordlys Rådgivning AS</p></div>
         <div class="fact"><p class="label">Fra</p><p class="v">Ingrid Hansen, Sanna</p></div>
         <div class="fact"><p class="label">Gyldig til</p><p class="v">4. desember 2026</p></div>
       </div>
-    </div>
-  </section>
-
-  <section class="page cover" aria-label="Forside: bilde og kort">
-    <div class="pg-body">
-      <div class="media" style="height: 638px; --pos: 50% 40%">
-        <img data-art="slope" alt="">
-        <div class="ui-card" style="left: 121px; right: 121px; top: 198px">
-          <div class="ui-bar"><span class="ui-name"><span class="ui-mark"></span>.ui-card på .media</span><span class="pill">Sanne fakta</span></div>
-          <div class="ui-body">
-            <p class="h2">Kortet bærer dokumentets fakta <span class="grey line">aldri et oppdiktet skjermbilde</span></p>
-            <div class="meter mt2" data-of="10" data-on="7"></div>
-          </div>
-        </div>
-      </div>
-      <p class="eyebrow push">.media + img[data-art] · bildet beskjæres, aldri skaleres</p>
-      <h2 class="d-title">Månedsrapport <span class="grey line">oktober 2026</span></h2>
-    </div>
-  </section>
-
-  <section class="page cover" data-surface="night" aria-label="Forside: Night med tall">
-    <div class="pg-body">
-      <p class="cv-num" aria-hidden="true">10</p>
       <div class="push">
-        <p class="eyebrow">data-surface="night" · .cv-num, et tall som betyr noe</p>
-        <h2 class="d-title">Oktober <span class="grey line">i tall</span></h2>
-      </div>
-      <div class="card facts mt4">
-        <div class="fact"><p class="label">Til</p><p class="v">Fjord Kaffebar AS</p></div>
-        <div class="fact"><p class="label">Fra</p><p class="v">Ingrid Hansen, Sanna</p></div>
-        <div class="fact"><p class="label">Periode</p><p class="v">1.–31. oktober 2026</p></div>
+        <p class="eyebrow o">Tilbud · .eyebrow.o teller som sidens oransje</p>
+        <h2 class="d-title mt2">Regnskapet <span class="grey line">til fastpris</span></h2>
+        <p class="lead mt3 w9">Tittelen kan stå nederst og faktaene øverst. .push sender en del og alt etter den til foten.</p>
       </div>
     </div>
   </section>
 
-  <!-- ═══ Rutenett og type ═══ -->
+  <section class="page cover" aria-label="Forside: et utsagn">
+    <div class="pg-body">
+      <p class="eyebrow">Månedsrapport · oktober 2026</p>
+      <h2 class="d-title mt2">Oktober <span class="grey line">i korte trekk</span></h2>
+      <p class="statement mt8 w9">En roligere måned, som ventet. Mva-meldingen er sendt, og dere har én ting å gjøre.</p>
+      <div class="figs push">
+        <div><p class="label">Salg</p><p class="n-l">468<span class="unit">tusen kr</span></p><p class="small">Eksklusive mva</p></div>
+        <div><p class="label">Bilag</p><p class="n-l">129</p><p class="small">128 bokført</p></div>
+        <div><p class="label">Å gjøre</p><p class="n-l">1</p><p class="small">Ett bilag mangler</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Type ═══ -->
   <section class="page" aria-label="Type">
     <div class="pg-body">
       <header class="pg-title">
-        <h2 class="h1">Type <span class="grey line">Geist, 400 og 500, setningsform</span></h2>
+        <h2 class="h1">Type <span class="grey line">Geist Serif for titler, Geist for resten</span></h2>
       </header>
-      <div class="split"><p class="small">.d-title 62/66</p><p class="d-title" style="font-size:44px;line-height:44px">Tittel <span class="grey">grå</span></p></div>
-      <div class="split mt2"><p class="small">.h1 34/38.5</p><p class="h1">Sidetittel <span class="grey">grå linje</span></p></div>
-      <div class="split mt2"><p class="small">.statement 25/33</p><p class="statement">Et utsagn med <span class="lit">ett tent ord</span></p></div>
-      <div class="split mt2"><p class="small">.h2 21/27.5</p><p class="h2">Seksjonstittel <span class="grey">grå linje</span></p></div>
+      <div class="split"><p class="small">.d-title 54/60.5, serif</p><p class="d-title" style="font-size:44px;line-height:49.5px">Tittel <span class="grey">grå</span></p></div>
+      <div class="split mt2"><p class="small">.h1 32/38.5, serif</p><p class="h1">Sidetittel <span class="grey">grå linje</span></p></div>
+      <div class="split mt2"><p class="small">.h2 22/27.5, serif</p><p class="h2">Seksjonstittel, part, sitat</p></div>
+      <div class="split mt2"><p class="small">.statement 24/33</p><p class="statement">Et utsagn med <span class="lit">ett tent ord</span></p></div>
       <div class="split mt2"><p class="small">.lead 17/27.5</p><p class="lead">Avsnittet under en tittel</p></div>
-      <div class="split mt2"><p class="small">.h3 15/22</p><p class="h3">Punkttittel, navn, korttittel</p></div>
+      <div class="split mt2"><p class="small">.h3 15/22</p><p class="h3">Punkttittel, navn, mellomtittel</p></div>
       <div class="split mt2"><p class="small">brødtekst 14/22</p><p>Lesetekst, omtrent 62 tegn per linje på målet, kolonne 4–12. Andre setning holder fargen Body.</p></div>
       <div class="split mt2"><p class="small">.label 12/16.5</p><p class="label">Etiketter over verdier</p></div>
-      <div class="split mt2"><p class="small">.small 12/16.5</p><p class="small">Noter, bildetekster, den andre linjen i en tabell. Fine, aldri Grey.</p></div>
+      <div class="split mt2"><p class="small">.small 12/16.5</p><p class="small">Noter, den andre linjen i en tabell. Fine, aldri Grey.</p></div>
       <div class="split mt2"><p class="small">.n-l 30/33</p><p class="n-l">9&nbsp;900<span class="unit">kr</span></p></div>
-      <div class="split mt2"><p class="small">.eyebrow</p><p class="eyebrow">Med kulen, blekk</p></div>
+      <div class="split mt2"><p class="small">.eyebrow</p><p class="eyebrow">Et lite kvadrat foran</p></div>
     </div>
   </section>
 
-  <!-- ═══ Overflater ═══ -->
-  <section class="page" aria-label="Overflater">
+  <!-- ═══ Linjer og flater ═══ -->
+  <section class="page" aria-label="Linjer">
     <div class="pg-body">
       <header class="pg-title">
-        <h2 class="h1">Overflater <span class="grey line">kort for det man slår opp, papir for det man leser</span></h2>
+        <h2 class="h1">Papir og linjer <span class="grey line">ingen kort, ingen bilder</span></h2>
+        <p class="lead">En hårstrek der leseren skanner rader. En blekkstrek der en gruppe begynner: en part, et nøkkeltall, et steg, en signatur.</p>
       </header>
-      <div class="cards" style="--n:2">
-        <div class="card"><p class="eyebrow">.cards &gt; .card</p><p class="h3">Varmgrått kort</p><p>16 i hjørner, 22 inn, 6 mellom kortene.</p></div>
-        <div class="card nest">
-          <div class="panel"><p class="h3">.card.nest &gt; .panel</p><p>Hvitt panel i kortet, 10 i hjørner. Teksten står 22 inn i begge.</p></div>
-        </div>
-      </div>
-      <div class="cards mt1" style="--cols: var(--w4) minmax(0, 1fr)">
-        <div class="card"><p class="h3">--cols</p><p class="small">Andre bredder: her 1–4 og 5–12, som priskortet på nettsiden.</p></div>
-        <div class="card"><p class="h3">Inkludert (.ticks)</p>
-          <ul class="ticks two mt1"><li>Bokføring</li><li>Mva-melding</li><li>Lønn og a-melding</li><li>Årsregnskap</li></ul></div>
+      <div class="cols" style="--n:3">
+        <div><p class="label">.cols &gt; div</p><p class="h3">Kolonner på papir</p><p class="small">Hver under en blekkstrek. --n setter antallet, 22 mellom.</p></div>
+        <div><p class="label">--cols</p><p class="h3">Andre bredder</p><p class="small">For eksempel var(--w4) minmax(0, 1fr).</p></div>
+        <div><p class="label">Inkludert</p><ul class="ticks mt05"><li>Bokføring</li><li>Mva-melding</li></ul></div>
       </div>
 
-      <section class="sec mt4">
-        <h3 class="h2">Nøkkeltall <span class="grey line">.figs, .figs.four</span></h3>
+      <section class="sec">
+        <h3 class="h2">Nøkkeltall</h3>
         <div class="figs">
           <div><p class="label">Fast pris</p><p class="n-l">9&nbsp;900<span class="unit">kr</span></p><p class="small">Per måned, eksklusive mva</p></div>
           <div><p class="label">Oppsigelse</p><p class="n-l">3<span class="unit">måneder</span></p><p class="small">Skriftlig, for begge parter</p></div>
@@ -107,45 +85,18 @@
         </div>
       </section>
 
-      <section class="sec mt4">
-        <h3 class="h2">Fakta <span class="grey line">.facts, på papir eller i et kort</span></h3>
+      <section class="sec">
+        <h3 class="h2">Fakta</h3>
         <div class="facts">
           <div class="fact"><p class="label">Eier</p><p class="v">Daglig leder</p></div>
-          <div class="fact"><p class="label">Sist oppdatert</p><p class="v">4. november 2026</p></div>
-          <div class="fact"><p class="label">Gjelder for</p><p class="v">Alle ansatte</p></div>
-        </div>
-      </section>
-    </div>
-  </section>
-
-  <!-- ═══ Rutenett og merker ═══ -->
-  <section class="page" aria-label="Rutenett og merker">
-    <div class="pg-body">
-      <header class="pg-title">
-        <h2 class="h1">Rutenett <span class="grey line">og de små merkene</span></h2>
-      </header>
-      <section class="sec">
-        <h3 class="h2">12 kolonner <span class="grey line">à 48, 6 mellom, 76 i marg</span></h3>
-        <div class="cards" style="--n:12">
-          <div class="card" style="padding:11px 0;text-align:center"><p class="small">1</p></div><div class="card" style="padding:11px 0;text-align:center"><p class="small">2</p></div><div class="card" style="padding:11px 0;text-align:center"><p class="small">3</p></div><div class="card" style="padding:11px 0;text-align:center"><p class="small">4</p></div><div class="card" style="padding:11px 0;text-align:center"><p class="small">5</p></div><div class="card" style="padding:11px 0;text-align:center"><p class="small">6</p></div><div class="card" style="padding:11px 0;text-align:center"><p class="small">7</p></div><div class="card" style="padding:11px 0;text-align:center"><p class="small">8</p></div><div class="card" style="padding:11px 0;text-align:center"><p class="small">9</p></div><div class="card" style="padding:11px 0;text-align:center"><p class="small">10</p></div><div class="card" style="padding:11px 0;text-align:center"><p class="small">11</p></div><div class="card" style="padding:11px 0;text-align:center"><p class="small">12</p></div>
-        </div>
-        <p class="small mt1">Linjene i bruk: kolonne 1, tittelen · kolonne 4, målet · kolonne 7, halvdelene · kolonne 10, beløp.</p>
-      </section>
-
-      <section class="sec mt4">
-        <h3 class="h2">Merker <span class="grey line">.pill, .seg, .meter</span></h3>
-        <p><span class="pill">Levert</span> &nbsp; <span class="pill q">Venter</span> &nbsp; <span class="pill">Klar</span></p>
-        <div class="w9 mt2">
-          <div class="seg" data-of="6" data-on="4"></div>
-          <div class="meter mt2" data-of="129" data-on="128"></div>
-          <p class="small mt1">.seg teller trinn. .meter viser det sanne forholdet. .meter.o merker det som gjenstår i oransje, og det teller.</p>
+          <div class="fact"><p class="label">Sist oppdatert</p><p class="v">4. november 2026<span class="small">.v .small for en merknad</span></p></div>
         </div>
       </section>
 
       <div class="callout mt4">
-        <p class="eyebrow o">.callout.eyebrow.o</p>
+        <p class="eyebrow o">.callout med .eyebrow.o</p>
         <p class="h3">Én per dokument</p>
-        <p class="mt05">Et kort med kulen foran. .eyebrow.o gjør kulen oransje, og det teller som sidens oransje. Det gjør .pill.o også.</p>
+        <p class="mt05">En notis mellom en blekkstrek og en hårstrek. .eyebrow.o gjør kvadratet oransje, og det teller som sidens oransje. Det gjør .pill.o også.</p>
       </div>
     </div>
   </section>
@@ -156,10 +107,14 @@
       <header class="pg-title">
         <h2 class="h1">Punkter <span class="grey line">tittelen i kolonne 1–3, teksten på målet</span></h2>
       </header>
-      <section class="clause" id="kA">
+      <div class="cols">
+        <div class="party"><p class="label">Kunden</p><p class="h2">Fjordlys Rådgivning AS</p><dl class="kv"><dt>Org.nr.</dt><dd>912&nbsp;345&nbsp;678</dd><dt>Kontakt</dt><dd>Kari Lunde, daglig leder</dd></dl></div>
+        <div class="party"><p class="label">Regnskapsfører</p><p class="h2">Sanna Regnskap AS</p><dl class="kv"><dt>Org.nr.</dt><dd>935&nbsp;989&nbsp;493</dd><dt>Kontakt</dt><dd>Ingrid Hansen</dd></dl></div>
+      </div>
+      <section class="clause mt4" id="kA">
         <h3 class="cl-h"><span class="cl-n"></span>Oppdraget</h3>
         <ol class="cl-items">
-          <li id="kA-1"><span class="cl-n"></span><div><p>Motoren fyller inn hvert nummer. Skriv aldri et tall for hånd.</p></div></li>
+          <li id="kA-1"><span class="cl-n"></span><div><p>Motoren fyller inn hvert nummer. Skriv aldri et tall for hånd. Punktnummeret står i serif.</p></div></li>
           <li id="kA-2"><span class="cl-n"></span><div><p>En kryssreferanse skrives med data-ref og blir til <span data-ref="kA-1"></span>.</p></div></li>
         </ol>
       </section>
@@ -167,20 +122,15 @@
         <h3 class="cl-h">.block uten nummer</h3>
         <div class="cl-more"><p>Samme to kolonner, uten nummer og linje. For rapporter, retningslinjer og veiledninger.</p></div>
       </section>
-      <section class="sec mt4">
-        <h3 class="h2">Parter <span class="grey line">.card.party med .kv</span></h3>
-        <div class="cards" style="--n:2">
-          <div class="card party"><p class="label">Kunden</p><p class="h3">Fjordlys Rådgivning AS</p><dl class="kv"><dt>Org.nr.</dt><dd>912&nbsp;345&nbsp;678</dd><dt>Kontakt</dt><dd>Kari Lunde, daglig leder</dd></dl></div>
-          <div class="card party"><p class="label">Regnskapsfører</p><p class="h3">Sanna Regnskap AS</p><dl class="kv"><dt>Org.nr.</dt><dd>935&nbsp;989&nbsp;493</dd><dt>Kontakt</dt><dd>Ingrid Hansen</dd></dl></div>
-        </div>
-      </section>
-      <section class="sec mt4">
-        <h3 class="h2">Definisjoner <span class="grey line">.deflist</span></h3>
+      <section class="sec">
+        <h3 class="h2">Definisjoner</h3>
         <dl class="deflist"><div><dt>Bilag</dt><dd>Dokumentasjon på en transaksjon, for eksempel en kvittering.</dd></div><div><dt>A-melding</dt><dd>Den månedlige rapporten om lønn og arbeidsforhold.</dd></div></dl>
       </section>
-      <section class="sec mt4">
-        <h3 class="h2">Lister <span class="grey line">.list, .list.dot, .ol i steg</span></h3>
+      <section class="sec">
+        <h3 class="h2">Lister og merker</h3>
         <ul class="list dot w9"><li>Punktliste, markøren i grått</li><li>Ett punkt per linje når det går</li></ul>
+        <p class="mt2"><span class="pill">Levert</span> &nbsp; <span class="pill q">Venter</span></p>
+        <div class="w9 mt2"><div class="seg" data-of="6" data-on="4"></div><div class="meter mt2" data-of="129" data-on="128"></div></div>
       </section>
     </div>
   </section>
@@ -200,15 +150,11 @@
         <tfoot><tr class="total"><td>Sum per måned</td><td>12&nbsp;375&nbsp;kr</td></tr></tfoot>
       </table>
       <p class="small">Motoren regner etter: rader som ikke inngår i summen får data-nosum. .confirm flagger et tall som må bekreftes.</p>
-      <div class="card nest mt4">
-        <div class="panel">
-          <figure class="bars" data-values="452 598 371 390 428 468" data-labels="mai|jun|jul|aug|sep|okt" data-hi="6" data-label="Salg per måned">
-            <figcaption class="small">.bars i et panel: data-hi gir en blekkfarget søyle, data-lit en oransje.</figcaption>
-          </figure>
-        </div>
-      </div>
-      <section class="sec mt4">
-        <h3 class="h2">Levert <span class="grey line">.done</span></h3>
+      <figure class="bars mt4" data-values="452 598 371 390 428 468" data-labels="mai|jun|jul|aug|sep|okt" data-hi="6" data-label="Salg per måned, tusen kroner">
+        <figcaption class="small">.bars rett på papiret: data-hi gir en blekkfarget søyle, data-lit en oransje.</figcaption>
+      </figure>
+      <section class="sec">
+        <h3 class="h2">Levert</h3>
         <ul class="done">
           <li><span class="ok"></span><div><p class="h3">Bank avstemt</p><p class="small">Grønn betyr levert eller inkludert, aldri pynt.</p></div><p class="n-m">2<span class="unit">kontoer</span></p></li>
           <li><span class="ok"></span><div><p class="h3">Lønn kjørt</p><p class="small">Tallet står til høyre.</p></div><p class="n-m">9<span class="unit">ansatte</span></p></li>
@@ -217,28 +163,25 @@
     </div>
   </section>
 
-  <!-- ═══ Mennesker, steg, signatur ═══ -->
+  <!-- ═══ Steg, sitat, signatur ═══ -->
   <section class="page" aria-label="Steg, sitat og signaturer">
     <div class="pg-body">
       <header class="pg-title">
         <h2 class="h1">Steg, sitat <span class="grey line">og signaturer</span></h2>
       </header>
       <ol class="steps">
-        <li><span class="step-n">1</span><p class="h3">.steps</p><p>Tre kort i en rad.</p></li>
-        <li><span class="step-n">2</span><p class="h3">Eller fire</p><p>style="--n:4"</p></li>
-        <li><span class="step-n">3</span><p class="h3">Et tall hver</p><p>I grått, stort nok.</p></li>
+        <li><span class="step-n"></span><p class="h3">.steps</p><p>Tre kolonner under en blekkstrek.</p></li>
+        <li><span class="step-n"></span><p class="h3">Eller fire</p><p>style="--n:4"</p></li>
+        <li><span class="step-n"></span><p class="h3">Et tall hver</p><p>I serif, nummerert av motoren.</p></li>
       </ol>
-      <figure class="pquote withphoto mt2">
-        <div class="media"><img data-art="portrait-mats" alt="Mats Lyngstad"></div>
-        <div class="q-text">
-          <blockquote>«Med Sanna slipper jeg å bekymre meg for at regnskapet blir feil.»</blockquote>
-          <figcaption><p class="h3">Mats Lyngstad</p><p class="small">Medgründer i SkatteFUNNguide</p></figcaption>
-        </div>
+      <figure class="pquote mt6">
+        <blockquote>«Med Sanna slipper jeg å bekymre meg for at regnskapet blir feil.»</blockquote>
+        <figcaption><p class="h3">Mats Lyngstad</p><p class="small">Medgründer i SkatteFUNNguide</p></figcaption>
       </figure>
-      <div class="card nest sign mt2">
-        <div class="panel sign-col"><p class="label">Kunden</p><p class="h3">For Fjordlys Rådgivning AS</p>
+      <div class="sign mt6">
+        <div class="sign-col"><p class="label">Kunden</p><p class="h2">For Fjordlys Rådgivning AS</p>
           <div class="sign-f"><span class="small">Sted og dato</span></div><div class="sign-f tall"><span class="small">Signatur</span></div></div>
-        <div class="panel sign-col"><p class="label">Regnskapsfører</p><p class="h3">For Sanna Regnskap AS</p>
+        <div class="sign-col"><p class="label">Regnskapsfører</p><p class="h2">For Sanna Regnskap AS</p>
           <div class="sign-f"><span class="sign-v">Oslo</span><span class="small">Sted og dato</span></div><div class="sign-f tall"><span class="small">Signatur</span></div></div>
       </div>
       <div class="end"><div class="colophon"><p class="small">.end &gt; .colophon · Sanna Regnskap AS · Org.nr. 935&nbsp;989&nbsp;493</p><p class="small">hei@sanna.co</p></div></div>

@@ -4,11 +4,11 @@
 
 The HTML file is the deliverable and the PDF is made from it. The person opens the HTML in Chrome, Edge or Dia and presses «Last ned PDF» at the bottom of the window. It opens the print dialog with the hint «Velg «Lagre som PDF» · Skala 100 %». If a page doesn't fit, the bar says so instead.
 
-Use Chromium browsers only. The kit is tested in Chromium, and Safari and Firefox print the dithered art and the cover numeral differently. The dots in the art are real pixels, so a PDF viewer at very high zoom may soften them; that is the viewer, not the file.
+Use Chromium browsers only. The kit is tested in Chromium; Safari and Firefox break lines and hyphenate differently, so a page that fits in Chrome may not fit there.
 
 ## PDF by hand
 
-⌘P (Ctrl+P) → «Save as PDF», A4, Margins None, **Scale 100 %**, Background graphics on, Headers and footers off. Wait for the fonts and drawings to load first.
+⌘P (Ctrl+P) → «Save as PDF», A4, Margins None, **Scale 100 %**, Background graphics on, Headers and footers off. Wait for the fonts to load first.
 
 ## The render script
 
@@ -21,7 +21,7 @@ It needs Node 22+ and a Chromium browser. It looks for `$CHROME`, then the Claud
 - Windows (PowerShell): `$env:CHROME="C:\Program Files\Google\Chrome\Application\chrome.exe"; node scripts/render.mjs document.html`
 - Linux: `CHROME=$(which chromium) node scripts/render.mjs document.html`
 
-In the sandbox it runs without a network, because the fonts and pictures are embedded.
+In the sandbox it runs without a network, because the fonts are embedded.
 
 Exit code 0: no problems with the document's layout. Facts still to confirm don't change the exit code; they are listed, and the last line says whether it is ready to send. 1: problems to fix, one line each. 2: it could not run; it says why in one line. Then ask the person to open the file and send a screenshot of each page.
 

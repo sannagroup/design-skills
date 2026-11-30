@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ═════════════════════════════════════════════════════════════════════════════
-   SANNA DOCS KIT · sanna-docs 3.0 · 4 Nov 2026 · A4 documents in sanna.no's «Flate» language
+   SANNA DOCS KIT · sanna-docs 4.0 · 30 Nov 2026 · editorial A4 documents with sanna.no's colours and type
    ─────────────────────────────────────────────────────────────────────────────
    PAGE   A4 portrait, 794 × 1123 CSS px. One <section class="page"> per sheet. Nothing reflows across pages.
    GRID   12 columns of 48 px, 6 px gutters (pitch 54), 76 px side margins → 642 px of content.
@@ -18,27 +18,26 @@
           1–3 156 · 1–4 210 · 1–6 318 · 1–8 426 · 4–12 480, the measure · 1–12 642
    BASE   11 px baseline. Every line-height is a multiple of 5.5, every vertical space a multiple of 11; the engine pads
           each block so the next one starts on the grid.
-   ZONES  logo y 44 · body y 110–1045 (85 baselines) · footer y 1067.
-   TYPE   Geist only, 400 and 500. Sentence case. Tracking tightens as the size grows; none at 13 px and below.
-   COLOUR The brand hub's tokens, nothing else. Grey only for large type. One orange moment per page at most.
+   ZONES  header y 44 (the logo on page 1, a quiet one after) · body y 110–1045 (85 baselines) · footer y 1067.
+   TYPE   Geist Serif (Square, 400) for titles and quotes, as sanna.no; Geist 400 and 500 for everything else.
+   COLOUR sanna.no's tokens (landing-page, flate/theme.ts), nothing else. Grey only for large type. One orange moment
+          per page at most, and most pages have none.
+   SURFACE Paper and hairlines. No cards, no pictures, no shadows: a document is set like a printed page.
    STATIC Documents never move. What is on screen is exactly what prints. The download bar is not part of the document.
    ═════════════════════════════════════════════════════════════════════════════ */
 :root {
-  --paper: #FBF8F0; --paper-card: #F2EDE3; --paper-inset: #E8E0D2; --paper-cream: #F6F1E8; --paper-banner: #F2EBDF; --paper-line: #E4DCCD;
+  --paper: #FCFAF4; --paper-card: #F2EDE3; --paper-inset: #E8E0D2; --paper-chip: #EDE6DA; --paper-line: #E4DCCD;
   --ink: #2F1602; --ink-body: #5E4F44; --ink-grey: #9C8F84; --ink-fine: #76675C;
-  --night: #1A120D; --night-card: #231812; --night-inset: #2D2018; --night-line: #3A2B21;
-  --milk: #F3ECE0; --milk-body: #CDBFAE; --milk-grey: #9A8B7D; --milk-fine: #A99A8B;
-  --orange: #FF692E; --orange-tint: rgb(255 105 46 / .12);
+  --orange: #FF5A00; --orange-tint: #FFE9DC;
   --green: #9EAB29; --olive: #5D6611; --green-tint: rgb(158 171 41 / .14);
   --white: #FFFFFF;
+  --serif: "Geist Serif", "Times New Roman", serif;
   /* grid */
   --m: 76px; --col: 48px; --gut: 6px; --pitch: 54px; --bl: 11px;
   --w12: 642px; --w9: 480px; --w8: 426px; --w6: 318px; --w4: 210px; --w3: 156px; --w2: 102px; --x4: 162px;
   /* space on the baseline */
   --s05: 5.5px; --s1: 11px; --s15: 16.5px; --s2: 22px; --s3: 33px; --s4: 44px; --s6: 66px; --s8: 88px;
   --foot: 78px;
-  /* surfaces: outer radius = inner radius + padding */
-  --r-card: 16px; --r-panel: 10px; --r-media: 12px; --r-ui: 14px; --r-ui-in: 8px;
 }
 
 * { box-sizing: border-box; }
@@ -52,14 +51,11 @@ body { margin: 0; background: var(--paper-inset); font-family: "Geist", system-u
 .page { position: relative; width: 210mm; height: 297mm; overflow: hidden; flex: none;
   background: var(--bg); color: var(--body); outline: 1px solid transparent;
   box-shadow: 0 0 0 1px rgb(47 22 2 / .05), 0 1px 2px rgb(47 22 2 / .06), 0 16px 32px -16px rgb(47 22 2 / .22);
-  font: 400 14px/22px "Geist"; letter-spacing: -.01em; font-kerning: normal; }
-.page, .page[data-surface="paper"] { --bg: var(--paper); --fg: var(--ink); --body: var(--ink-body); --grey: var(--ink-grey); --fine: var(--ink-fine);
-  --card: var(--paper-card); --inset: var(--paper-inset); --banner: var(--paper-banner); --line: var(--paper-line); --panel: var(--white);
-  --rule: var(--paper-line); --rule-strong: rgb(47 22 2 / .64); --edge: rgb(47 22 2 / .06); }
-.page[data-surface="night"] { --bg: var(--night); --fg: var(--milk); --body: var(--milk-body); --grey: var(--milk-grey); --fine: var(--milk-fine);
-  --card: var(--night-card); --inset: var(--night-inset); --banner: var(--night-card); --line: var(--night-line); --panel: var(--night-inset);
-  --rule: var(--night-line); --rule-strong: rgb(243 236 224 / .6); --edge: rgb(243 236 224 / .06); }
-.doc[data-paper="white"] .page:not([data-surface="night"]) { --bg: #FFFFFF; }   /* office printers: no tint on the sheet */
+  font: 400 14px/22px "Geist"; letter-spacing: -.01em; font-kerning: normal;
+  --bg: var(--paper); --fg: var(--ink); --body: var(--ink-body); --grey: var(--ink-grey); --fine: var(--ink-fine);
+  --chip: var(--paper-chip); --inset: var(--paper-inset); --line: var(--paper-line);
+  --rule: var(--paper-line); --rule-ink: var(--ink); --rule-strong: rgb(47 22 2 / .64); }
+.doc[data-paper="white"] .page { --bg: #FFFFFF; }   /* office printers: no tint on the sheet */
 
 .pg-body { position: absolute; left: var(--m); top: 110px; width: var(--w12); height: 935px; }
 .pg-body.bottom { display: flex; flex-direction: column; justify-content: flex-end; }
@@ -68,15 +64,15 @@ body { margin: 0; background: var(--paper-inset); font-family: "Geist", system-u
 .cover .pg-body, .pg-body.flow { display: flex; flex-direction: column; }
 .push { margin-top: auto !important; }   /* in a flex column (every cover, or .pg-body.flow): this and what follows go to the foot */
 
-/* Chrome: injected by the engine */
+/* Chrome: injected by the engine. The logo in Ink on page 1; after that a quiet one in Grey, as a running head. */
 .pg-chrome { position: absolute; inset: 0; pointer-events: none; color: var(--fg); }
 .pg-logo { position: absolute; left: var(--m); top: 44px; display: flex; align-items: center; gap: 6.4px; }
+.pg-logo.quiet { color: var(--grey); }
 .pg-logo svg { display: block; }
 .pg-foot { position: absolute; left: var(--m); width: var(--w12); top: 1067px; display: flex; justify-content: space-between; gap: 22px;
   font: 400 11px/16.5px "Geist"; letter-spacing: 0; color: var(--fine); font-variant-numeric: tabular-nums; }
 .pg-foot p { margin: 0; white-space: nowrap; }
-.pg-draft { position: absolute; right: var(--m); top: 38.5px; height: 22px; padding: 0 11px; border-radius: 6px; background: var(--banner);
-  font: 500 11px/22px "Geist"; letter-spacing: 0; color: var(--fg); white-space: nowrap; }
+.pg-draft { position: absolute; right: var(--m); top: 38.5px; height: 22px; font: 400 11px/22px "Geist"; letter-spacing: 0; color: var(--body); white-space: nowrap; }
 
 /* ─── Type ───────────────────────────────────────────────────────────────── */
 p, h1, h2, h3, ol, ul, dl, dd, figure, blockquote { margin: 0; font-weight: inherit; font-size: inherit; }
@@ -84,13 +80,13 @@ p + p { margin-top: var(--s1); }
 b, strong { font-weight: 500; color: var(--fg); }
 em { font-style: normal; }
 q { quotes: "«" "»" "‹" "›"; }
-/* Big type hangs a little left, so the stems line up with the text and the bullet below them. */
-.d-title { font: 500 62px/66px "Geist"; letter-spacing: -.045em; margin-left: -.05em; color: var(--fg); text-wrap: balance; }
-.h1 { font: 500 34px/38.5px "Geist"; letter-spacing: -.045em; margin-left: -.04em; color: var(--fg); text-wrap: balance; }
-.h2 { font: 500 21px/27.5px "Geist"; letter-spacing: -.035em; color: var(--fg); text-wrap: balance; }
+/* Titles and quotes in Geist Serif Square, 400 (its only weight), with light tracking, as sanna.no's display titles. */
+.d-title { font: 400 54px/60.5px var(--serif); letter-spacing: -.03em; margin-left: -.03em; color: var(--fg); text-wrap: balance; }
+.h1 { font: 400 32px/38.5px var(--serif); letter-spacing: -.02em; margin-left: -.02em; color: var(--fg); text-wrap: balance; }
+.h2 { font: 400 22px/27.5px var(--serif); letter-spacing: -.01em; color: var(--fg); text-wrap: balance; }
 .h3 { font: 500 15px/22px "Geist"; letter-spacing: -.02em; color: var(--fg); }
-.statement { font: 500 25px/33px "Geist"; letter-spacing: -.037em; color: var(--fg); text-wrap: pretty; }
-.lead { font: 400 18px/27.5px "Geist"; letter-spacing: -.016em; color: var(--body); text-wrap: balance; }
+.statement { font: 500 24px/33px "Geist"; letter-spacing: -.035em; color: var(--fg); text-wrap: pretty; }
+.lead { font: 400 17px/27.5px "Geist"; letter-spacing: -.012em; color: var(--body); text-wrap: pretty; }
 .body { font: 400 14px/22px "Geist"; letter-spacing: -.01em; color: var(--body); }
 .small { font: 400 12px/16.5px "Geist"; letter-spacing: 0; color: var(--fine); text-wrap: pretty; }
 .label { font: 500 12px/16.5px "Geist"; letter-spacing: 0; color: var(--body); }
@@ -106,9 +102,10 @@ q { quotes: "«" "»" "‹" "›"; }
 .page :is(p, li, dd, td, blockquote) { text-wrap: pretty; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 14 8 7; }
 .page :is(.d-title, .h1, .h2, .h3, .lead, .statement, .label, .small, .n-xl, .n-l, .n-m, .num, dt, th, .kv dd, .v, .toc li, .eyebrow, .cl-h) { hyphens: manual; -webkit-hyphens: manual; }
 
-/* The bullet: sanna.no's ▣, the engine draws it. */
-.eyebrow { display: flex; align-items: center; gap: 8px; font: 500 12px/22px "Geist"; letter-spacing: 0; color: var(--body); }
-.glyph { display: block; flex: none; shape-rendering: crispEdges; }
+/* The eyebrow: a small square before a short label, as sanna.no's section labels. Ink; .o makes it orange (it counts). */
+.eyebrow { display: flex; align-items: center; gap: 9px; font: 400 12px/22px "Geist"; letter-spacing: 0; color: var(--body); }
+.eyebrow::before { content: ""; width: 6px; height: 6px; flex: none; background: var(--fg); }
+.eyebrow.o::before { background: var(--orange); }
 
 /* Spacing and columns */
 .mt0 { margin-top: 0 !important; }
@@ -120,50 +117,55 @@ q { quotes: "«" "»" "‹" "›"; }
 .spread > * { margin-top: 0 !important; }
 .split { display: grid; grid-template-columns: var(--w3) var(--w9); column-gap: var(--gut); }   /* a side label in cols 1–3, text on the measure */
 
-/* The page title: an ink line and an optional grey line. */
+/* The page title: a serif ink line and an optional grey line. */
 .pg-title { margin-bottom: var(--s4); }
 .pg-title .lead { margin-top: var(--s2); max-width: var(--w9); }
-.pg-title .facts { margin-top: var(--s2); }
+.pg-title .facts { margin-top: var(--s3); }
 
-/* ─── Surfaces ───────────────────────────────────────────────────────────────
-   .card     warm grey, 16 px corners. Holds what the reader looks up at a glance, never running text.
-   .panel    white, inside a .card.nest (5.5 px padding, 10 px corners: 16 ≈ 10 + 5.5). Text in both sits 22 px in.
-   .cards    a row of cards on the tight 6 px gap. --n sets how many; --cols sets other widths. */
-.cards { display: grid; grid-template-columns: var(--cols, repeat(var(--n, 3), minmax(0, 1fr))); gap: var(--gut); }
-.card { background: var(--card); border-radius: var(--r-card); padding: var(--s2); }
-.card > .h3 + *, .panel > .h3 + * { margin-top: var(--s05); }
-.card.nest { padding: var(--s05); display: grid; grid-template-columns: var(--nest, minmax(0, 1fr)); gap: var(--gut); }
-.panel { background: var(--panel); border-radius: var(--r-panel); padding: var(--s15); outline: 1px solid transparent; box-shadow: 0 0 0 1px var(--edge); }
-.card.nest > .pad { padding: var(--s15); }   /* a column of text beside a panel: lines up with the panel's text */
+/* ─── Surfaces: paper and rules ──────────────────────────────────────────────
+   A hairline (--rule) where the reader scans across rows. An ink rule (--rule-ink) where a group starts: a party, a
+   signature, a key figure, a step, the callout. Nothing is filled, nothing is rounded, nothing casts a shadow.
+   .cols   columns on paper, each under an ink rule. --n sets how many (default 2); --cols sets other widths. */
+.cols { display: grid; grid-template-columns: var(--cols, repeat(var(--n, 2), minmax(0, 1fr))); column-gap: var(--s2); row-gap: var(--s3); }
+.cols > * { box-shadow: inset 0 1px 0 var(--rule-ink); padding-top: var(--s1); }
+.cols > * > .label + *, .cols > * > .h3 + * { margin-top: var(--s05); }
 
-/* Facts: the things this reader checks first. On paper, or in a .card. */
-.facts { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: var(--s2) var(--s2); }
-.fact .v, .facts .v { color: var(--fg); }
-.fact .label { color: var(--fine); font-weight: 400; }
+/* Facts: the things this reader checks first, as ruled rows. A label in cols 1–4, the value beside it, a note after. */
+.facts { display: grid; }
+.facts > .fact { display: grid; grid-template-columns: var(--w4) minmax(0, 1fr); column-gap: var(--gut); padding: var(--s1) 0; box-shadow: inset 0 1px 0 var(--rule); }
+.facts > .fact:last-child { box-shadow: inset 0 1px 0 var(--rule), inset 0 -1px 0 var(--rule); }
+.fact .label { color: var(--fine); font: 400 14px/22px "Geist"; letter-spacing: -.01em; }
 .fact .label + * { margin-top: 0; }
+.fact .v { color: var(--fg); }
+.fact .v .small { margin-left: var(--s15); }
 
-/* Key figures: a row of cards. Four across: .figs.four. */
-.figs { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: var(--gut); }
-.figs > div { background: var(--card); border-radius: var(--r-card); padding: var(--s15) var(--s15) var(--s15); display: flex; flex-direction: column; }
+/* Parties: .cols > .party, a label, the name in serif, a key-value list. */
+.party .label { color: var(--fine); font-weight: 400; }
+.party .h2 { margin-top: var(--s05); }
+.party .kv { margin-top: var(--s1); }
+
+/* Key figures: a row of ruled columns. Four across: .figs.four. */
+.figs { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); column-gap: var(--s2); }
+.figs > div { box-shadow: inset 0 1px 0 var(--rule-ink); padding-top: var(--s1); display: flex; flex-direction: column; }
 .figs .label { color: var(--body); }
-.figs .n-l { margin-top: var(--s3); white-space: nowrap; }
+.figs .n-l { margin-top: var(--s2); white-space: nowrap; }
 .figs .small { margin-top: var(--s05); }
 .figs.four { --n: 4; }
 .figs.four .n-l { font-size: 24px; letter-spacing: -.04em; }
 .figs.four .unit { font-size: 12px; letter-spacing: 0; }
 
 /* ─── Clauses ────────────────────────────────────────────────────────────────
-   The heading in cols 1–3, the items on the measure: the 4/8 split of sanna.no's legal pages, on A4. The engine numbers
-   everything. <section class="clause" id="k4"><h3 class="cl-h"><span class="cl-n"></span>Pris og betaling</h3>
+   The heading in cols 1–3 with its number in serif, the items on the measure. The engine numbers everything.
+   <section class="clause" id="k4"><h3 class="cl-h"><span class="cl-n"></span>Pris og betaling</h3>
      <ol class="cl-items"><li id="k4-1"><span class="cl-n"></span><div><p>…</p></div></li></ol></section> */
 .clause, .block { display: grid; grid-template-columns: var(--w3) var(--w9); column-gap: var(--gut); align-items: start; }
 .clause { box-shadow: inset 0 1px 0 var(--rule); padding-top: var(--s1); }
 :where(.clause, .block) + :where(.clause, .block) { margin-top: var(--s3); }
 .clause[data-cont] { box-shadow: none; padding-top: 0; }
 .clause[data-cont]:first-child { margin-top: 0; }
-.cl-h { font: 500 15px/22px "Geist"; letter-spacing: -.02em; color: var(--fg); grid-column: 1; padding-right: var(--s05); text-wrap: balance; }
-.clause > .cl-h { display: grid; grid-template-columns: 22px 1fr; }
-.clause > .cl-h .cl-n { font-variant-numeric: tabular-nums; color: var(--fine); font-weight: 400; }
+.cl-h { font: 500 14px/22px "Geist"; letter-spacing: -.015em; color: var(--fg); grid-column: 1; padding-right: var(--s05); text-wrap: balance; }
+.clause > .cl-h { display: grid; grid-template-columns: 27px 1fr; }
+.clause > .cl-h .cl-n { font: 400 17px/22px var(--serif); letter-spacing: 0; color: var(--fg); font-variant-numeric: lining-nums; }
 .cl-items { list-style: none; padding: 0; margin: 0; display: grid; row-gap: var(--s1); grid-column: 2; }
 .cl-items > li { display: grid; grid-template-columns: 38px 1fr; column-gap: 6px; }
 .cl-items .cl-n { font: 400 12px/22px "Geist"; color: var(--fine); font-variant-numeric: tabular-nums; letter-spacing: 0; }
@@ -183,8 +185,6 @@ q { quotes: "«" "»" "‹" "›"; }
 .kv { display: grid; grid-template-columns: var(--kv, 66px) 1fr; column-gap: var(--gut); }
 .kv dt { font: 400 12px/22px "Geist"; letter-spacing: 0; color: var(--fine); white-space: nowrap; }
 .kv dd { color: var(--fg); font-variant-numeric: tabular-nums; }
-.party .h3 { margin-top: 0; }
-.party .kv { margin-top: var(--s1); }
 .deflist { display: grid; }
 .deflist > div { display: grid; grid-template-columns: var(--dl, var(--w3)) minmax(0, 1fr); column-gap: var(--gut);
   box-shadow: inset 0 1px 0 var(--rule); padding: var(--s1) 0; }
@@ -196,7 +196,7 @@ q { quotes: "«" "»" "‹" "›"; }
    Numbers right-aligned and tabular, the header over its own column, hairlines between rows only. */
 .ptable { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
 .ptable col.c2 { width: var(--w2); } .ptable col.c3 { width: var(--w3); } .ptable col.c4 { width: var(--w4); }
-.ptable th { font: 500 12px/16.5px "Geist"; letter-spacing: 0; color: var(--fine); text-align: left; padding: 0 0 var(--s05); vertical-align: bottom; }
+.ptable th { font: 400 12px/16.5px "Geist"; letter-spacing: 0; color: var(--fine); text-align: left; padding: 0 0 var(--s05); vertical-align: bottom; }
 .ptable td { padding: var(--s1) 0; vertical-align: top; color: var(--fg); box-shadow: inset 0 1px 0 var(--rule); }
 .ptable :is(td, th):not(:last-child) { padding-right: var(--gut); }
 .ptable :is(th, td):last-child, .ptable .r { text-align: right; white-space: nowrap; }
@@ -204,7 +204,7 @@ q { quotes: "«" "»" "‹" "›"; }
 .ptable .l { text-align: left; white-space: normal; }
 .ptable td .small { display: block; }
 .ptable td.body, .ptable .muted td { color: var(--body); }
-.ptable .total td { box-shadow: inset 0 1px 0 var(--rule-strong); font-weight: 500; }
+.ptable .total td { box-shadow: inset 0 1px 0 var(--rule-ink); font-weight: 500; }
 .ptable .total td:last-child { font: 500 15px/22px "Geist"; letter-spacing: -.02em; }
 .ptable + .small { margin-top: var(--s1); }
 
@@ -219,7 +219,7 @@ q { quotes: "«" "»" "‹" "›"; }
 .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex: none; }
 .pill.o { background: var(--orange-tint); color: var(--fg); }
 .pill.o::before { background: var(--orange); }
-.pill.q { background: var(--inset); color: var(--body); }
+.pill.q { background: var(--chip); color: var(--body); }
 .pill.q::before { background: var(--fine); }
 .seg { display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); gap: 3px; height: 5.5px; }
 .seg i { display: block; border-radius: 3px; background: var(--inset); }
@@ -248,28 +248,27 @@ q { quotes: "«" "»" "‹" "›"; }
 .list > li + li { margin-top: var(--s05); }
 * + .list, .list + * { margin-top: var(--s1); }
 
-/* Steps: a row of cards, one number each. */
-.steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: var(--gut); }
-.steps > li { background: var(--card); border-radius: var(--r-card); padding: var(--s15); }
-.steps .step-n { display: block; color: var(--grey); font: 500 21px/27.5px "Geist"; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
-.steps .h3 { margin-top: var(--s3); }
+/* Steps: ruled columns, a serif number each. */
+.steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); column-gap: var(--s2); }
+.steps > li { box-shadow: inset 0 1px 0 var(--rule-ink); padding-top: var(--s1); }
+.steps .step-n { display: block; color: var(--fg); font: 400 22px/27.5px var(--serif); letter-spacing: 0; font-variant-numeric: lining-nums; }
+.steps .h3 { margin-top: var(--s2); }
 .steps .h3 + p { margin-top: var(--s05); }
-.steps.plain > li { background: none; border-radius: 0; padding: var(--s1) var(--s1) 0 0; box-shadow: inset 0 1px 0 var(--rule); }   /* on Paper, when the page already has its card */
-.steps.plain .h3 { margin-top: var(--s2); }
 
-/* ─── Callout: a warm-grey card with the bullet, once per document ─────── */
-.callout { background: var(--card); border-radius: var(--r-card); padding: var(--s15) var(--s2) var(--s2); color: var(--fg); }
+/* ─── Callout: a ruled note with the eyebrow, once per document ─────────── */
+.callout { box-shadow: inset 0 1px 0 var(--rule-ink), inset 0 -1px 0 var(--rule); padding: var(--s1) 0 var(--s2); color: var(--fg); }
 .callout .eyebrow { color: var(--fg); }
 .callout .eyebrow + * { margin-top: var(--s05) !important; }
-.callout p:not(.eyebrow) { color: var(--body); }
+.callout p:not(.eyebrow) { color: var(--body); max-width: var(--w9); }
 .callout .h3 { color: var(--fg) !important; }
 .callout.split { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s4); align-items: end; }
 .callout.split .n-l { white-space: nowrap; color: var(--fg) !important; }
 
-/* ─── Signatures: white panels on a card, like the form on sanna.no ────── */
-.sign { --nest: repeat(2, minmax(0, 1fr)); grid-column: 1 / -1; }
+/* ─── Signatures: two ruled columns with lines to write on ──────────────── */
+.sign { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s2); grid-column: 1 / -1; }
+.sign-col { box-shadow: inset 0 1px 0 var(--rule-ink); padding-top: var(--s1); }
 .sign-col > .label { color: var(--fine); font-weight: 400; }
-.sign-col > .h3 { margin-top: 0; }
+.sign-col > .h2 { margin-top: var(--s05); }
 .sign-f { position: relative; height: 66px; padding-top: 44px; }
 .sign-f.tall { height: 99px; padding-top: 77px; }
 .sign-f::before { content: ""; position: absolute; left: 0; right: 0; top: 43.5px; height: 1px; background: var(--rule-strong); }
@@ -280,9 +279,9 @@ q { quotes: "«" "»" "‹" "›"; }
 
 /* ─── Contents ───────────────────────────────────────────────────────────── */
 .toc { list-style: none; padding: 0; display: grid; }
-.toc li { display: grid; grid-template-columns: 26px 1fr 40px; column-gap: var(--gut); padding: var(--s05) 0; box-shadow: inset 0 1px 0 var(--rule); color: var(--fg); }
+.toc li { display: grid; grid-template-columns: 27px 1fr 40px; column-gap: var(--gut); padding: var(--s05) 0; box-shadow: inset 0 1px 0 var(--rule); color: var(--fg); }
 .toc li:last-child { box-shadow: inset 0 1px 0 var(--rule), inset 0 -1px 0 var(--rule); }
-.toc .toc-n { color: var(--fine); font-variant-numeric: tabular-nums; }
+.toc .toc-n { font-family: var(--serif); color: var(--fg); font-variant-numeric: lining-nums; }
 .toc .toc-p { text-align: right; color: var(--fine); font-variant-numeric: tabular-nums; }
 
 /* Appendix header */
@@ -290,48 +289,23 @@ q { quotes: "«" "»" "‹" "›"; }
 .appx .h1 { margin-top: var(--s05); }
 .appx .lead { margin-top: var(--s2); max-width: var(--w9); }
 
-/* ─── Pull quote ─────────────────────────────────────────────────────────── */
-.pquote blockquote { font: 500 21px/27.5px "Geist"; letter-spacing: -.03em; color: var(--fg); text-wrap: pretty; hyphens: manual; }
+/* ─── Pull quote: a customer's words in serif, on the measure ───────────── */
+.pquote { margin-left: var(--x4); width: var(--w9); }
+.pquote blockquote { font: 400 22px/27.5px var(--serif); letter-spacing: -.01em; color: var(--fg); text-wrap: pretty; hyphens: manual; }
 .pquote blockquote p { margin: 0; }
 .pquote figcaption { margin-top: var(--s2); }
 .pquote figcaption .small { margin-top: 0; }
-.pquote.withphoto { display: grid; grid-template-columns: var(--w6) minmax(0, 1fr); gap: var(--gut); padding: var(--s05); background: var(--card); border-radius: var(--r-card); }
-.pquote.withphoto .media { height: 253px; border-radius: var(--r-panel); }
-.pquote.withphoto .q-text { padding: var(--s15) var(--s15) var(--s15) var(--s15); display: flex; flex-direction: column; }
-.pquote.withphoto figcaption { margin-top: auto; }
 
-/* ─── Art and photos ─────────────────────────────────────────────────────────
-   Dithered art is shown at whole multiples of its size and cropped by its box, never scaled: scaling blurs the dots.
-   <div class="media" style="height: 396px"><img data-art="meadow" alt=""></div>
-   Pure-black inset outline, so a pale image keeps its edge. */
-.media { position: relative; overflow: hidden; border-radius: var(--r-media); background: var(--inset); }
-.media img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
-.media img[data-art] { object-fit: none; object-position: var(--pos, center); image-rendering: pixelated; }
-.media::after { content: ""; position: absolute; inset: 0; border-radius: inherit; outline: 1px solid oklch(0 0 0 / .1); outline-offset: -1px; pointer-events: none; }
-.media > .ui-card { position: absolute; z-index: 2; }
-/* The hill at golden hour, dissolving into paper on every side. Bleeds to the page's edges. One dither cell is 2 px. */
-.horizon { display: block; flex: none; width: 800px; height: 495px; max-width: none; margin-left: calc(-1 * var(--m) - 3px); object-fit: none; object-position: top; image-rendering: pixelated; }
-
-/* The white card floating on art: the one place a document uses a real shadow. Carries true facts, never a mock. */
-.ui-card { background: var(--white); border-radius: var(--r-ui); padding: 6px; color: var(--ink);
-  outline: 1px solid transparent; box-shadow: 0 0 0 1px rgb(47 22 2 / .18), 0 1px 3px rgb(47 22 2 / .24), 0 6px 14px -2px rgb(47 22 2 / .26), 0 24px 48px -10px rgb(47 22 2 / .4); }
-.ui-bar { display: flex; align-items: center; justify-content: space-between; gap: 11px; padding: 2px 8px 6px; min-height: 28px;
-  font: 500 12px/16.5px "Geist"; letter-spacing: 0; color: var(--ink-fine); }
-.ui-bar .ui-name { display: flex; align-items: center; gap: 6px; }
-.ui-bar svg { color: var(--ink); }
-.ui-body { background: var(--paper); border-radius: var(--r-ui-in); padding: var(--s15); box-shadow: 0 0 0 1px rgb(47 22 2 / .06); --fg: var(--ink); --body: var(--ink-body); --fine: var(--ink-fine); --grey: var(--ink-grey); }
-
-/* ─── Bar chart: one scale from zero, drawn by the engine to the container's width ─ */
+/* ─── Bar chart: one scale from zero, drawn by the engine to the container's width, on paper ─ */
 .bars { width: 100%; }
 .bars svg { display: block; overflow: visible; }
 .bars .bar { fill: var(--inset); }
 .bars .bar.hi { fill: var(--fg); }
 .bars .bar.is-orange { fill: var(--orange); }
-.bars .ax { stroke: var(--rule); stroke-width: 1; }
+.bars .ax { stroke: var(--rule-ink); stroke-width: 1; }
 .bars text { font: 400 11px "Geist"; fill: var(--fine); font-variant-numeric: tabular-nums; }
 .bars text.on { fill: var(--fg); font-weight: 500; }
 .bars figcaption { margin-top: var(--s1); }
-
 /* ─── Letter ─────────────────────────────────────────────────────────────────
    The recipient sits in the window of a C5/DL envelope (top 45 mm = y 170), the reference in cols 9–12, the body from y 352. */
 .letterhead { position: absolute; left: var(--m); top: 170px; width: var(--w12); display: grid; grid-template-columns: var(--w8) var(--w4); column-gap: var(--gut); }
@@ -350,7 +324,6 @@ q { quotes: "«" "»" "‹" "›"; }
 .colophon { display: flex; justify-content: space-between; align-items: baseline; gap: 22px; }
 .colophon > * { margin: 0 !important; }
 .end { position: absolute; left: 0; bottom: 0; width: var(--w12); }   /* the closing line, on the body's foot */
-.cv-num { font: 500 264px/1 "Geist"; letter-spacing: -.07em; color: var(--fg); font-variant-numeric: lining-nums; text-box: trim-both cap alphabetic; margin-left: -.03em; }
 
 /* QA: never ships quietly */
 @media screen {
@@ -378,7 +351,7 @@ q { quotes: "«" "»" "‹" "›"; }
 }
 @media (hover: hover) and (pointer: fine) { .dl-bar button:hover { background: linear-gradient(#604530, #442A15); } }
 .dl-bar button:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
-.dl-bar .dl-hint { color: var(--ink-body); background: rgb(251 248 240 / .8); border-radius: 6px; padding: 4px 9px; white-space: nowrap;
+.dl-bar .dl-hint { color: var(--ink-body); background: rgb(252 250 244 / .8); border-radius: 6px; padding: 4px 9px; white-space: nowrap;
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 0 0 1px rgb(47 22 2 / .06); }
 .dl-bar .dl-hint.is-bad { color: #fff; background: #E5484D; }
 .single .dl-bar, .headless .dl-bar { display: none; }
@@ -432,29 +405,16 @@ const mark = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 20 20" aria-hi
     const left = [isCover ? "" : (p.dataset.title ?? title), example ? (en ? "Example" : "Eksempel") : ""].filter(Boolean).join(" · ");
     const right = en ? `Page ${i + 1} of ${pages.length}` : `Side ${i + 1} av ${pages.length}`;
     c.innerHTML = (p.dataset.header === "off" ? "" :
-        `<div class="pg-logo">${mark(14)}<svg width="53" height="9.1" viewBox="0 0 69.998 12.013"><path fill="currentColor" d="${WORDMARK}"/></svg></div>`) +
+        `<div class="pg-logo${i ? " quiet" : ""}">${mark(14)}<svg width="53" height="9.1" viewBox="0 0 69.998 12.013"><path fill="currentColor" d="${WORDMARK}"/></svg></div>`) +
       (draft ? `<div class="pg-draft">${draft}</div>` : "") +
       (p.dataset.footer === "off" ? "" : `<div class="pg-foot"><p>${left}</p><p>${right}</p></div>`);
     p.append(c);
   });
 
-  /* ── The bullet: sanna.no's ▣, hard 2 px dots on a 3 px grid, sparse grey to dense ink. .o: every dot orange. ── */
-  const GLYPH = ["g.g.g", ".g.g.", "g.gig", ".g.ii", "gigii"];
-  const glyph = (orange) => {
-    let dots = "";
-    GLYPH.forEach((row, y) => [...row].forEach((c, x) => {
-      if (c === ".") return;
-      dots += `<rect x="${x * 3}" y="${y * 3}" width="2" height="2" fill="${orange ? "var(--orange)" : c === "i" ? "var(--fg)" : "var(--grey)"}"/>`;
-    }));
-    return `<svg class="glyph${orange ? " is-o" : ""}" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">${dots}</svg>`;
-  };
-  doc.querySelectorAll(".eyebrow").forEach(e => e.insertAdjacentHTML("afterbegin", glyph(e.classList.contains("o"))));
-
   /* ── The check: sanna.no's green duotone circle. ── */
   const CHECK = `<svg class="ok" width="17" height="17" viewBox="0 0 17 17" aria-hidden="true"><circle cx="8.5" cy="8.5" r="7.25" fill="currentColor" opacity=".22"/><circle cx="8.5" cy="8.5" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m5.6 8.8 2 2 3.9-4.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   doc.querySelectorAll(".ticks > li").forEach(li => li.innerHTML = CHECK + `<span>${li.innerHTML}</span>`);
   doc.querySelectorAll(".done > li > .ok").forEach(s => s.outerHTML = CHECK);
-  doc.querySelectorAll(".ui-mark").forEach(s => s.innerHTML = mark(11));
   doc.querySelectorAll(".meter[data-of]").forEach(m => {
     const pct = 100 * +m.dataset.on / +m.dataset.of;
     m.innerHTML = `<i style="width:${pct}%"></i>${m.classList.contains("o") ? `<b style="width:${100 - pct}%"></b>` : ""}`;
@@ -553,20 +513,20 @@ const mark = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 20 20" aria-hi
 
   const Z = () => parseFloat(doc.style.zoom) || 1;
   const box = el => { const r = el.getBoundingClientRect(), z = Z(); return { t: r.top / z, b: r.bottom / z, l: r.left / z, r: r.right / z, h: r.height / z, w: r.width / z }; };
-  const BLOCKS = ".pg-body > *, .letter-body > *, .cl-more > *, .clause, .block, .sec, .sec > *, .end > *, .ptable tr, .deflist > div, .done > li, .toc > li, .cards, .figs, .steps, .card, .callout, .cl-items > li > div > *";
+  const BLOCKS = ".pg-body > *, .letter-body > *, .cl-more > *, .clause, .block, .sec, .sec > *, .end > *, .ptable tr, .deflist > div, .done > li, .toc > li, .cols, .cols > *, .figs, .steps, .callout, .sign, .facts > .fact, .cl-items > li > div > *";
 
   /* A colour's luminance and contrast, for the QA. */
   const parseRGB = s => { const m = s.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).map(Number); return { r: p[0], g: p[1], b: p[2], a: p[3] === undefined ? 1 : p[3] }; };
   const lum = c => { const f = x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }; return .2126 * f(c.r) + .7152 * f(c.g) + .0722 * f(c.b); };
   const over = (c, b) => ({ r: c.r * c.a + b.r * (1 - c.a), g: c.g * c.a + b.g * (1 - c.a), b: c.b * c.a + b.b * (1 - c.a), a: 1 });
-  const bgOf = el => { const stack = []; for (let e = el; e; e = e.parentElement) { const c = parseRGB(getComputedStyle(e).backgroundColor); if (c && c.a > 0) { stack.push(c); if (c.a === 1) break; } } let b = { r: 251, g: 248, b: 240, a: 1 }; for (const c of stack.reverse()) b = over(c, b); return b; };
+  const bgOf = el => { const stack = []; for (let e = el; e; e = e.parentElement) { const c = parseRGB(getComputedStyle(e).backgroundColor); if (c && c.a > 0) { stack.push(c); if (c.a === 1) break; } } let b = { r: 252, g: 250, b: 244, a: 1 }; for (const c of stack.reverse()) b = over(c, b); return b; };
   const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
 
   document.fonts.ready.then(() => {
     /* Baseline snapping: pad every block to whole 11 px baselines, deepest first. */
     const depth = e => { let d = 0; while ((e = e.parentElement)) d++; return d; };
     const blocks = [...new Set(doc.querySelectorAll(BLOCKS))].filter(e => {
-      const cs = getComputedStyle(e); return cs.position !== "absolute" && cs.display !== "inline" && cs.display !== "none" && !e.closest(".pg-chrome, .ui-card");
+      const cs = getComputedStyle(e); return cs.position !== "absolute" && cs.display !== "inline" && cs.display !== "none" && !e.closest(".pg-chrome");
     }).sort((a, b) => depth(b) - depth(a));
     blocks.forEach(e => {
       const h = box(e).h, r = h % 11;
@@ -582,7 +542,7 @@ const mark = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 20 20" aria-hi
     });
 
     /* QA: every rule a script can see. Overflow and collisions also mark the page itself, in print too. */
-    const LEAF = "p, li, dt, dd, th, td, h1, h2, h3, blockquote, figcaption, svg:not(svg svg), .sign-f, .callout, .card, .panel, .media, .horizon";
+    const LEAF = "p, li, dt, dd, th, td, h1, h2, h3, blockquote, figcaption, svg:not(svg svg), .sign-f, .callout";
     const ZONE = ".pg-logo, .pg-draft, .pg-foot, .end, .abs, .letterhead, .letter-body, .pg-body";
     const QA = { pages: [], h1: doc.querySelectorAll("h1").length, unknownRefs: unknown, totals: [] };
     pages.forEach((p, i) => {
@@ -591,8 +551,7 @@ const mark = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 20 20" aria-hi
       let over_ = 0, side = 0;
       leaves.forEach(({ e, b, z }) => {
         if (z.matches(".pg-logo, .pg-draft, .pg-foot")) return;
-        if (!e.matches(".horizon") && !e.closest(".media")) over_ = Math.max(over_, b.b - P.t - 1045, P.t + 110 - b.t);
-        if (e.matches(".horizon")) return;
+        over_ = Math.max(over_, b.b - P.t - 1045, P.t + 110 - b.t);
         const fs = parseFloat(getComputedStyle(e).fontSize), hang = fs >= 40 ? 24 : fs >= 28 ? 3 : 1;
         side = Math.max(side, b.r - P.l - 718, P.l + 76 - hang - b.l);
       });
@@ -610,7 +569,7 @@ const mark = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 20 20" aria-hi
       }
       q.collide = [...hits].slice(0, 3);
       if (hits.size) msgs.push(`${en ? "collides" : "kolliderer"}: ${q.collide.join(", ")}`);
-      q.offgrid = [...p.querySelectorAll(BLOCKS)].filter(e => getComputedStyle(e).position !== "absolute" && box(e).h > 0 && !e.closest(".pg-chrome, .ui-card"))
+      q.offgrid = [...p.querySelectorAll(BLOCKS)].filter(e => getComputedStyle(e).position !== "absolute" && box(e).h > 0 && !e.closest(".pg-chrome"))
         .map(e => ({ e, y: box(e).t - P.t })).filter(({ y }) => { const r = ((y % 11) + 11) % 11; return r > .5 && r < 10.5; })
         .slice(0, 3).map(({ e, y }) => `${e.className || e.tagName.toLowerCase()} y ${y.toFixed(1)}`);
       if (q.overflow) p.setAttribute("data-overflow", q.overflow); else p.removeAttribute("data-overflow");
@@ -631,12 +590,13 @@ const mark = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 20 20" aria-hi
         if (seen.has(e) || e.closest(".pg-alarm, .confirm, .pg-draft, style, script, title")) continue;
         seen.add(e);
         const cs = getComputedStyle(e), size = parseFloat(cs.fontSize), weight = +cs.fontWeight, what = t.textContent.trim().slice(0, 28);
-        if (!/^"?Geist"?/.test(cs.fontFamily)) q.type.push(`«${what}» is set in ${cs.fontFamily.split(",")[0]}`);
+        const serif = /^"?Geist Serif"?/.test(cs.fontFamily);
+        if (!serif && !/^"?Geist"?(,|$)/.test(cs.fontFamily)) q.type.push(`«${what}» is set in ${cs.fontFamily.split(",")[0]}`);
         if (weight !== 400 && weight !== 500) q.type.push(`«${what}» has weight ${weight}`);
+        if (serif && weight !== 400) q.type.push(`«${what}» is Geist Serif at ${weight}; it has only 400`);
         if (cs.fontStyle === "italic") q.type.push(`«${what}» is italic`);
         if (cs.textTransform === "uppercase") q.type.push(`«${what}» is uppercase`);
         if (size < 11) q.type.push(`«${what}» is ${size} px, under 11`);
-        if (e.closest(".media:not(:has(.ui-card))")) continue;
         const fg = parseRGB(cs.color);
         if (fg && !e.closest("svg")) {
           const c = ratio(over(fg, bgOf(e)), bgOf(e)), big = size >= 21;
@@ -645,7 +605,7 @@ const mark = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 20 20" aria-hi
           if (big && c < 2.4) q.contrast.push(`«${what}» ${c.toFixed(1)}:1`);
         }
         // running text stays on the measure
-        if (size === 14 && e.matches("p, li, dd") && !e.closest(".card, .panel, .callout, .ui-card, .steps, .figs, table") && box(e).w > 490 && e.getClientRects().length && e.textContent.length > 110)
+        if (size === 14 && e.matches("p, li, dd") && !e.closest(".callout, .steps, .figs, .cols, table") && box(e).w > 490 && e.getClientRects().length && e.textContent.length > 110)
           q.measure.push(`«${what}» is ${Math.round(box(e).w)} px wide`);
       }
       // a heading alone at the foot; a clause heading with one item before it continues
@@ -658,9 +618,11 @@ const mark = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 20 20" aria-hi
         if (last && last.matches(".clause:not([data-cont])") && nextFirst && last.querySelectorAll(":scope > .cl-items > li").length < 2) q.heading.push(`clause «${last.querySelector(".cl-h")?.textContent.trim().slice(0, 28)}» has one item before it continues`);
       }
       p.querySelectorAll(".cl-h").forEach(h => { const r = document.createRange(); r.selectNodeContents(h); if (r.getBoundingClientRect().right > box(h).r * Z() + 1) q.heading.push(`«${h.textContent.trim().slice(0, 28)}» is wider than its column`); });
-      // surfaces: a card in a card, a panel outside a card
-      p.querySelectorAll(":is(.card, .callout, .figs > div, .steps > li) :is(.card, .callout)").forEach(e => q.nesting.push(`a card inside a card: «${e.textContent.trim().slice(0, 28)}»`));
-      p.querySelectorAll(".panel").forEach(e => { if (!e.closest(".card.nest")) q.nesting.push(`a white panel outside a .card.nest: «${e.textContent.trim().slice(0, 28)}»`); });
+      // surfaces: 4.0 has no pictures and no cards; a part from an older kit is named so it can be replaced
+      const OLD = { "img, picture, video, canvas, [data-art]": "a picture (documents carry none since 4.0)", ".media, .horizon, .ui-card": "an art box (gone in 4.0)",
+        ".card, .cards, .panel": "a card or panel (4.0 sets everything on paper: .cols, .facts, .callout)", ".cv-num": "a cover numeral (gone in 4.0)" };
+      for (const [sel, what] of Object.entries(OLD)) if (p.querySelector(sel)) q.nesting.push(`${what}: ${sel.split(", ")[0]}`);
+      if (p.dataset.surface === "night") q.nesting.push(`a Night page (gone in 4.0): remove data-surface`);
       // orange and confirmations
       q.orange = p.querySelectorAll(".lit, .eyebrow.o, .pill.o, .bar.is-orange, .meter.o").length;
       if (q.orange > 1) p.setAttribute("data-orange", q.orange); else p.removeAttribute("data-orange");

@@ -16,15 +16,14 @@ The body runs from y 110 to y 1045: **85 baselines** of 11 px. Measured heights,
 | Section (`.sec`): heading with a grey line · one line | 7 · 5, and 4 above it |
 | Table: head · row · row with a `.small` line · total | 2 · 4 · 6 · 4 |
 | Definition list row: one line · two lines · three lines | 4 · 6 · 8 |
-| Callout with n lines of text: with a title · without | 8 + 2n · 6 + 2n |
-| Key figures (`.figs`) | 13 |
-| Facts (`.facts`) · in a card | 4 · 8, per row of one-line values |
-| Parties | 15 |
-| Steps (`.steps`, two lines of text) | 15 |
-| Pull quote with a portrait | 24 |
-| Bar chart in a panel, with a one-line caption | 28, +1 per 11 px of `data-h` over 165 |
-| Signatures in the card: two fields · three · four | 23 · 29 · 35 |
-| Horizon | 45 |
+| Callout with n lines of text: with a title · without | 6 + 2n · 4 + 2n |
+| Key figures (`.figs`) | 10 |
+| Facts (`.facts`), per row of one-line values | 4 |
+| Parties (`.cols` > `.party`, three key-value rows) | 11 |
+| Steps (`.steps`, two lines of text) | 12 |
+| Pull quote, two lines, with name and role | 11, +2.5 per extra line |
+| Bar chart on paper, with a one-line caption | 22, +1 per 11 px of `data-h` over 165 |
+| Signatures: two fields · three · four | 21 · 27 · 33 |
 | Closing line (`.end`) | keep the last 3 free |
 
 A full page of clauses holds about three clauses of four two-line items.
