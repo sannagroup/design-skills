@@ -20,8 +20,7 @@ Any of these means it predates Horizon:
   Oslo, Norge» footer) is old too.
 
 Horizon has a paper page, a `#F3EEE4` card with one plain title,
-espresso buttons and a faded SANNA wordmark (marketing email adds a glyph strip
-and a footer).
+espresso buttons and a faded SANNA wordmark, with no glyph strip and no footer.
 
 ## Find out how it was made
 
