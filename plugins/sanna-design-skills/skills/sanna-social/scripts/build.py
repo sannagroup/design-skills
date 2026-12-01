@@ -24,6 +24,7 @@ RANGES = {
 SOFT = ["pillars-0-soft", "frame-1-soft", "pillars-2-soft", "inset-2-green-soft", "frame-0-soft", "pillars-1-soft", "frame-2-soft", "inset-0-peach-soft"]
 CLASSES = {"post", "logos", "quote", "by", "bleed", "pic", "card", "lockup", "bar", "pill", "body", "msg", "me", "who",
            "tiles", "tile", "person", "frame", "pair", "number", "fig", "logo"}
+LAYOUTS = ["rag", "pebbles"]   # Trappa and Småstein; no data-layout is the default stack
 THREAT = re.compile(r"\b(innbrudd|angrep|trussel|svindel|frykt|farlig|panikk|krise|bot|straff|risiko|hacker)\w*", re.I)
 problems = []
 
@@ -116,7 +117,22 @@ def check(label, art):
                 bad(f"the headline is {total} characters ({len(one)} + {len(two)}): it runs past three lines and squeezes the window. 60 or fewer, each line of thought under 48.")
             elif total > 64:
                 hint(f"the headline is {total} characters: about 30 make one line of a 4:5 post, so it may run to four lines. Can it be three?")
-    if not re.search(r'<figure\b', art): bad("no window (<figure>).")
+    layout = (re.search(r'data-layout="([^"]*)"', art.split(">")[0]) or [None, None])[1]
+    if layout is not None and layout not in LAYOUTS: bad(f"«{layout}» is not a layout: {', '.join(LAYOUTS)}, or none for the default stack.")
+    if layout == "pebbles":
+        if re.search(r'<figure\b', art): bad("Småstein has no window: the pebbles in the headline are the pictures.")
+        pebbles = re.findall(r"<i\b[^>]*>", head)
+        if not 1 <= len(pebbles) <= 2: bad(f"Småstein: one or two pebbles (<i data-art>) in the headline, not {len(pebbles)}.")
+        for tag in pebbles:
+            m = re.search(r'data-art="([^"]+)"', tag)
+            if not m or "data-photo" in tag: bad("a pebble holds the hills only: <i data-art=\"…-soft\"></i>, never a photo or a face.")
+            elif not m.group(1).endswith("-soft") or m.group(1).startswith("qs-") or "." in m.group(1):
+                bad(f"«{m.group(1)}» in a pebble: a picture inside a mask is always blurred, and a pebble holds the hills. Use one of {', '.join(SOFT + ['panel-meadow-soft'])}.")
+    else:
+        if not re.search(r'<figure\b', art): bad("no window (<figure>).")
+        if "<i" in head: bad("pebbles (<i>) in a headline belong to Småstein: add data-layout=\"pebbles\" or take them out.")
+    if layout == "rag" and re.search(r'<figure\b[^>]*class="(tiles|person|number)', art): bad("Trappa holds a photo, the hills or a logo: tiles, people and a number keep the default stack.")
+    if layout == "rag" and "<div class=\"card" in art: bad("Trappa has no card: the headline is the words, the window is the picture.")
     card = re.search(r'<div class="card[^"]*">(.*?)</div>\s*</figure>', art, re.S)
     if card and len(words(card.group(1))) > 30: bad(f"the card has {len(words(card.group(1)))} words: 30 at most, the rest goes in the caption.")
     for tag in re.findall(r'<[^>]*class="(?:fig|tile)"[^>]*>', art):

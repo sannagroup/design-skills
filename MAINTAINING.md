@@ -43,7 +43,7 @@ The skills teach a system and leave the composition to Claude. When someone repo
 
 Don't add templates back to fill in. A catalogue of finished layouts makes every deck look the same.
 
-**sanna-social is the exception, on purpose (7.0, 26 Nov 2026).** Ten free-form directions per post gave surprising sets but uneven quality, and every round added rules. Social now has one fixed system: Paper, a logo row and a two-line serif headline over one window, and six window types (photo, card on the hills, tiles, people, number, logo; logo added in 7.1, when the top-right label was taken out). The kit lays out every format from the same markup, and `build.py` rejects inline styles and unknown classes. Keep it that way: a new need is a new card body or window type in the kit, decided by the design owner, not a free composition. Fewer, better windows beat more of them.
+**sanna-social is the exception, on purpose (7.0, 26 Nov 2026).** Ten free-form directions per post gave surprising sets but uneven quality, and every round added rules. Social now has one fixed system: Paper, a logo row and a two-line serif headline over one window, six window types (photo, card on the hills, tiles, people, number, logo; logo added in 7.1, when the top-right label was taken out), and three layouts: the stack, Trappa and Småstein (7.1). A layout is one `data-layout` on the article, laid out by the kit in every format; `build.py` accepts only the layouts in its `LAYOUTS` list. The kit lays out every format from the same markup, and `build.py` rejects inline styles and unknown classes. Keep it that way: a new need is a new card body or window type in the kit, decided by the design owner, not a free composition. Fewer, better windows beat more of them.
 
 ## Releasing an update
 

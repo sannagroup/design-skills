@@ -185,3 +185,33 @@
 /* ── Art-filled icons (sanna.no's «Alt som er inkludert»): drawn by kit.js ──── */
 .art-icon { display: block; flex: none; }
 .art-icon svg { display: block; width: 100%; height: 100%; }
+
+/* ── Layouts: data-layout on the <article> (kit.js measures the type and shapes the picture to it) ── */
+.post[data-layout][data-format="wide"] { flex-direction: column; gap: 0; }
+.post[data-layout][data-format="wide"] > header { width: auto; padding-bottom: 0; }
+
+/* Trappa (rag): the headline stands bottom left; the window comes down beside it and steps once where the thought
+   changes. A frame, not a mask: photos and the logo tray stay sharp. */
+.post[data-layout="rag"] > header { position: static; }
+.post[data-layout="rag"] h1 { position: absolute; left: var(--m); margin: 0; z-index: 2; font-size: calc(72px * var(--s)); line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance; max-width: 60%; }
+.post[data-layout="rag"][data-format="square"] h1 { font-size: calc(64px * var(--s)); }
+.post[data-layout="rag"][data-format="wide"] h1 { font-size: calc(64px * var(--s)); max-width: 40%; }
+.post[data-layout="rag"][data-format="story"] h1 { max-width: 76%; }
+.post[data-layout="rag"] > figure { position: absolute; z-index: 1; margin: 0; flex: none; border-radius: 0; }
+.post[data-layout="rag"] > figure::after { display: none; }
+.post[data-layout="rag"] > figure.logo { box-sizing: border-box; }
+.post[data-layout="rag"] .edge { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+
+/* Småstein (pebbles): no window. The headline is as big as the post allows, with one or two pebbles of the blurred
+   hills set in it as if they were words; an optional line of facts stands at the foot. */
+.post[data-layout="pebbles"] > header { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-start; }
+.post[data-layout="pebbles"] h1 { margin-top: calc(64px * var(--s)); line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
+.post[data-layout="pebbles"][data-format="wide"] h1 { margin-top: calc(48px * var(--s)); max-width: 92%; }
+.post[data-layout="pebbles"][data-format="story"] > header { margin-bottom: 340px; }
+.post[data-layout="pebbles"] > header > p { margin-top: auto; padding-top: calc(32px * var(--s)); font: 400 calc(30px * var(--s))/1.3 var(--sans); color: var(--body); }
+.post[data-layout="pebbles"] h1 i {
+  display: inline-block; vertical-align: baseline; height: .7em; width: 1.24em; margin: 0 .03em;
+  border-radius: 999px; background: var(--inset) 50% 70% / cover no-repeat;
+  box-shadow: inset 0 0 0 calc(2px * var(--s)) rgb(0 0 0 / .1);
+}
+.post[data-layout="pebbles"] h1 i[data-shape="round"] { width: .7em; }
