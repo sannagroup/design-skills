@@ -13,7 +13,7 @@ The plugin has one version, in `plugins/sanna-design-skills/.claude-plugin/plugi
 | sanna-slides | 7.1 | `python3 scripts/assemble.py study.html --slides examples/*.html`, then `node scripts/render.mjs study.html --strict`, and no «grid» hints |
 | sanna-social | 7.1 | `python3 scripts/build.py study.html --formats portrait,square,wide,story --option "A=arrangement.html" …` with every example (`--list` names them), then `node scripts/render.mjs study.html`, and look at every format |
 | sanna-docs | 4.0 | `python3 scripts/assemble.py examples/komponenter.html -o k.html` and every other example, then `node scripts/render.mjs k.html` (or open it in a browser and read `window.__QA`), and look at every page |
-| sanna-email | 2.2 | render one email from `project/` |
+| sanna-email | 2.3 | render one email from `project/` |
 | sanna-interface | 2.0 | a fresh agent building a screen in a real shadcn/ui project, in Lovable and locally; and its two CSS blocks rendered on a plain HTML page beside the platform's UI kit |
 | sanna-ux-writing | 1.1 | a fresh agent writing and reviewing real copy in Norwegian, with every fact traced to `references/facts.md` |
 

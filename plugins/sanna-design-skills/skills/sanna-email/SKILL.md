@@ -5,7 +5,7 @@ description: Makes, updates and migrates Sanna emails and Resend templates (e-po
 
 # Sanna email — Horizon
 
-Version 2.2 · 25 November 2026
+Version 2.3 · 1 December 2026
 
 All paths in this skill are relative to this skill's folder (the folder that
 holds this file).
@@ -14,12 +14,12 @@ Sanna is a Norwegian accounting firm. It sends transactional email from
 **`Hei <hei@mail.sanna.co>`** (reply-to `hei@sanna.co`) through **Resend
 templates**, written in React Email. **House style = Horizon**: one shared layout,
 `components/horizon.tsx`, draws everything — logo, card, title,
-landing-page buttons, sign-off, faded SANNA, and for marketing email the glyph
-landscape and footer. An email file supplies **copy only**.
+landing-page buttons, sign-off and faded SANNA. An email file supplies **copy
+only**.
 
 ## Rules you must not break
 
-1. **Copy-only email files.** Layout, colours, spacing, buttons, footer and art
+1. **Copy-only email files.** Layout, colours, spacing, buttons and art
    come from `HorizonEmail`. No inline styling in emails beyond `<Strong>`/`<A>`,
    no own copy of the layout. Layout changes go to the email owner
    (`references/components.md` → Changing the layout itself).
@@ -46,12 +46,11 @@ landscape and footer. An email file supplies **copy only**.
    Never ask for a key in the chat. Never send email.
 9. **Never PATCH HTML into a template made in Resend's visual editor (TipTap)** —
    it breaks the dashboard view for good. Create a new code template instead.
-10. **Transactional unless it's marketing.** An email about the reader's own
-    company, account or task (a request, a reminder, a receipt, a login link) is
-    transactional, the default: no glyph strip and no footer, because decorative
-    art and a newsletter footer push it into Gmail's Promotions tab, where a task
-    gets missed. Only news, campaigns and greetings pass `kind="marketing"`,
-    which adds both back.
+10. **No glyph strip and no footer, in any email.** News and greetings too:
+    every email ends on the sign-off and the faded SANNA. Decorative art and a
+    newsletter footer push an email into Gmail's Promotions tab, where a task
+    gets missed, and the old footer's «fordi du er kunde hos Sanna» was wrong
+    for anyone who isn't a customer yet. There is no `kind` prop.
 
 Full style (anatomy, tokens, type, buttons, art, copy, dark mode):
 `references/house-style.md`.
@@ -95,7 +94,7 @@ command from the working folder.
    every PNG: no one-word last title line, no split company name, no long
    hyphenated compound broken at its hyphen on 375 («MVA-/meldingen»; reword),
    buttons stacked on 375, a visible logo and wordmark in dark, and no glyph
-   strip or footer unless the email is `kind="marketing"`. Unloaded images are a sandbox warning, not an
+   strip or footer. Unloaded images are a sandbox warning, not an
    error. No browser (exit 2): skip this and deliver the HTML for the person to
    open.
 5. **Deliver** `emails/<name>.tsx`, `out/<name>.html`, `out/<name>-dark.html`, the
