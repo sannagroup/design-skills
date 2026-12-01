@@ -92,7 +92,7 @@ A real person's words in a card are an illustration of the product: ask the pers
 
 ## Tiles
 
-Two, three or four. With three, the first runs across the top.
+Two, three or four. With three, the first runs across the top. The kit fills each icon with a blurred `-soft` copy of the hills; a `data-art` on a tile must name a `-soft` file too.
 
 ```html
 <figure class="tiles">
@@ -127,12 +127,12 @@ First names, as on sanna.no; the role in one or two words.
 
 ```html
 <figure class="number">
-  <strong class="fig" data-art="pillars-1">2 100</strong>
+  <strong class="fig">2 100</strong>
   <figcaption>kunder <span>siden høsten 2025</span></figcaption>
 </figure>
 ```
 
-At most five characters («2 100», «3M», «4 d»). The caption: the unit in ink, then a few words in grey.
+At most five characters («2 100», «3M», «4 d»). The caption: the unit in ink, then a few words in grey. The figure is filled with a blurred copy of the hills (`pillars-1-soft` unless you name another `-soft` file in `data-art`): a picture seen through a mask is always blurred, so the shape reads first and the picture only as colour.
 
 ## Logo
 

@@ -119,6 +119,11 @@ def check(label, art):
     if not re.search(r'<figure\b', art): bad("no window (<figure>).")
     card = re.search(r'<div class="card[^"]*">(.*?)</div>\s*</figure>', art, re.S)
     if card and len(words(card.group(1))) > 30: bad(f"the card has {len(words(card.group(1)))} words: 30 at most, the rest goes in the caption.")
+    for tag in re.findall(r'<[^>]*class="(?:fig|tile)"[^>]*>', art):
+        m = re.search(r'data-art="([^"]+)"', tag)
+        if m and not m.group(1).endswith("-soft"):
+            bad(f"«{m.group(1)}» is used as a mask (the number or a tile icon): a picture inside a mask is always blurred. "
+                f"Use a -soft copy ({', '.join(SOFT + ['panel-meadow-soft'])}), or leave data-art out and the kit picks one.")
     tiles = len(re.findall(r'class="tile"', art))
     if tiles and not 2 <= tiles <= 4: bad(f"{tiles} tiles: two, three or four.")
     every = re.sub(r"<[^>]+>", " ", art)
@@ -140,7 +145,7 @@ def option(name, frag, formats, seed):
     if 'class="tiles"' in text:
         for n in SOFT: used[f"art/{n}"] = find("art", n, base)
     if 'class="fig"' in text and 'data-art=' not in re.search(r'<[^>]*class="fig"[^>]*>', text).group(0):
-        used["art/pillars-1"] = find("art", "pillars-1", base)
+        used["art/pillars-1-soft"] = find("art", "pillars-1-soft", base)
     for i, a in enumerate(arts):
         check(f"{name}{f' {i + 1}' if len(arts) > 1 else ''}", a)
     slots = []

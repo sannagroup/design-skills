@@ -107,7 +107,7 @@ Pick one per post. `references/markup.md` has the markup for each; `examples/` h
 - **Each photo once in a set** of options.
 - Every real person on a post needs their permission. Never a real photo under an invented name.
 
-**The hills** are sanna.no's own illustrations, in `assets/art/`. They read greenest low in the picture: `panel-meadow`, `panel-green` and `frame-1` at `data-pos="50% 85%"`. A card stands on the horizon or on the grass, never in empty sky.
+**The hills** are sanna.no's own illustrations, in `assets/art/`. They read greenest low in the picture: `panel-meadow`, `panel-green` and `frame-1` at `data-pos="50% 85%"`. A card stands on the horizon or on the grass, never in empty sky. **A picture inside a mask is always blurred:** the number and the tile icons are filled with the `-soft` copies, so the shape reads first and the picture only as colour. The build rejects a sharp one there.
 
 **Logos** are in `assets/logos/` in their own colours (Sanna's customers and the accounting systems). For a new partner, fetch the colour logo from their website, save it next to the fragment and use `data-with="their.svg"`; if you can't find it, ask for it. Never draw one.
 

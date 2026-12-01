@@ -60,7 +60,7 @@ function draw(post) {
 /* The number as type filled with the hills: an SVG cropped to the text's own box, so it fills the tray's width. */
 function numberArt(el) {
   if (el.querySelector("svg")) return;
-  const text = el.textContent.trim(), art = asset("art", el.dataset.art || "pillars-1"), id = `nm${++maskN}`;
+  const text = el.textContent.trim(), art = asset("art", el.dataset.art || "pillars-1-soft"), id = `nm${++maskN}`;
   const safe = text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   el.setAttribute("role", "img"); el.setAttribute("aria-label", text);
   el.innerHTML = `<svg viewBox="0 0 1000 200" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><text x="0" y="160" font-family="Geist" font-weight="500" font-size="200" letter-spacing="-9">${safe}</text></svg>`;
