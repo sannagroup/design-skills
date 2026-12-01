@@ -43,7 +43,7 @@ Guard rails come from **checks, not templates**. The render scripts count orange
   scripts/              run, don't read: assemble (kit + your fragment → file), render/check
 ```
 
-sanna-email has its own shape (a React Email project) and is not part of this restructure. sanna-social (7.0) keeps its kit as `assets/kit.css`, `assets/kit.js` and `assets/board.html`, its pictures in `assets/photos/`, `assets/art/` and `assets/logos/`, and `scripts/build.py` in place of assemble: it is a fixed system of five windows rather than free composition (MAINTAINING.md says why). sanna-interface is one SKILL.md plus `assets/fonts/`, with no kit or examples: it builds into real app codebases, and Lovable stores only that one file. sanna-ux-writing is SKILL.md plus `references/`: it makes text, not files, so it has no kit, fonts, examples or scripts.
+sanna-email has its own shape (a React Email project) and is not part of this restructure. sanna-social (7.1) keeps its kit as `assets/kit.css`, `assets/kit.js` and `assets/board.html`, its pictures in `assets/photos/`, `assets/art/` and `assets/logos/`, and `scripts/build.py` in place of assemble: it is a fixed system of six windows rather than free composition (MAINTAINING.md says why). sanna-interface is one SKILL.md plus `assets/fonts/`, with no kit or examples: it builds into real app codebases, and Lovable stores only that one file. sanna-ux-writing is SKILL.md plus `references/`: it makes text, not files, so it has no kit, fonts, examples or scripts.
 
 Rules:
 - **References are one level deep.** SKILL.md links to every file Claude may need. Reference files don't send Claude to further files.

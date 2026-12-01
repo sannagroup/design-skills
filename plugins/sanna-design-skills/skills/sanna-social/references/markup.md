@@ -1,6 +1,6 @@
 # The parts
 
-A post is one `<article class="post">` with a `<header>` and one `<figure>`, the window. Write only these elements and classes: the kit sets every size, colour and margin, and the build fails on a `style` attribute or a class it doesn't know. The same markup is laid out in every format.
+A post is one `<article class="post">` with a `<header>` and one `<figure>`, the window (a Småstein post has none). Write only these elements and classes: the kit sets every size, colour and margin, and the build fails on a `style` attribute or a class it doesn't know. The same markup is laid out in every format.
 
 - [The article and the header](#the-article-and-the-header)
 - [Photo](#photo)
@@ -8,7 +8,10 @@ A post is one `<article class="post">` with a `<header>` and one `<figure>`, the
 - [Tiles](#tiles)
 - [People](#people)
 - [Number](#number)
+- [Logo](#logo)
 - [A quote](#a-quote)
+- [Trappa: the window steps round the headline](#trappa-the-window-steps-round-the-headline)
+- [Småstein: pebbles in the headline](#småstein-pebbles-in-the-headline)
 - [A carousel](#a-carousel)
 - [Names you can use](#names-you-can-use)
 
@@ -18,7 +21,6 @@ A post is one `<article class="post">` with a `<header>` and one `<figure>`, the
 <article class="post" aria-label="Every word on the post, then what the picture shows. This is the alt text.">
   <header>
     <div class="logos"></div>                        <!-- Sanna's logo. With a partner: data-with="heist" data-alt="Heist" -->
-    <p class="label">10. desember</p>                <!-- optional: one to three words, top right -->
     <h1>The news, in ink. <em>The second line, in orange.</em></h1>
   </header>
   <figure …>…</figure>
@@ -26,7 +28,7 @@ A post is one `<article class="post">` with a `<header>` and one `<figure>`, the
 ```
 
 - **The logo row** is drawn by the kit. `data-with` adds «×» and the partner's logo (a name from `assets/logos/`, or a file next to the fragment: `data-with="their-logo.svg"`). Use it when the post is about the two of you and the window doesn't show their logo already. The two logos should weigh the same by eye, not by box: a wordmark with a descender or a light weight looks small, a solid mark looks big. `data-size="1.3"` scales theirs (0.6–1.6); look at the post and adjust.
-- **The label** is a date, a place or what the post is («Vi ansetter», «Ny kunde», «Oslo»). Leave it out when the headline says it.
+- **Nothing else in the header.** No label or tag top right: the headline says what the post is, and a date or place goes in the card or the caption.
 - **The headline** has exactly one `<em>`: its second line.
 
 ## Photo
@@ -92,7 +94,7 @@ A real person's words in a card are an illustration of the product: ask the pers
 
 ## Tiles
 
-Two, three or four. With three, the first runs across the top.
+Two, three or four. With three, the first runs across the top. The kit fills each icon with a blurred `-soft` copy of the hills; a `data-art` on a tile must name a `-soft` file too.
 
 ```html
 <figure class="tiles">
@@ -127,12 +129,22 @@ First names, as on sanna.no; the role in one or two words.
 
 ```html
 <figure class="number">
-  <strong class="fig" data-art="pillars-1">2 100</strong>
+  <strong class="fig">2 100</strong>
   <figcaption>kunder <span>siden høsten 2025</span></figcaption>
 </figure>
 ```
 
-At most five characters («2 100», «3M», «4 d»). The caption: the unit in ink, then a few words in grey.
+At most five characters («2 100», «3M», «4 d»). The caption: the unit in ink, then a few words in grey. The figure is filled with a blurred copy of the hills (`pillars-1-soft` unless you name another `-soft` file in `data-art`): a picture seen through a mask is always blurred, so the shape reads first and the picture only as colour.
+
+## Logo
+
+```html
+<figure class="logo">
+  <div class="logos" data-with="tripletex" data-alt="Tripletex"></div>
+</figure>
+```
+
+A partner's or a new customer's logo alone, big, in the warm tray. The kit draws theirs without Sanna's: Sanna stays alone in the logo row above, so each logo shows once. Every logo fills the same box, so a light wordmark and a solid mark come out the same size; if one still looks heavy, `data-size="0.85"` (0.6–1.6). Their logo in its own colours, from `assets/logos/` or their website, saved next to the fragment (`data-with="their.svg"`). Never draw one.
 
 ## A quote
 
@@ -148,6 +160,43 @@ The customer's words are the headline, verbatim, in «guillemets». The `<em>` g
 ```
 
 Use the shorter quotes in `references/facts.md`: five lines at most.
+
+## Trappa: the window steps round the headline
+
+`data-layout="rag"` on the article. The markup is the stack's; the kit stands the headline in the bottom-left corner and brings the window down beside it, stepping once where the thought changes (at the `<em>`).
+
+```html
+<article class="post" data-layout="rag" aria-label="…">
+  <header>
+    <div class="logos"></div>
+    <h1>Regnskapsfører i&nbsp;Oslo. <em>Fire dager i uka, full lønn og bonus.</em></h1>
+  </header>
+  <figure data-photo="desk-smile" data-pos="35% 40%" data-alt="…"></figure>    <!-- or data-art="panel-meadow", or class="logo" -->
+</article>
+```
+
+- **The window** is a photo, the hills or a logo in the tray (`<figure class="logo"><div class="logos" data-with="heist" data-alt="Heist"></div></figure>`). It is a frame, not a mask, so the picture stays sharp. No card, tiles, people or number: those keep the stack.
+- **The crop:** the headline covers the window's bottom-left corner, so pick a photo whose faces sit top or right, and move it with `data-pos`. Look at every format: the corner is a different size in each.
+- **The headline** breaks into short lines on its own; a `&nbsp;` keeps a pair like «i&nbsp;Oslo» together.
+
+## Småstein: pebbles in the headline
+
+`data-layout="pebbles"` on the article, and no `<figure>`: the pebbles are the pictures. The kit sets the headline as big as the format allows.
+
+```html
+<article class="post" data-layout="pebbles" aria-label="… and what the pebbles show">
+  <header>
+    <div class="logos"></div>
+    <h1>Dere er <i data-art="frame-1-soft" data-pos="50% 80%"></i> blitt mange. <em>Takk for <i data-art="pillars-0-soft" data-shape="round"></i> tilliten.</em></h1>
+    <p>2 100 kunder på drøyt ett år</p>
+  </header>
+</article>
+```
+
+- **A pebble** is an empty `<i data-art="…-soft">` between two words: a pill, or a circle with `data-shape="round"`. One or two per post, at most one per line of thought. One at the start of a line works well.
+- **Hills only, always blurred:** a pebble is a mask, so it takes a `-soft` copy of the hills, never a photo or a face. `data-pos` picks the part of the picture (`50% 80%` for green).
+- **The line of facts** (`<p>`, optional) stands at the foot in Geist 30: the number, the date, the four things included. Five or six words.
+- **Words:** this layout leans on them, so they must carry the post alone. Long words («driftsselskapet», «regnskapsfører») make the headline smaller: the build still holds it, but look.
 
 ## A carousel
 

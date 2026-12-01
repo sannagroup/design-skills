@@ -55,12 +55,13 @@ function draw(post) {
     tiles.querySelectorAll(".tile[data-icon]").forEach((t, i) => t.querySelector(".art-icon") || t.insertAdjacentHTML("afterbegin", artIcon(t.dataset.icon, t.dataset.art || SOFT[(i + offset) % SOFT.length])));
   }
   post.querySelectorAll(".number .fig").forEach(numberArt);
+  arrange(post);
 }
 
 /* The number as type filled with the hills: an SVG cropped to the text's own box, so it fills the tray's width. */
 function numberArt(el) {
   if (el.querySelector("svg")) return;
-  const text = el.textContent.trim(), art = asset("art", el.dataset.art || "pillars-1"), id = `nm${++maskN}`;
+  const text = el.textContent.trim(), art = asset("art", el.dataset.art || "pillars-1-soft"), id = `nm${++maskN}`;
   const safe = text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   el.setAttribute("role", "img"); el.setAttribute("aria-label", text);
   el.innerHTML = `<svg viewBox="0 0 1000 200" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><text x="0" y="160" font-family="Geist" font-weight="500" font-size="200" letter-spacing="-9">${safe}</text></svg>`;
@@ -71,17 +72,102 @@ function numberArt(el) {
 }
 
 
+/* ── Layouts: data-layout on the <article> lets the words and the picture share one form ──────────
+   «rag» (Trappa): the headline stands bottom left and the window comes down beside it, stepping once where the thought changes.
+   «pebbles» (Småstein): no window; pebbles of the blurred hills sit in a big headline as if they were words. */
+const num = (el, v) => {   // a length custom property (often a calc()) in px, measured
+  const probe = document.createElement("i"); probe.style.cssText = `position:absolute;visibility:hidden;width:var(${v});height:0`;
+  el.append(probe); const w = probe.offsetWidth; probe.remove(); return w;
+};
+function rect(post, el) {   // a box in the post's own pixels, whatever the board's scale
+  const p = post.getBoundingClientRect(), r = el.getBoundingClientRect(), k = p.width / post.offsetWidth;
+  return { x: (r.left - p.left) / k, y: (r.top - p.top) / k, r: (r.right - p.left) / k, b: (r.bottom - p.top) / k };
+}
+function textLines(post, el) {   // each line of a block of text: its right ink end, top and bottom
+  const p = post.getBoundingClientRect(), k = p.width / post.offsetWidth, out = [];
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), range = document.createRange();
+  for (let n; (n = walk.nextNode());) {
+    range.selectNodeContents(n);
+    for (const r of range.getClientRects()) {
+      if (r.width < 2) continue;
+      const box = { r: (r.right - p.left) / k, t: (r.top - p.top) / k, b: (r.bottom - p.top) / k };
+      const line = out.find(l => Math.abs((l.t + l.b) / 2 - (box.t + box.b) / 2) < (box.b - box.t) / 2);
+      if (line) { line.r = Math.max(line.r, box.r); line.t = Math.min(line.t, box.t); line.b = Math.max(line.b, box.b); } else out.push(box);
+    }
+  }
+  return out;
+}
+function roundPath(pts, r) {   // a polygon with every corner rounded, as an SVG path
+  pts = pts.filter((p, i) => { const q = pts[(i + 1) % pts.length]; return Math.hypot(q[0] - p[0], q[1] - p[1]) > .5; });
+  let d = ""; const n = pts.length, f = v => v.toFixed(1);
+  for (let i = 0; i < n; i++) {
+    const a = pts[(i - 1 + n) % n], p = pts[i], b = pts[(i + 1) % n];
+    const da = Math.hypot(a[0] - p[0], a[1] - p[1]), db = Math.hypot(b[0] - p[0], b[1] - p[1]), rr = Math.min(r, da / 2, db / 2);
+    const s = [p[0] + (a[0] - p[0]) * rr / da, p[1] + (a[1] - p[1]) * rr / da], e = [p[0] + (b[0] - p[0]) * rr / db, p[1] + (b[1] - p[1]) * rr / db];
+    const c1 = [s[0] + (p[0] - s[0]) * .56, s[1] + (p[1] - s[1]) * .56], c2 = [e[0] + (p[0] - e[0]) * .56, e[1] + (p[1] - e[1]) * .56];
+    d += `${i ? "L" : "M"}${f(s[0])} ${f(s[1])}C${f(c1[0])} ${f(c1[1])} ${f(c2[0])} ${f(c2[1])} ${f(e[0])} ${f(e[1])}`;
+  }
+  return d + "Z";
+}
+
+/* Trappa: the picture takes the shape the words leave. The covered corner is a photo's floor, not its faces. */
+function rag(post) {
+  const fig = post.querySelector(":scope > figure"), h1 = post.querySelector("h1"), f = post.dataset.format;
+  const W = post.offsetWidth, H = post.offsetHeight, m = num(post, "--m"), s = num(post, "--s") || 1, r = num(post, "--r");
+  const logos = rect(post, post.querySelector(":scope > header > .logos"));
+  const top = logos.b + 40 * s, left = m, Wf = W - 2 * m, Hf = H - m - top;
+  Object.assign(fig.style, { left: `${left}px`, top: `${top}px`, width: `${Wf}px`, height: `${Hf}px` });
+  h1.style.bottom = `${f === "story" ? 344 : m}px`;   // a story's reply bar covers the bottom 340
+  const lines = textLines(post, h1); if (!lines.length) return;
+  const gx = 52 * s, gy = 46 * s, em = h1.querySelector("em"), split = em ? rect(post, em).y + 2 : Infinity;
+  const block = ls => ls.length ? { r: Math.min(Wf, Math.max(...ls.map(l => l.r)) - left + gx), t: Math.min(...ls.map(l => l.t)) - top, b: Math.max(...ls.map(l => l.b)) - top } : null;
+  const one = block(lines.filter(l => l.t < split)), two = block(lines.filter(l => l.t >= split));
+  if (one && two && Math.abs(one.r - two.r) < W / 6) one.r = two.r = Math.max(one.r, two.r);   // a jog smaller than a sixth is evened out
+  const first = one || two, T = first.t - gy + (first.b - first.t) * .1, pts = [[0, 0], [Wf, 0], [Wf, Hf]];
+  if (one && two) { pts.push([two.r, Hf]); if (one.r !== two.r) { const mid = (one.b + two.t) / 2; pts.push([two.r, mid], [one.r, mid]); } }
+  else pts.push([first.r, Hf]);
+  pts.push([first.r, T], [0, T]);
+  const d = roundPath(pts, r);
+  fig.style.clipPath = `path("${d}")`;
+  fig.querySelector(".edge") || fig.insertAdjacentHTML("beforeend", `<svg class="edge" viewBox="0 0 ${Wf} ${Hf}" aria-hidden="true"><path d="${d}" fill="none" stroke="rgb(0 0 0 / .1)" stroke-width="${4 * s}"/></svg>`);
+  if (fig.matches(".logo")) fig.style.paddingBottom = `${Hf - T}px`;   // the logo sits in the open part of the tray
+}
+
+/* Småstein: the headline as big as the format allows (largest size that fits, by halving); the pebbles are filled by the kit */
+function pebbles(post) {
+  const h1 = post.querySelector("h1"), head = post.querySelector(":scope > header"), f = post.dataset.format;
+  h1.querySelectorAll("i").forEach(i => {
+    i.setAttribute("aria-hidden", "true");
+    const src = i.dataset.art ? asset("art", i.dataset.art) : ""; if (src) i.style.backgroundImage = `url("${src}")`;
+    if (i.dataset.pos) i.style.backgroundPosition = i.dataset.pos;
+  });
+  const max = { portrait: 176, square: 140, wide: 160, story: 184 }[f] || 160, most = { portrait: 6, square: 5, wide: 4, story: 7 }[f] || 6;
+  const ok = px => { h1.style.fontSize = px + "px"; return head.scrollHeight <= head.clientHeight + 1 && h1.scrollWidth <= h1.clientWidth + 1 && h1.offsetHeight / (px * 1.02) < most + .5; };
+  let lo = 56, hi = max;
+  if (ok(lo)) for (let k = 0; k < 16; k++) { const mid = (lo + hi) / 2; ok(mid) ? lo = mid : hi = mid; }
+  h1.style.fontSize = Math.floor(lo) + "px";
+}
+
+function arrange(post) {
+  const L = post.dataset.layout; if (!L || post.dataset.laid) return; post.dataset.laid = 1;
+  ({ rag, pebbles })[L]?.(post);
+}
+
 /* What a script can see is wrong with a laid-out post: the render script prints it under each picture. */
 function check(post) {
   const out = [], R = el => el.getBoundingClientRect(), k = R(post).width / post.offsetWidth;
   const h1 = post.querySelector("h1"), fig = post.querySelector(":scope > figure"), card = post.querySelector(".card");
-  if (h1) { const lines = Math.round(R(h1).height / k / parseFloat(getComputedStyle(h1).lineHeight)); const max = h1.classList.contains("quote") ? 5 : 4; if (lines > max) out.push(`the headline runs to ${lines} lines: ${max} at most, so cut words`); }
-  if (fig && post.dataset.format !== "wide" && R(fig).height / R(post).height < 0.42) out.push("the window is under 42 % of the post: too many words above it");
+  if (h1 && post.dataset.layout !== "pebbles") { const lines = Math.round(R(h1).height / k / parseFloat(getComputedStyle(h1).lineHeight)); const max = h1.classList.contains("quote") ? 5 : 4; if (lines > max) out.push(`the headline runs to ${lines} lines: ${max} at most, so cut words`); }
+  if (fig && !post.dataset.layout && post.dataset.format !== "wide" && R(fig).height / R(post).height < 0.42) out.push("the window is under 42 % of the post: too many words above it");
   if (card && fig) { const c = R(card), f = R(fig); if (c.top < f.top + 12 * k || c.bottom > f.bottom - 12 * k) out.push("the card does not fit in its window: fewer rows, or shorter lines"); }
   post.querySelectorAll(".tile, .card li, .card .logos, .person figcaption").forEach(el => { if (el.scrollHeight > el.clientHeight + 8 || el.scrollWidth > el.clientWidth + 4) out.push(`text is cut off in «${el.textContent.trim().slice(0, 30)}»`); });
   post.querySelectorAll("img").forEach(im => { if (!im.naturalWidth) out.push(`a picture did not load (${(im.alt || im.getAttribute("src") || "").slice(0, 40)})`); });
-  const label = post.querySelector(".label"), logos = post.querySelector("header .logos");
-  if (label && logos) { const a = R(label), b = R(logos.lastElementChild || logos); if (a.top < b.bottom && a.bottom > b.top && a.left < b.right + 24 * k) out.push("the label runs into the logos: shorten it"); }
+  if (post.dataset.layout) {   // the words never leave the post, and in a story they stay 340 clear of the bottom
+    const P = R(post); post.querySelectorAll("h1, header > p, .logos").forEach(el => { const r = R(el), t = el.textContent.trim().slice(0, 30);
+      if (r.left < P.left - 1 || r.right > P.right + 1 || r.top < P.top - 1 || r.bottom > P.bottom + 1) out.push(`«${t}» runs off the post`);
+      if (post.dataset.format === "story" && (P.bottom - r.bottom) / k < 330) out.push(`«${t}» is under the story's reply bar`); });
+    if (h1 && parseFloat(getComputedStyle(h1).fontSize) < 56) out.push("the headline came out small: fewer words");
+  }
   return out;
 }
 

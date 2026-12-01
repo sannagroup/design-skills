@@ -43,6 +43,6 @@ sanna.no's illustrations: green rolling hills with pale and ochre peaks under a 
 | `inset-0` … `inset-3`, `pillars-0` … `pillars-2` | wide | Pale dunes behind the grass | A wide window, 16:9; crop low (`50% 90%`) and zoom 1.2 for green |
 | `row-ask`, `row-unsure` | very wide | A meadow with blue flowers in front | 16:9 and link images |
 | `qs-engevik`, `qs-schirmer`, `qs-mats`, `qs-karen`, `qs-peder`, `qs-kjetil`, `qs-mathias` | tall | The quoted customers, in smooth sepia | A quote, only with that customer's own words (`references/facts.md`) |
-| `*-soft` | | Blurred copies | Only inside a tile's icon; the kit picks them |
+| `*-soft` | | Blurred copies | Inside every mask: the number and the tile icons. The kit picks them; `build.py` rejects a sharp picture there |
 
 Green first: a post about people and good news wants grass, not desert. Look at the crop.
