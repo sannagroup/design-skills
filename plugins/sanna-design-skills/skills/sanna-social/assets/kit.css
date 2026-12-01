@@ -32,7 +32,7 @@
 .post[data-format="wide"]   { --s: 1.2; width: 1920px; height: 1080px; flex-direction: row; gap: calc(88px * var(--s)); --m: calc(72px * var(--s)); }
 .post[data-format="story"]  { height: 1920px; padding: 250px var(--m) 0; --s: 1.04; }
 
-/* ── Header: the logo row, an optional label, the headline ───────────────────── */
+/* ── Header: the logo row and the headline ─────────────────────────────────── */
 .post > header { position: relative; flex: none; }
 .post[data-format="wide"] > header { width: 42%; display: flex; flex-direction: column; justify-content: space-between; padding-bottom: calc(8px * var(--s)); }
 
@@ -43,12 +43,6 @@
 .logos .x { font: 300 calc(34px * var(--s))/1 var(--sans); color: var(--grey); transform: translateY(calc(-2px * var(--s))); }
 .logos img { height: calc(38px * var(--s) * var(--k, 1)); max-width: calc(260px * var(--s)); object-fit: contain; object-position: left center; }
 
-.label {
-  position: absolute; top: 0; right: 0; height: calc(40px * var(--s));
-  display: flex; align-items: center;
-  font: 500 calc(28px * var(--s))/1 var(--sans); color: var(--body); letter-spacing: -0.01em;
-}
-
 .post h1 {
   margin-top: calc(52px * var(--s));
   font: 400 calc(64px * var(--s))/1.06 var(--serif); letter-spacing: -0.02em;
@@ -56,8 +50,6 @@
 }
 .post h1 em { display: block; font-style: normal; color: var(--orange); }
 .post[data-format="wide"] h1 { margin-top: 0; font-size: calc(56px * var(--s)); }
-/* 16:9: the label sits under the logo row, so a partner's logo never runs into it */
-.post[data-format="wide"] .label { top: calc(58px * var(--s)); right: auto; left: 0; }
 
 /* A quote is the headline: a little smaller, the second line grey, never orange. */
 .post h1.quote { font-size: calc(54px * var(--s)); line-height: 1.12; text-wrap: pretty; }
@@ -180,6 +172,15 @@
 .number .fig svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .number figcaption { font: 500 calc(36px * var(--s))/1.2 var(--sans); letter-spacing: -0.025em; color: var(--ink); }
 .number figcaption span { color: var(--grey); }
+
+/* ── Logo: a partner's or customer's logo alone, big, in the warm tray ────────
+   Every logo fills the same box, so a light wordmark and a solid mark look the same size. */
+.post > figure.logo { background: var(--tray); display: grid; place-items: center; }
+.post > figure.logo::after { display: none; }
+.logo .logos { height: auto; gap: 0; }
+.logo .logos .sanna, .logo .logos .x { display: none; }
+.logo .logos img { width: calc(560px * var(--s) * var(--k, 1)); height: calc(190px * var(--s) * var(--k, 1)); max-width: none; object-fit: contain; object-position: center; }
+.post[data-format="wide"] > figure.logo .logos img { width: calc(480px * var(--s) * var(--k, 1)); }
 
 /* ── Art-filled icons (sanna.no's «Alt som er inkludert»): drawn by kit.js ──── */
 .art-icon { display: block; flex: none; }

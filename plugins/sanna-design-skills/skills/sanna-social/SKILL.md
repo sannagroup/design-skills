@@ -1,11 +1,11 @@
 ---
 name: sanna-social
-description: "Makes Sanna's social posts in sanna.no's look: LinkedIn by default (LinkedIn-innlegg, feed images, carousels), and Instagram, stories, X or Facebook when asked. Use whenever someone asks for a Sanna post, innlegg or SoMe image, in Norwegian or English: events, partnerships, new customers, hiring, launches, milestones, customer quotes, team and culture, tips, deadlines, greetings. One simple system that holds every time: Paper, a logo row and a two-line Geist Serif headline (ink, then orange) over one framed window. The window holds a real photo, sanna.no's green hills with one lit Sanna card on them, icon tiles filled with the art, people with their names, or a number filled with the hills. Builds a board of four options, each in 4:5, 1:1, 16:9 and story, with PNG downloads, and writes captions and alt text. Needs no other skill."
+description: "Makes Sanna's social posts in sanna.no's look: LinkedIn by default (LinkedIn-innlegg, feed images, carousels), and Instagram, stories, X or Facebook when asked. Use whenever someone asks for a Sanna post, innlegg or SoMe image, in Norwegian or English: events, partnerships, new customers, hiring, launches, milestones, customer quotes, team and culture, tips, deadlines, greetings. One simple system that holds every time: Paper, a logo row and a two-line Geist Serif headline (ink, then orange) over one framed window. The window holds a real photo, sanna.no's green hills with one lit Sanna card on them, icon tiles filled with the art, people with their names, a number filled with the hills, or a partner's logo. Builds a board of four options, each in 4:5, 1:1, 16:9 and story, with PNG downloads, and writes captions and alt text. Needs no other skill."
 ---
 
 # Sanna on social
 
-**Version 7.0 · 26 November 2026.** Paths are relative to this folder. Write your files in your own working folder.
+**Version 7.1 · 1 December 2026.** Paths are relative to this folder. Write your files in your own working folder.
 
 One system, held the same in every post. That is what makes a feed look like one brand: not a new idea every time, but the same frame, the same type and the same few windows, used with good words and good pictures. The kit sets every size, colour and margin. You choose the window, write the words and pick the picture.
 
@@ -15,7 +15,7 @@ One system, held the same in every post. That is what makes a feed look like one
 
 ```
 ┌──────────────────────────────┐
-│ ⚡SANNA [× partner]   label  │  the logo row, 40 px high
+│ ⚡SANNA [× partner]          │  the logo row, 40 px high
 │                              │
 │ The news, in ink.            │  the headline: Geist Serif 64
 │ The second line, in orange.  │
@@ -23,7 +23,7 @@ One system, held the same in every post. That is what makes a feed look like one
 │ │                          │ │  the window: a framed picture,
 │ │   photo · card on the    │ │  about two thirds of the post
 │ │   hills · tiles · people │ │
-│ │   · a number             │ │
+│ │   · a number · a logo    │ │
 │ ╰──────────────────────────╯ │
 └──────────────────────────────┘
 ```
@@ -60,14 +60,13 @@ The kit draws all of this. Know it so you can judge the result.
 | A quote as headline | Geist Serif 400 | 54 | ink, then grey |
 | Card or tile title | Geist 500, −3 % | 40 · 36 | ink, then grey |
 | Text in a card | Geist 400 | 30 | ink; times and meta in grey |
-| Label (top right) | Geist 500 | 28 | body brown |
 | Logo row | the glyph and SANNA | 40 high | ink; a partner's logo in its own colours |
 
-Nothing in between, nothing smaller than 24. Six sizes in all, and a post uses three or four of them.
+Nothing in between, nothing smaller than 24. Five sizes in all, and a post uses three or four of them. Nothing goes top right: no label or tag, because the headline says what the post is.
 
 **Colours:** Paper `#FCFAF4` · tray `#F2EDE3` · ink `#2F1602` (never black) · body `#5E4F44` · grey `#9C8F84` · orange `#FF5A00` «Ember», once per post · green `#9EAB29` only in a card's status pill.
 
-## The five windows
+## The six windows
 
 Pick one per post. `references/markup.md` has the markup for each; `examples/` has one finished post each.
 
@@ -78,6 +77,7 @@ Pick one per post. `references/markup.md` has the markup for each; `examples/` h
 | **Tiles** | Two to four white tiles in a warm tray, each with an icon filled with the hills and a short title | What's included, what a partnership brings, a programme, three tips |
 | **People** | One or two people, photo and name under it, in a warm tray | A new colleague, the speakers, the accountants |
 | **Number** | One number filled with the hills, in a warm tray, with a short caption | A milestone, funding, a result |
+| **Logo** | A partner's or customer's logo alone, big, in a warm tray. Sanna stays alone in the logo row | A partnership, a new customer |
 
 **One window, one thing in it.** One card on the hills, not two; one photo, not a grid. If a post needs more, it is a caption or a carousel.
 
@@ -85,10 +85,10 @@ Pick one per post. `references/markup.md` has the markup for each; `examples/` h
 
 | The post is about | Do this (four options: start here) |
 |---|---|
-| **An event** (seminar, meetup, frokost, webinar) | Card: bar «Arrangement», pill «Gratis» or «Påmelding åpen», title, rows for date and time, place, who. Label: the date. · Photo from an earlier event (`event-*`). · People: the speakers. · Tiles: the programme |
-| **A partnership** | Card: lockup, SANNA × theirs. · Logo row with theirs and a photo of the two teams. · Tiles: what it means for customers. · Photo of their team, if they send one |
-| **A new customer** | Card: lockup, bar «Ny kunde». · Logo row with theirs and their team's photo (ask for it). · A quote from them, if they have given one |
-| **Hiring** | Photo of the place or a colleague, label «Vi ansetter», the role in the headline. · Card: the role, rows for what you get. · People: who they'll work with |
+| **An event** (seminar, meetup, frokost, webinar) | Card: bar «Arrangement», pill «Gratis» or «Påmelding åpen», title, rows for date and time, place, who. · Photo from an earlier event (`event-*`). · People: the speakers. · Tiles: the programme |
+| **A partnership** | Logo: theirs, big, in the tray. · Card: lockup, SANNA × theirs. · Logo row with theirs and a photo of the two teams. · Tiles: what it means for customers. · Photo of their team, if they send one |
+| **A new customer** | Logo: theirs, big, in the tray. · Card: lockup, bar «Ny kunde». · Logo row with theirs and their team's photo (ask for it). · A quote from them, if they have given one |
+| **Hiring** | Photo of the place or a colleague, the role in the headline so it reads as a job at a glance. · Card: the role, rows for what you get. · People: who they'll work with |
 | **A launch or a feature** | Card: the product, as on sanna.no (a status pill, rows with green ticks). · Tiles: what it does |
 | **A milestone or funding** | Number. · Photo of the whole team. · Card: the number in a sentence |
 | **Team and culture** | Photo, often bleed. · People |

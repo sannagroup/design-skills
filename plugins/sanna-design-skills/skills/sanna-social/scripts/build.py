@@ -22,8 +22,8 @@ RANGES = {
                  "U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
 }
 SOFT = ["pillars-0-soft", "frame-1-soft", "pillars-2-soft", "inset-2-green-soft", "frame-0-soft", "pillars-1-soft", "frame-2-soft", "inset-0-peach-soft"]
-CLASSES = {"post", "logos", "label", "quote", "by", "bleed", "pic", "card", "lockup", "bar", "pill", "body", "msg", "me", "who",
-           "tiles", "tile", "person", "frame", "pair", "number", "fig"}
+CLASSES = {"post", "logos", "quote", "by", "bleed", "pic", "card", "lockup", "bar", "pill", "body", "msg", "me", "who",
+           "tiles", "tile", "person", "frame", "pair", "number", "fig", "logo"}
 THREAT = re.compile(r"\b(innbrudd|angrep|trussel|svindel|frykt|farlig|panikk|krise|bot|straff|risiko|hacker)\w*", re.I)
 problems = []
 

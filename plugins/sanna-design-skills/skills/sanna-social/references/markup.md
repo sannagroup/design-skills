@@ -8,6 +8,7 @@ A post is one `<article class="post">` with a `<header>` and one `<figure>`, the
 - [Tiles](#tiles)
 - [People](#people)
 - [Number](#number)
+- [Logo](#logo)
 - [A quote](#a-quote)
 - [A carousel](#a-carousel)
 - [Names you can use](#names-you-can-use)
@@ -18,7 +19,6 @@ A post is one `<article class="post">` with a `<header>` and one `<figure>`, the
 <article class="post" aria-label="Every word on the post, then what the picture shows. This is the alt text.">
   <header>
     <div class="logos"></div>                        <!-- Sanna's logo. With a partner: data-with="heist" data-alt="Heist" -->
-    <p class="label">10. desember</p>                <!-- optional: one to three words, top right -->
     <h1>The news, in ink. <em>The second line, in orange.</em></h1>
   </header>
   <figure …>…</figure>
@@ -26,7 +26,7 @@ A post is one `<article class="post">` with a `<header>` and one `<figure>`, the
 ```
 
 - **The logo row** is drawn by the kit. `data-with` adds «×» and the partner's logo (a name from `assets/logos/`, or a file next to the fragment: `data-with="their-logo.svg"`). Use it when the post is about the two of you and the window doesn't show their logo already. The two logos should weigh the same by eye, not by box: a wordmark with a descender or a light weight looks small, a solid mark looks big. `data-size="1.3"` scales theirs (0.6–1.6); look at the post and adjust.
-- **The label** is a date, a place or what the post is («Vi ansetter», «Ny kunde», «Oslo»). Leave it out when the headline says it.
+- **Nothing else in the header.** No label or tag top right: the headline says what the post is, and a date or place goes in the card or the caption.
 - **The headline** has exactly one `<em>`: its second line.
 
 ## Photo
@@ -133,6 +133,16 @@ First names, as on sanna.no; the role in one or two words.
 ```
 
 At most five characters («2 100», «3M», «4 d»). The caption: the unit in ink, then a few words in grey.
+
+## Logo
+
+```html
+<figure class="logo">
+  <div class="logos" data-with="tripletex" data-alt="Tripletex"></div>
+</figure>
+```
+
+A partner's or a new customer's logo alone, big, in the warm tray. The kit draws theirs without Sanna's: Sanna stays alone in the logo row above, so each logo shows once. Every logo fills the same box, so a light wordmark and a solid mark come out the same size; if one still looks heavy, `data-size="0.85"` (0.6–1.6). Their logo in its own colours, from `assets/logos/` or their website, saved next to the fragment (`data-with="their.svg"`). Never draw one.
 
 ## A quote
 

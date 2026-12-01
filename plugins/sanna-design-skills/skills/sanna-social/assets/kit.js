@@ -80,8 +80,6 @@ function check(post) {
   if (card && fig) { const c = R(card), f = R(fig); if (c.top < f.top + 12 * k || c.bottom > f.bottom - 12 * k) out.push("the card does not fit in its window: fewer rows, or shorter lines"); }
   post.querySelectorAll(".tile, .card li, .card .logos, .person figcaption").forEach(el => { if (el.scrollHeight > el.clientHeight + 8 || el.scrollWidth > el.clientWidth + 4) out.push(`text is cut off in «${el.textContent.trim().slice(0, 30)}»`); });
   post.querySelectorAll("img").forEach(im => { if (!im.naturalWidth) out.push(`a picture did not load (${(im.alt || im.getAttribute("src") || "").slice(0, 40)})`); });
-  const label = post.querySelector(".label"), logos = post.querySelector("header .logos");
-  if (label && logos) { const a = R(label), b = R(logos.lastElementChild || logos); if (a.top < b.bottom && a.bottom > b.top && a.left < b.right + 24 * k) out.push("the label runs into the logos: shorten it"); }
   return out;
 }
 
