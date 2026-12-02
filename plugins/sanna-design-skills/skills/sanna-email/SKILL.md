@@ -5,7 +5,7 @@ description: Makes, updates and migrates Sanna emails and Resend templates (e-po
 
 # Sanna email — Horizon
 
-Version 2.3 · 1 December 2026
+Version 2.4 · 2 December 2026
 
 All paths in this skill are relative to this skill's folder (the folder that
 holds this file).
@@ -38,8 +38,10 @@ only**.
 6. **Images are hosted** at `https://www.sanna.no/email/horizon/`. The publish
    script refuses any `<img>` whose src is not `https://`. Never rename, move or
    redraw the art.
-7. **Dark mode is designed, not forced light.** Always preview the dark design
-   too (Apple Mail and Outlook for Mac show it; Gmail can't be controlled).
+7. **Always light.** Emails have no dark design: the layout declares
+   `color-scheme: light only`, because dark versions came out badly. Never add
+   dark styles or change that tag. Outlook darkens emails anyway and can't be
+   stopped (`references/house-style.md` → Always light).
 8. **Publishing is opt-in.** The publish script is a dry run unless told
    otherwise. Create or update Resend templates only when the person asks, with
    their own `RESEND_API_KEY` or their Resend MCP sign-in, and after they confirm.
@@ -52,7 +54,7 @@ only**.
     gets missed, and the old footer's «fordi du er kunde hos Sanna» was wrong
     for anyone who isn't a customer yet. There is no `kind` prop.
 
-Full style (anatomy, tokens, type, buttons, art, copy, dark mode):
+Full style (anatomy, tokens, type, buttons, art, copy, always light):
 `references/house-style.md`.
 
 ## Workflow: a new email
@@ -78,27 +80,26 @@ command from the working folder.
    preview, title budget; props, helpers and the known app links in
    `references/components.md`). Keep `title` to about 35 characters, so it
    stays on one line at 600 px.
-3. **Render, light and forced dark:**
+3. **Render:**
    ```bash
-   npx tsx scripts/render.tsx emails/<name>.tsx --dark
-   # → out/<name>.html and out/<name>-dark.html
+   npx tsx scripts/render.tsx emails/<name>.tsx
+   # → out/<name>.html
    ```
-4. **Preview at 600 px and 375 px, light and dark:**
+4. **Preview at 600 px and 375 px:**
    ```bash
    node scripts/shoot.mjs out/<name>.html
-   # → out/<name>-600.png, -375.png, -dark-600.png, -dark-375.png
+   # → out/<name>-600.png, -375.png
    ```
    It uses `/opt/pw-browsers` in the Claude app, Chrome/Edge/Brave/Chromium on a
    computer, or `$CHROME`. It prints the title's line count and warns when it
    runs over one line at 600 px: then shorten `title`. Look at
    every PNG: no one-word last title line, no split company name, no long
    hyphenated compound broken at its hyphen on 375 («MVA-/meldingen»; reword),
-   buttons stacked on 375, a visible logo and wordmark in dark, and no glyph
+   buttons stacked on 375, a visible logo and wordmark, and no glyph
    strip or footer. Unloaded images are a sandbox warning, not an
    error. No browser (exit 2): skip this and deliver the HTML for the person to
    open.
-5. **Deliver** `emails/<name>.tsx`, `out/<name>.html`, `out/<name>-dark.html`, the
-   PNGs, and the subject, preview line and variables. In the Claude app put them
+5. **Deliver** `emails/<name>.tsx`, `out/<name>.html`, the PNGs, and the subject, preview line and variables. In the Claude app put them
    in `/mnt/user-data/outputs`.
 6. **Publish** (only if asked, see rule 8). The dry run works for any
    `emails/<name>.tsx`; creating or updating a template needs an entry in
@@ -128,7 +129,7 @@ command from the working folder.
 ## Files
 
 References (read when needed):
-- `references/house-style.md` — Horizon spec: anatomy, tokens, type, rhythm, buttons, art, copy, dark mode.
+- `references/house-style.md` — Horizon spec: anatomy, tokens, type, rhythm, buttons, art, copy, always light.
 - `references/components.md` — `HorizonEmail` props, helpers (`P`, `Strong`, `A`, `nb`), a complete example, changing the layout.
 - `references/workflow.md` — set-up, render, preview, deliver, registry, publish, gotchas, the emails in the project.
 - `references/migrating.md` — only for old cream-card emails: recognising one and moving it to Horizon.

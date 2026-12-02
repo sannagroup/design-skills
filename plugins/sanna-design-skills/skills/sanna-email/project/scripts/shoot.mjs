@@ -1,11 +1,10 @@
 #!/usr/bin/env node
-/* Screenshots a rendered email, light and dark, at desktop and phone width. Node 22+ and a Chromium browser;
+/* Screenshots a rendered email at desktop and phone width. Node 22+ and a Chromium browser;
    no packages. Talks to the browser over the DevTools protocol and always closes it.
-     node scripts/shoot.mjs out/<name>.html              → out/<name>-600.png, -375.png, -dark-600.png, -dark-375.png
-     node scripts/shoot.mjs out/<name>.html --light      → light only (--dark: dark only)
+     node scripts/shoot.mjs out/<name>.html              → out/<name>-600.png, -375.png
      node scripts/shoot.mjs out/<name>.html --widths 600,375,320
    It prints how many lines the title takes and warns when it runs over 1 line at desktop width.
-   Dark is the real dark design (the browser reports prefers-color-scheme: dark), as Apple Mail shows it.
+   The browser reports a device in dark mode, so the shots also prove that the email stays light.
    Images that don't load (www.sanna.no can be unreachable from a sandbox) are listed as a warning, not an error.
    CHROME=/path/to/chrome chooses the browser. */
 import { spawn } from "node:child_process";
@@ -17,11 +16,10 @@ import { pathToFileURL } from "node:url";
 const args = process.argv.slice(2);
 const file = args.find((a) => /\.html?$/i.test(a));
 const fail = (m) => { console.error("✗ " + m); process.exit(1); };
-if (!file) fail("Usage: node scripts/shoot.mjs out/<name>.html [--light | --dark] [--widths 600,375]");
+if (!file) fail("Usage: node scripts/shoot.mjs out/<name>.html [--widths 600,375]");
 if (!fs.existsSync(file)) fail(`There is no file called ${file}. Render it first: npx tsx scripts/render.tsx emails/<name>.tsx`);
 const wi = args.indexOf("--widths");
 const WIDTHS = wi >= 0 ? String(args[wi + 1] || "").split(",").map(Number).filter((n) => n > 0) : [600, 375];
-const MODES = args.includes("--light") ? ["light"] : args.includes("--dark") ? ["dark"] : ["light", "dark"];
 if (typeof WebSocket === "undefined") fail("This needs Node 22 or newer (node --version).");
 
 // ── find a Chromium: $CHROME, the Claude app sandbox, Playwright's cache, installed browsers
@@ -56,7 +54,7 @@ let CHROME = null;
 for (const c of candidates) { const p = c(); if (p && fs.existsSync(p) && fs.statSync(p).isFile()) { CHROME = p; break; } }
 if (ENV.CHROME && CHROME !== ENV.CHROME) fail(`CHROME is set to ${ENV.CHROME}, but there is no program there.`);
 if (!CHROME) {
-  console.error("! No Chromium browser found, so no screenshots. Deliver out/<name>.html (and -dark.html) and ask the person to open them and check light, dark and a narrow window.");
+  console.error("! No Chromium browser found, so no screenshots. Deliver out/<name>.html and ask the person to open it and check a wide and a narrow window.");
   process.exit(2);
 }
 
@@ -107,11 +105,11 @@ try {
 
   const url = pathToFileURL(path.resolve(file)).href, stem = file.replace(/\.html?$/i, "");
   const warned = new Set();
-  for (const mode of MODES) for (const w of WIDTHS) {
+  for (const w of WIDTHS) {
     const { targetId } = await cdp("Target.createTarget", { url: "about:blank" });
     const { sessionId } = await cdp("Target.attachToTarget", { targetId, flatten: true });
     const s = (m, p) => cdp(m, p, sessionId);
-    await s("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: mode }] });
+    await s("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "dark" }] });
     await s("Emulation.setDeviceMetricsOverride", { width: w, height: 900, deviceScaleFactor: 2, mobile: false });
     await s("Page.navigate", { url });
     await sleep(300);
@@ -121,11 +119,11 @@ try {
     await s("Emulation.setDeviceMetricsOverride", { width: w, height, deviceScaleFactor: 2, mobile: false });
     await sleep(150);
     const { data } = await s("Page.captureScreenshot", { format: "png" });
-    const out = `${stem}${mode === "dark" ? "-dark" : ""}-${w}.png`;
+    const out = `${stem}-${w}.png`;
     fs.writeFileSync(out, Buffer.from(data, "base64"));
     const t = title ? `, title ${title} line${title > 1 ? "s" : ""}` : "";
-    console.log(`✓ ${out}  (${mode}, ${w} × ${height} px, @2x${t})`);
-    if (mode === MODES[0] && w > 520 && title > 1) console.warn(`! The title runs to ${title} lines at ${w} px (aim for 1: about 35 characters). Shorten it.`);
+    console.log(`✓ ${out}  (${w} × ${height} px, @2x${t})`);
+    if (w > 520 && title > 1) console.warn(`! The title runs to ${title} lines at ${w} px (aim for 1: about 35 characters). Shorten it.`);
     await cdp("Target.closeTarget", { targetId });
   }
 } catch (e) {

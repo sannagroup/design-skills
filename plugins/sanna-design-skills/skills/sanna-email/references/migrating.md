@@ -58,7 +58,8 @@ register.
   subject and variables. Then the sender (the app or automation that uses the old
   id or alias) must switch to the new one, and the old one is archived. Tell the
   person which sender needs the switch.
-- Send a test to the person and check Gmail, Apple Mail and Outlook, light and dark.
+- Send a test to the person and check Gmail, Apple Mail and Outlook, also on a phone in
+  dark mode: Gmail and Apple Mail should stay light.
 
 ## Prices
 

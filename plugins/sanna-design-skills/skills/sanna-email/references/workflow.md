@@ -10,7 +10,7 @@ fails with «React is not defined»).
 1. Set up a working folder
 2. Write the email
 3. Render
-4. Preview (light, dark, 600 and 375 px)
+4. Preview (600 and 375 px)
 5. Deliver
 6. Register in the registry
 7. Publish to Resend (only with permission)
@@ -21,7 +21,9 @@ fails with «React is not defined»).
 
 First ask whether the person already has a Sanna email project. If they do, work
 in theirs and keep their `components/horizon.tsx` (if it differs from the
-skill's, say so; don't overwrite it). If not, copy `project/` from this skill's
+skill's, say so; don't overwrite it). A copy with `content="light dark"` is older
+than 2.4 and still turns dark: offer to replace it with the skill's.
+If not, copy `project/` from this skill's
 folder (the folder that holds SKILL.md; in the Claude app usually under
 `/mnt/skills/…`, possibly read-only) to a new folder:
 
@@ -35,8 +37,8 @@ npm install                                     # exact versions, from package-l
 |---|---|
 | `components/horizon.tsx` | The Horizon layout + helpers (`HorizonEmail`, `P`, `Strong`, `A`, `nb`) |
 | `emails/<name>.tsx` | One file per email — copy only. `starter-email.tsx` is the template |
-| `scripts/render.tsx` | Renders one email to HTML with example data (`--dark` adds the forced-dark copy) |
-| `scripts/shoot.mjs` | Screenshots a rendered email, light and dark, at 600 and 375 px |
+| `scripts/render.tsx` | Renders one email to HTML with example data |
+| `scripts/shoot.mjs` | Screenshots a rendered email at 600 and 375 px |
 | `scripts/registry.ts` | The Resend templates: id, subject, sender, variables |
 | `scripts/publish.tsx` | Dry run by default; creates or updates Resend templates only with flags |
 
@@ -58,30 +60,26 @@ Rename the component and its props interface, then write the copy
 ## 3. Render
 
 ```bash
-npx tsx scripts/render.tsx emails/<name>.tsx --dark
+npx tsx scripts/render.tsx emails/<name>.tsx
 # ✓ wrote out/<name>.html
-# ✓ wrote out/<name>-dark.html (dark design forced on, 2 media rules)
 ```
 
 Example data: Kari, «Fjordlys Rådgivning AS», 912345678. Any other prop shows its
-`PreviewProps` value, such as `{{{invoice_due_date}}}`. The forced-dark copy turns
-the `prefers-color-scheme: dark` rules into `@media all`, so any browser shows the
-dark design (what Apple Mail shows on a dark device) without switching the
-computer to dark mode. Images load from `https://www.sanna.no/email/horizon/`.
+`PreviewProps` value, such as `{{{invoice_due_date}}}`. Images load from `https://www.sanna.no/email/horizon/`.
 
 ## 4. Preview
 
 ```bash
 node scripts/shoot.mjs out/<name>.html
-# ✓ out/<name>-600.png  ✓ out/<name>-375.png  ✓ out/<name>-dark-600.png  ✓ out/<name>-dark-375.png
+# ✓ out/<name>-600.png  ✓ out/<name>-375.png
 ```
 
-`--light` or `--dark` shoots one mode; `--widths 600,375,320` picks widths. The
-script finds a Chromium in this order: `$CHROME`, `/opt/pw-browsers` (the Claude
+The shots are taken as on a device in dark mode, and must come out light.
+`--widths 600,375,320` picks widths. The script finds a Chromium in this order: `$CHROME`, `/opt/pw-browsers` (the Claude
 app sandbox), Playwright's cache, then Google Chrome, Edge, Brave or Chromium. It
 closes the browser when done. No browser (exit code 2): skip the screenshots,
-deliver the HTML and ask the person to open `out/<name>.html` and
-`out/<name>-dark.html` in a browser, wide and narrow.
+deliver the HTML and ask the person to open `out/<name>.html` in a
+browser, wide and narrow.
 
 Images that can't load (the Claude app sandbox may not reach www.sanna.no) are a
 warning, not an error: the reader's mail app loads them. Without network Geist
@@ -97,14 +95,14 @@ Look at every PNG. Check:
 - no company name or amount split over lines, and no hyphenated compound broken
   at its hyphen on 375 px («MVA-/meldingen»: reword);
 - one primary button, plus «Kontakt oss»; on 375 px they stack full width;
-- no glyph strip and no footer; a visible logo and wordmark in dark;
+- no glyph strip and no footer; a visible logo and wordmark;
 - copy follows `references/house-style.md` → Copy.
 
 ## 5. Deliver
 
 Give the person:
 - `emails/<name>.tsx` (the source; this is what gets published),
-- `out/<name>.html` and `out/<name>-dark.html`,
+- `out/<name>.html`,
 - the screenshots,
 - the subject, preview line and the variables it uses.
 

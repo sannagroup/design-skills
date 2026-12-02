@@ -11,7 +11,9 @@
  *     <P>Første avsnitt med <Strong>uthevet</Strong> tekst.</P>
  *   </HorizonEmail>
  *
- * The art (logo and wordmark, each with a -dark twin) is hosted at
+ * Always light, also on a device in dark mode (since 2.4).
+ *
+ * The art (logo and wordmark, each with a -dark twin for Outlook) is hosted at
  * https://www.sanna.no/email/horizon. It is maintained by the design team: ask before changing it.
  */
 import type { CSSProperties, ReactNode } from 'react';
@@ -22,13 +24,6 @@ export const K = {
   card: '#F3EEE4',
   ink: '#2F1602',
   body: '#3E2D21',
-};
-/** Dark mode: sanna.no's night tokens. Only clients that honour prefers-color-scheme use them (Apple Mail, Outlook for Mac). */
-export const D = {
-  paper: '#1A120D',
-  card: '#231812',
-  ink: '#F3ECE0',
-  body: '#CDBFAE',
 };
 export const FONT =
   "Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
@@ -53,14 +48,14 @@ const text: CSSProperties = {
 };
 
 export function P({ children, style }: { children: ReactNode; style?: CSSProperties }) {
-  return <p className="hz-p" style={{ ...text, ...style }}>{children}</p>;
+  return <p style={{ ...text, ...style }}>{children}</p>;
 }
 export function Strong({ children }: { children: ReactNode }) {
-  return <strong className="hz-ink" style={{ fontWeight: 500, color: K.ink }}>{children}</strong>;
+  return <strong style={{ fontWeight: 500, color: K.ink }}>{children}</strong>;
 }
 export function A({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a className="hz-ink" href={href} style={{ color: K.ink, fontWeight: 500, textDecoration: 'underline', textUnderlineOffset: 3 }}>
+    <a href={href} style={{ color: K.ink, fontWeight: 500, textDecoration: 'underline', textUnderlineOffset: 3 }}>
       {children}
     </a>
   );
@@ -133,6 +128,7 @@ function GhostButton({ href, children }: { href: string; children: ReactNode }) 
 }
 
 const css = `
+:root{color-scheme:light only}
 body{margin:0;padding:0;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;font-size:inherit!important;font-family:inherit!important;font-weight:inherit!important;line-height:inherit!important}
 .btn:hover .face{background-image:linear-gradient(#634630,#442a14)!important}
@@ -147,29 +143,16 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 }`;
 
 /*
- * Dark mode lives in its own <style> block, so a client that rejects it keeps the layout CSS above.
- * Art swaps between .hz-light and .hz-dark (hidden inline, so Gmail and Outlook for Windows never show it).
- * [data-ogsc] is Outlook.com and the Outlook apps: they darken the page themselves, so we only swap the art.
+ * Always light. The color-scheme meta tag in <Head> says `light only`: the only value the Gmail apps honour, so keep it exactly.
+ * Outlook.com and the Outlook apps ignore it and darken the page themselves ([data-ogsc]), and that can't be overridden.
+ * There we only swap in the milk art, or the dark logo would disappear. Its own <style> block, so a client that rejects it keeps the layout CSS.
  */
-const darkCss = `
-@media (prefers-color-scheme:dark){
-  .hz-body,.hz-paper{background:${D.paper}!important}
-  .hz-card{background:${D.card}!important}
-  .h1,.hz-ink{color:${D.ink}!important}
-  .hz-p{color:${D.body}!important}
-  .btn{background:#BFAF9C!important;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 3px 6px -1px rgba(0,0,0,.4)!important}
-  .btn .face{background-color:#EDE4D6!important;background-image:linear-gradient(#FFFBF4,#EDE4D6)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)!important;color:${K.ink}!important}
-  .btn:hover .face{background-image:linear-gradient(#FFFFFF,#F3ECE0)!important}
-  .btng{color:${D.ink}!important}
-  .btng:hover{background:rgba(243,236,224,.06)!important}
-  .hz-light{display:none!important}
-  .hz-dark{display:block!important;max-height:none!important}
-}
+const outlookCss = `
 [data-ogsc] .hz-light{display:none!important}
 [data-ogsc] .hz-dark{display:block!important;max-height:none!important}`;
 
-/** Hidden until dark mode shows it. */
-const darkOnly: CSSProperties = { display: 'none', maxHeight: 0, overflow: 'hidden', msoHide: 'all' } as CSSProperties;
+/** Hidden everywhere, until Outlook's own dark mode shows it. */
+const outlookDarkOnly: CSSProperties = { display: 'none', maxHeight: 0, overflow: 'hidden', msoHide: 'all' } as CSSProperties;
 
 export interface HorizonEmailProps {
   preview: string;
@@ -186,26 +169,26 @@ export function HorizonEmail({ preview, title, firstName, cta, secondary, childr
   return (
     <Html lang="no">
       <Head>
-        <meta name="color-scheme" content="light dark" />
-        <meta name="supported-color-schemes" content="light dark" />
+        <meta name="color-scheme" content="light only" />
+        <meta name="supported-color-schemes" content="light only" />
         <meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no" />
         <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet" />
         <style>{css}</style>
-        <style>{darkCss}</style>
+        <style>{outlookCss}</style>
       </Head>
-      <Body className="hz-body" style={{ margin: 0, backgroundColor: '#ffffff', fontFamily: FONT, color: K.ink }}>
+      <Body style={{ margin: 0, backgroundColor: '#ffffff', fontFamily: FONT, color: K.ink }}>
         <Preview>{preview}</Preview>
         {/* The paper colour stops at the wordmark, so taller mail panes don't show empty paper below it. */}
-        <div className="hz-paper" style={{ backgroundColor: K.paper }}>
+        <div style={{ backgroundColor: K.paper }}>
           <Container style={{ maxWidth: 640, padding: '32px 20px 0' }}>
             <div className="logo-row" style={{ padding: '0 0 32px 48px' }}>
               <Img className="hz-light" src={`${ASSETS}/logo.png`} width="103" height="20" alt="Sanna" style={{ display: 'block' }} />
-              <div className="hz-dark" style={darkOnly}>
+              <div className="hz-dark" style={outlookDarkOnly}>
                 <Img src={`${ASSETS}/logo-dark.png`} width="103" height="20" alt="Sanna" style={{ display: 'block' }} />
               </div>
             </div>
 
-            <Section className="hz-card" style={{ backgroundColor: K.card, borderRadius: 24, overflow: 'hidden' }}>
+            <Section style={{ backgroundColor: K.card, borderRadius: 24, overflow: 'hidden' }}>
               <div className="card" style={{ padding: 48 }}>
                 <h1
                   className="h1"
@@ -243,7 +226,7 @@ export function HorizonEmail({ preview, title, firstName, cta, secondary, childr
                 <P style={{ margin: '40px 0 0' }}>
                   Med vennlig hilsen,
                   <br />
-                  <span className="hz-ink" style={{ color: K.ink, fontWeight: 500 }}>Sanna</span>
+                  <span style={{ color: K.ink, fontWeight: 500 }}>Sanna</span>
                 </P>
               </div>
             </Section>
@@ -252,7 +235,7 @@ export function HorizonEmail({ preview, title, firstName, cta, secondary, childr
           {/* SANNA, faded and trimmed: always the last thing, flush with the bottom edge. */}
           <Section style={{ padding: '40px 20px 0', textAlign: 'center' }}>
             <Img className="hz-light" src={`${ASSETS}/wordmark-600.png`} width="600" alt="" style={{ display: 'block', width: '100%', maxWidth: 600, height: 'auto', margin: '0 auto' }} />
-            <div className="hz-dark" style={darkOnly}>
+            <div className="hz-dark" style={outlookDarkOnly}>
               <Img src={`${ASSETS}/wordmark-600-dark.png`} width="600" alt="" style={{ display: 'block', width: '100%', maxWidth: 600, height: 'auto', margin: '0 auto' }} />
             </div>
           </Section>

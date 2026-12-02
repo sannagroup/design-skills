@@ -9,7 +9,7 @@ in June 2026; the cream card with the autumn hero preceded Horizon
 
 ## Contents
 
-- Anatomy · Tokens · Type and rhythm · Buttons · Art · Copy · Dark mode
+- Anatomy · Tokens · Type and rhythm · Buttons · Art · Copy · Always light
 
 ## Anatomy (top to bottom)
 
@@ -48,9 +48,6 @@ greetings included: every one ends on the sign-off and the faded SANNA.
 
 Orange is never used in email: not for text, prices or buttons.
 
-Dark tokens (`D` in `horizon.tsx`, sanna.no's night palette): paper `#1A120D`,
-card `#231812`, ink `#F3ECE0`, body `#CDBFAE` (9.6:1 on card).
-
 ## Type and rhythm
 
 Geist 400/500 (Google Fonts link; Gmail and sandboxes without network fall back
@@ -75,8 +72,8 @@ body→buttons, 40 buttons→sign-off, 40 card→wordmark. Emphasis: `<Strong>` 
 
 Hosted at `https://www.sanna.no/email/horizon/`: `logo.png` and
 `wordmark-600.png`, both @2x, each with a `-dark` twin in milk (`logo-dark.png`,
-`wordmark-600-dark.png`). The wordmark is drawn from code (ink 10% → 1.5%, 62% of
-its height kept). The glyph strips (`strip-*.png`) are still hosted, because
+`wordmark-600-dark.png`) that only Outlook's dark mode shows. The wordmark is
+drawn from code (ink 10% → 1.5%, 62% of its height kept). The glyph strips (`strip-*.png`) are still hosted, because
 emails sent before 2.3 use them, but no email uses them any more.
 
 The art is maintained by the design team, and the file names must never change,
@@ -118,23 +115,26 @@ Norwegian, warm, short, written like sanna.no.
 - No contact sentence in the body — «Kontakt oss» covers it.
 - Amounts go through `nb()` too, so «3 990 kr» never wraps.
 
-## Dark mode
+## Always light
 
-Adopted 28 Oct 2026 (previously forced light). The layout declares
-`color-scheme: light dark` and ships a designed dark version in its own `<style>`
-block, so a client that rejects it keeps the layout CSS.
+Since 2.4 (2 Dec 2026) there is no dark design. The one used from 28 October
+worked poorly, and the Gmail apps inverted the colours on top of it. The layout
+declares `<meta name="color-scheme" content="light only">`.
 
-| Client | What the reader sees |
+| Client, on a device in dark mode | What the reader sees |
 |---|---|
-| Apple Mail (Mac, iPhone, iPad), Outlook for Mac | Our dark design when the device is dark: night paper and card, milk text, a milk primary button with ink text, `-dark` art |
-| Outlook.com, Outlook iOS/Android | Their own partial darkening; `[data-ogsc]` swaps in the `-dark` art so the logo and wordmark stay visible |
-| Gmail (web, iOS, Android) | Can't be controlled: Gmail ignores `prefers-color-scheme`. Web stays light, the apps invert colours themselves |
+| Apple Mail | Light |
+| Gmail apps (iOS, Android), Google accounts | Light, in app versions from about September 2026. Older versions, and other accounts added to the Gmail app, may still invert the colours |
+| Gmail on the web | Light; it leaves emails alone |
+| Outlook.com, Outlook apps | Their own darkening, which can't be turned off. `[data-ogsc]` swaps in the `-dark` art so the logo and wordmark stay visible |
+| Others (Yahoo, Samsung) | Some darken by themselves and ignore the tag |
 
-How it works: elements carry `hz-*` classes (`hz-body`, `hz-paper`, `hz-card`,
-`hz-ink`, `hz-p`; plus `.h1`, `.btn`, `.face`, `.btng`) that
-the dark block overrides with `!important`. Art comes in pairs: `.hz-light` shows
-by default, `.hz-dark` is hidden inline (`display:none; max-height:0; mso-hide:all`)
-and shown in dark.
-
-Rules: any new element with a colour needs an `hz-*` class and a dark value; any
-new image needs a `-dark` twin; never use `color-scheme: light` again.
+Rules:
+- Keep the value exactly `light only`. The Gmail apps honour no other value
+  (`light` alone and `light dark` don't work).
+- No `prefers-color-scheme` styles, and no background or blend-mode tricks: they
+  hold the background while the client still lightens the text, which makes it
+  unreadable.
+- A new image that is dark on a clear background needs a `-dark` twin, for
+  Outlook: `.hz-light` shows by default, `.hz-dark` is hidden inline
+  (`display:none; max-height:0; mso-hide:all`).
