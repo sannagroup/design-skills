@@ -85,8 +85,7 @@ email owner, not for one email. Propose it with a rendered before/after; don't s
 an email that needs its own copy of `horizon.tsx`.
 
 When the owner agrees to a layout change: edit `components/horizon.tsx` only.
-Every coloured element needs an `hz-*` class with a value in `darkCss`, and every
-image a `-dark` twin (`references/house-style.md` → Dark mode). Render two or three
-emails with `--dark`, shoot them at 600 and 375 px (`references/workflow.md` →
+Keep it light only (`references/house-style.md` → Always light). Render two or
+three emails, shoot them at 600 and 375 px (`references/workflow.md` →
 Preview), and republish every Horizon template in the registry so they stay
 identical.
