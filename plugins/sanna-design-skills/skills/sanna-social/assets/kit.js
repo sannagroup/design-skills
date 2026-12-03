@@ -1,4 +1,4 @@
-/* SANNA SOCIAL · kit 7.0 · the engine. No dependencies.
+/* SANNA SOCIAL · kit 7.2 · the engine. No dependencies.
    Draws the logos, pictures, icons and numbers into every .post, lays out the board (options side by side, a format
    switch, click to pick) and downloads the picked post as PNG, in this browser. Nothing is uploaded anywhere. */
 (() => {

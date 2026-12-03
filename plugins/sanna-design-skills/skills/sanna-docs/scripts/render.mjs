@@ -89,7 +89,7 @@ const READ = `(() => {
   return {
     pages: pages.length, docs: document.querySelectorAll("main.doc").length,
     example: !!document.querySelector("main.doc[data-example]"), draft: !!document.querySelector("main.doc[data-draft]"),
-    geist: font("Geist"), serif: font("Geist Serif") || !document.querySelector(".d-title, .h1, .h2, .pquote, .cl-n"), embedded: !!document.querySelector("style[data-fonts]"), missing, qa: window.__QA,
+    geist: font("Geist"), embedded: !!document.querySelector("style[data-fonts]"), missing, qa: window.__QA,
     rects: pages.map(p => { const r = p.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; })
   };
 })()`;
@@ -159,7 +159,6 @@ try {
   // fonts: a document without Geist measures and prints wrongly
   if (!r.geist) problem(0, `Geist did not load, so the layout and the QA are not reliable. ` +
     (r.embedded ? "The embedded fonts are broken: assemble the file again with scripts/assemble.py." : "The file links Google Fonts, which this machine cannot reach: run python3 scripts/assemble.py on it to embed the fonts."));
-  if (r.geist && !r.serif) problem(0, `Geist Serif did not load, so the titles fall back to another serif. Assemble the file again with scripts/assemble.py.`);
   // pictures: a 4.0 document has none (the QA names them below); a missing one from an older document is still reported
   for (const u of new Set([...r.missing, ...failed.map(id => urls.get(id)).filter(u => u && !/^data:|fonts\.(googleapis|gstatic)\.com/.test(u))])) {
     if (/(^|\/\/)(www\.)?sanna\.no\//.test(u)) report.warnings.push(`picture not loaded: ${u} (expected in the Claude app sandbox; the person's browser will load it)`);
@@ -174,7 +173,7 @@ try {
     if (p.collide.length) problem(p.n, `collision between zones (${p.collide.join(", ")}).`);
     if (p.offgrid.length) problem(p.n, `blocks off the 11 px baseline: ${p.offgrid.join(", ")}`);
     if (p.orange > 1) problem(p.n, `${p.orange} orange moments; one per page at most. Keep the one that matters.`);
-    for (const x of p.type.slice(0, 4)) problem(p.n, `type: ${x}. Geist 400 or 500, Geist Serif 400 for titles and quotes, sentence case, 11 px or more.`);
+    for (const x of p.type.slice(0, 4)) problem(p.n, `type: ${x}. Geist 400 or 500, sentence case, 11 px or more.`);
     for (const x of p.contrast.slice(0, 4)) problem(p.n, `contrast: ${x}. Grey and Orange are for type of 21 px and up; small text takes Body or Fine.`);
     for (const x of p.measure.slice(0, 2)) problem(p.n, `measure: ${x}; running text sits on the measure (480 px, cols 4–12), never wider.`);
     for (const x of p.heading) problem(p.n, `heading: ${x}. A heading needs at least two items with it and must fit its column.`);

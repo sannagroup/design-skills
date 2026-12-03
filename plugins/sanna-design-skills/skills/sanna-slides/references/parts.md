@@ -16,9 +16,9 @@ A scope class (`s-proof`) unique in the deck prefixes the slide's own CSS. Use t
 
 ```html
 <section class="slide s-cover" data-foot="off" aria-label="…">
-  <div style="left:96px; bottom:96px; width:800px; display:flex; flex-direction:column; gap:32px">
+  <div style="left:96px; bottom:96px; width:852px; display:flex; flex-direction:column; gap:32px">
     <p class="eyebrow">Salgsmøte · november 2026</p>
-    <h1 class="statement">Effektivt regnskap og personlig oppfølging, <span class="lit">til fastpris</span></h1>
+    <h1 class="statement">Effektivt regnskap og personlig oppfølging, <span class="lit line">til fastpris</span></h1>
   </div>
   <div class="art" data-art="frame-0" data-pos="50% 70%" style="left:960px; top:0; width:960px; height:1080px"></div>
 </section>

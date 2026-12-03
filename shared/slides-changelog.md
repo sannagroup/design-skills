@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.2 · 3 December 2026
+
+- **Type:** titles and quotes are Geist 500, set tight (−4.5 % and −3.5 %), at the same sizes. Geist Serif is gone from the kit. A deck made before this carries the font inside it and keeps it.
+
 ## 7.0 · 4 November 2026
 
 The brand followed sanna.no's November look, and the skill got much simpler: about 9 000 words to read before slide one became about 3 000. Same idea (a fixed brand, free composition, checks instead of templates).

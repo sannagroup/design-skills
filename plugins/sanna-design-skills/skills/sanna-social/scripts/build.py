@@ -70,8 +70,6 @@ def fonts():
         css.append(f"@font-face {{ font-family: 'Geist'; font-weight: 300 600; font-display: block; src: url(data:font/woff2;base64,{data}) format('woff2'); unicode-range: {RANGES[subset]}; }}")
     mono = base64.b64encode((ASSETS / "fonts" / "GeistMono-latin.woff2").read_bytes()).decode()
     css.append(f"@font-face {{ font-family: 'Geist Mono'; font-weight: 400; font-display: block; src: url(data:font/woff2;base64,{mono}) format('woff2'); }}")
-    serif = base64.b64encode((ASSETS / "fonts" / "GeistSerif-Square.woff2").read_bytes()).decode()
-    css.append(f"@font-face {{ font-family: 'Geist Serif'; font-weight: 400; font-display: block; src: url(data:font/woff2;base64,{serif}) format('woff2'); }}")
     return "<style>\n" + "\n".join(css) + "\n</style>"
 
 

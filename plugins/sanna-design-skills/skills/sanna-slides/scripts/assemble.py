@@ -40,9 +40,6 @@ def font_block():
             data = base64.b64encode((FONTS / f"{stem}-{subset}.woff2").read_bytes()).decode()
             css.append(f"@font-face {{ font-family: '{family}'; font-style: normal; font-weight: {weight}; font-display: swap;\n"
                        f"  src: url(data:font/woff2;base64,{data}) format('woff2');\n  unicode-range: {RANGES[subset]}; }}")
-    data = base64.b64encode((FONTS / "GeistSerif-Square.woff2").read_bytes()).decode()
-    css.append("@font-face { font-family: 'Geist Serif'; font-style: normal; font-weight: 400; font-display: swap;\n"
-               f"  src: url(data:font/woff2;base64,{data}) format('woff2'); }}")
     return "<style>\n" + "\n".join(css) + "\n</style>\n"
 
 

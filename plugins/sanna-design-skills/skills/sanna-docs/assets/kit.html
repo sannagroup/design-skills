@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ═════════════════════════════════════════════════════════════════════════════
-   SANNA DOCS KIT · sanna-docs 4.0 · 30 Nov 2026 · editorial A4 documents with sanna.no's colours and type
+   SANNA DOCS KIT · sanna-docs 4.1 · 3 Dec 2026 · editorial A4 documents with sanna.no's colours
    ─────────────────────────────────────────────────────────────────────────────
    PAGE   A4 portrait, 794 × 1123 CSS px. One <section class="page"> per sheet. Nothing reflows across pages.
    GRID   12 columns of 48 px, 6 px gutters (pitch 54), 76 px side margins → 642 px of content.
@@ -19,7 +19,7 @@
    BASE   11 px baseline. Every line-height is a multiple of 5.5, every vertical space a multiple of 11; the engine pads
           each block so the next one starts on the grid.
    ZONES  header y 44 (the logo on page 1, a quiet one after) · body y 110–1045 (85 baselines) · footer y 1067.
-   TYPE   Geist Serif (Square, 400) for titles and quotes, as sanna.no; Geist 400 and 500 for everything else.
+   TYPE   Geist 400 and 500 for everything. Titles and quotes are 500, set tight.
    COLOUR sanna.no's tokens (landing-page, flate/theme.ts), nothing else. Grey only for large type. One orange moment
           per page at most, and most pages have none.
    SURFACE Paper and hairlines. No cards, no pictures, no shadows: a document is set like a printed page.
@@ -31,7 +31,6 @@
   --orange: #FF5A00; --orange-tint: #FFE9DC;
   --green: #9EAB29; --olive: #5D6611; --green-tint: rgb(158 171 41 / .14);
   --white: #FFFFFF;
-  --serif: "Geist Serif", "Times New Roman", serif;
   /* grid */
   --m: 76px; --col: 48px; --gut: 6px; --pitch: 54px; --bl: 11px;
   --w12: 642px; --w9: 480px; --w8: 426px; --w6: 318px; --w4: 210px; --w3: 156px; --w2: 102px; --x4: 162px;
@@ -80,10 +79,10 @@ p + p { margin-top: var(--s1); }
 b, strong { font-weight: 500; color: var(--fg); }
 em { font-style: normal; }
 q { quotes: "«" "»" "‹" "›"; }
-/* Titles and quotes in Geist Serif Square, 400 (its only weight), with light tracking, as sanna.no's display titles. */
-.d-title { font: 400 54px/60.5px var(--serif); letter-spacing: -.03em; margin-left: -.03em; color: var(--fg); text-wrap: balance; }
-.h1 { font: 400 32px/38.5px var(--serif); letter-spacing: -.02em; margin-left: -.02em; color: var(--fg); text-wrap: balance; }
-.h2 { font: 400 22px/27.5px var(--serif); letter-spacing: -.01em; color: var(--fg); text-wrap: balance; }
+/* Titles and quotes in Geist 500, set tight. */
+.d-title { font: 500 54px/60.5px "Geist"; letter-spacing: -.045em; margin-left: -.05em; color: var(--fg); text-wrap: balance; }
+.h1 { font: 500 32px/38.5px "Geist"; letter-spacing: -.045em; margin-left: -.04em; color: var(--fg); text-wrap: balance; }
+.h2 { font: 500 22px/27.5px "Geist"; letter-spacing: -.035em; color: var(--fg); text-wrap: balance; }
 .h3 { font: 500 15px/22px "Geist"; letter-spacing: -.02em; color: var(--fg); }
 .statement { font: 500 24px/33px "Geist"; letter-spacing: -.035em; color: var(--fg); text-wrap: pretty; }
 .lead { font: 400 17px/27.5px "Geist"; letter-spacing: -.012em; color: var(--body); text-wrap: pretty; }
@@ -117,7 +116,7 @@ q { quotes: "«" "»" "‹" "›"; }
 .spread > * { margin-top: 0 !important; }
 .split { display: grid; grid-template-columns: var(--w3) var(--w9); column-gap: var(--gut); }   /* a side label in cols 1–3, text on the measure */
 
-/* The page title: a serif ink line and an optional grey line. */
+/* The page title: an ink line and an optional grey line. */
 .pg-title { margin-bottom: var(--s4); }
 .pg-title .lead { margin-top: var(--s2); max-width: var(--w9); }
 .pg-title .facts { margin-top: var(--s3); }
@@ -139,7 +138,7 @@ q { quotes: "«" "»" "‹" "›"; }
 .fact .v { color: var(--fg); }
 .fact .v .small { margin-left: var(--s15); }
 
-/* Parties: .cols > .party, a label, the name in serif, a key-value list. */
+/* Parties: .cols > .party, a label, the name, a key-value list. */
 .party .label { color: var(--fine); font-weight: 400; }
 .party .h2 { margin-top: var(--s05); }
 .party .kv { margin-top: var(--s1); }
@@ -155,7 +154,7 @@ q { quotes: "«" "»" "‹" "›"; }
 .figs.four .unit { font-size: 12px; letter-spacing: 0; }
 
 /* ─── Clauses ────────────────────────────────────────────────────────────────
-   The heading in cols 1–3 with its number in serif, the items on the measure. The engine numbers everything.
+   The heading in cols 1–3 with its number in Fine, the items on the measure. The engine numbers everything.
    <section class="clause" id="k4"><h3 class="cl-h"><span class="cl-n"></span>Pris og betaling</h3>
      <ol class="cl-items"><li id="k4-1"><span class="cl-n"></span><div><p>…</p></div></li></ol></section> */
 .clause, .block { display: grid; grid-template-columns: var(--w3) var(--w9); column-gap: var(--gut); align-items: start; }
@@ -165,7 +164,7 @@ q { quotes: "«" "»" "‹" "›"; }
 .clause[data-cont]:first-child { margin-top: 0; }
 .cl-h { font: 500 14px/22px "Geist"; letter-spacing: -.015em; color: var(--fg); grid-column: 1; padding-right: var(--s05); text-wrap: balance; }
 .clause > .cl-h { display: grid; grid-template-columns: 27px 1fr; }
-.clause > .cl-h .cl-n { font: 400 17px/22px var(--serif); letter-spacing: 0; color: var(--fg); font-variant-numeric: lining-nums; }
+.clause > .cl-h .cl-n { font-weight: 400; color: var(--fine); font-variant-numeric: tabular-nums; }
 .cl-items { list-style: none; padding: 0; margin: 0; display: grid; row-gap: var(--s1); grid-column: 2; }
 .cl-items > li { display: grid; grid-template-columns: 38px 1fr; column-gap: 6px; }
 .cl-items .cl-n { font: 400 12px/22px "Geist"; color: var(--fine); font-variant-numeric: tabular-nums; letter-spacing: 0; }
@@ -248,10 +247,10 @@ q { quotes: "«" "»" "‹" "›"; }
 .list > li + li { margin-top: var(--s05); }
 * + .list, .list + * { margin-top: var(--s1); }
 
-/* Steps: ruled columns, a serif number each. */
+/* Steps: ruled columns, a grey number each. */
 .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); column-gap: var(--s2); }
 .steps > li { box-shadow: inset 0 1px 0 var(--rule-ink); padding-top: var(--s1); }
-.steps .step-n { display: block; color: var(--fg); font: 400 22px/27.5px var(--serif); letter-spacing: 0; font-variant-numeric: lining-nums; }
+.steps .step-n { display: block; color: var(--grey); font: 500 22px/27.5px "Geist"; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
 .steps .h3 { margin-top: var(--s2); }
 .steps .h3 + p { margin-top: var(--s05); }
 
@@ -281,7 +280,7 @@ q { quotes: "«" "»" "‹" "›"; }
 .toc { list-style: none; padding: 0; display: grid; }
 .toc li { display: grid; grid-template-columns: 27px 1fr 40px; column-gap: var(--gut); padding: var(--s05) 0; box-shadow: inset 0 1px 0 var(--rule); color: var(--fg); }
 .toc li:last-child { box-shadow: inset 0 1px 0 var(--rule), inset 0 -1px 0 var(--rule); }
-.toc .toc-n { font-family: var(--serif); color: var(--fg); font-variant-numeric: lining-nums; }
+.toc .toc-n { color: var(--fine); font-variant-numeric: tabular-nums; }
 .toc .toc-p { text-align: right; color: var(--fine); font-variant-numeric: tabular-nums; }
 
 /* Appendix header */
@@ -289,9 +288,9 @@ q { quotes: "«" "»" "‹" "›"; }
 .appx .h1 { margin-top: var(--s05); }
 .appx .lead { margin-top: var(--s2); max-width: var(--w9); }
 
-/* ─── Pull quote: a customer's words in serif, on the measure ───────────── */
+/* ─── Pull quote: a customer's words, on the measure ────────────────────── */
 .pquote { margin-left: var(--x4); width: var(--w9); }
-.pquote blockquote { font: 400 22px/27.5px var(--serif); letter-spacing: -.01em; color: var(--fg); text-wrap: pretty; hyphens: manual; }
+.pquote blockquote { font: 500 22px/27.5px "Geist"; letter-spacing: -.035em; color: var(--fg); text-wrap: pretty; hyphens: manual; }
 .pquote blockquote p { margin: 0; }
 .pquote figcaption { margin-top: var(--s2); }
 .pquote figcaption .small { margin-top: 0; }
@@ -590,10 +589,8 @@ const mark = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 20 20" aria-hi
         if (seen.has(e) || e.closest(".pg-alarm, .confirm, .pg-draft, style, script, title")) continue;
         seen.add(e);
         const cs = getComputedStyle(e), size = parseFloat(cs.fontSize), weight = +cs.fontWeight, what = t.textContent.trim().slice(0, 28);
-        const serif = /^"?Geist Serif"?/.test(cs.fontFamily);
-        if (!serif && !/^"?Geist"?(,|$)/.test(cs.fontFamily)) q.type.push(`«${what}» is set in ${cs.fontFamily.split(",")[0]}`);
+        if (!/^"?Geist"?(,|$)/.test(cs.fontFamily)) q.type.push(`«${what}» is set in ${cs.fontFamily.split(",")[0]}`);
         if (weight !== 400 && weight !== 500) q.type.push(`«${what}» has weight ${weight}`);
-        if (serif && weight !== 400) q.type.push(`«${what}» is Geist Serif at ${weight}; it has only 400`);
         if (cs.fontStyle === "italic") q.type.push(`«${what}» is italic`);
         if (cs.textTransform === "uppercase") q.type.push(`«${what}» is uppercase`);
         if (size < 11) q.type.push(`«${what}» is ${size} px, under 11`);

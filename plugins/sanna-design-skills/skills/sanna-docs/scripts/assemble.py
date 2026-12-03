@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make a Sanna document: the kit (assets/kit.html) + one <main class="doc"> → one HTML file, with Geist and Geist Serif embedded.
+"""Make a Sanna document: the kit (assets/kit.html) + one <main class="doc"> → one HTML file, with Geist embedded.
 
   python3 scripts/assemble.py my-doc.html -o Tilbud-Fjordlys.html
       your own fragment (an optional <style> with s- classes, then one <main class="doc">) → a finished document
@@ -15,7 +15,7 @@
       nothing else
   --no-embed keeps the Google Fonts link instead of embedding the fonts (for comparison only).
 
-The fonts are Geist and Geist Serif Square (SIL Open Font License 1.1, assets/fonts/OFL.txt), embedded as data URIs so
+The font is Geist (SIL Open Font License 1.1, assets/fonts/OFL.txt), embedded as data URIs so
 the document renders the same anywhere, offline and in sandboxes that block fonts.gstatic.com included. Geist Mono is
 embedded only for an older document that still uses it. Since 4.0 a document carries no pictures: a fragment with an
 <img> stops here with the reason. The finished file needs nothing beside it.
@@ -36,10 +36,8 @@ LATIN = ("U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
          "U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD")
 LATIN_EXT = ("U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, "
              "U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF")
-# the same faces and ranges as the Google Fonts link (Geist 400 and 500 from one variable file), Geist Serif Square for the
-# titles (400, its only weight; one file, every range); Mono only for an older document
-FACES = (("Geist", "400 500", "Geist-latin-ext.woff2", LATIN_EXT), ("Geist", "400 500", "Geist-latin.woff2", LATIN),
-         ("Geist Serif", "400", "GeistSerif-Square.woff2", None))
+# the same faces and ranges as the Google Fonts link (Geist 400 and 500 from one variable file); Mono only for an older document
+FACES = (("Geist", "400 500", "Geist-latin-ext.woff2", LATIN_EXT), ("Geist", "400 500", "Geist-latin.woff2", LATIN))
 MONO = (("Geist Mono", "400", "GeistMono-latin-ext.woff2", LATIN_EXT), ("Geist Mono", "400", "GeistMono-latin.woff2", LATIN))
 
 
@@ -56,7 +54,7 @@ def font_block(mono=False):
         data = base64.b64encode(p.read_bytes()).decode()
         rules.append(f"@font-face {{ font-family: '{family}'; font-style: normal; font-weight: {weight}; font-display: swap; "
                      f"src: url(data:font/woff2;base64,{data}) format('woff2');" + (f" unicode-range: {rng};" if rng else "") + " }")
-    return ("<style data-fonts>\n/* Geist and Geist Serif (SIL Open Font License 1.1), embedded so the document renders offline. */\n"
+    return ("<style data-fonts>\n/* Geist (SIL Open Font License 1.1), embedded so the document renders offline. */\n"
             + "\n".join(rules) + "\n</style>")
 
 
@@ -82,7 +80,7 @@ def checks(body, name):
     for i in sorted({x for x in ids if ids.count(x) > 1}): print(f"! {name}: id «{i}» is used twice.")
     css = " ".join(re.findall(r"<style[^>]*>(.*?)</style>", body, re.S)) + " ".join(re.findall(r'\sstyle="([^"]*)"', body))
     for hex_ in sorted(set(re.findall(r"#[0-9a-fA-F]{3,8}\b", css))): print(f"! {name}: the colour {hex_} is not a token. Use the kit's var(--fg), var(--body), var(--card) …")
-    if re.search(r"font-family|linear-gradient|radial-gradient|box-shadow:[^;]*\d+px\s+\d+px", css): print(f"! {name}: your CSS sets a font, a gradient or a shadow. Sanna documents use Geist, Geist Serif, flat colour and rules only.")
+    if re.search(r"font-family|linear-gradient|radial-gradient|box-shadow:[^;]*\d+px\s+\d+px", css): print(f"! {name}: your CSS sets a font, a gradient or a shadow. Sanna documents use Geist, flat colour and rules only.")
     for cls in sorted(set(re.findall(r"(?:^|[\s,}])\.(?!s-)([a-zA-Z][\w-]*)\s*[,{]", " ".join(re.findall(r"<style[^>]*>(.*?)</style>", body, re.S))))):
         print(f"! {name}: your CSS restyles or adds «.{cls}». Prefix your own classes with s- and never restyle a kit class.")
 

@@ -1,11 +1,11 @@
 ---
 name: sanna-social
-description: "Makes Sanna's social posts in sanna.no's look: LinkedIn by default (LinkedIn-innlegg, feed images, carousels), and Instagram, stories, X or Facebook when asked. Use whenever someone asks for a Sanna post, innlegg or SoMe image, in Norwegian or English: events, partnerships, new customers, hiring, launches, milestones, customer quotes, team and culture, tips, deadlines, greetings. One simple system: Paper, a logo row, a two-line Geist Serif headline (ink, then orange) and one framed window, in three layouts: the headline over the window; Trappa, where the window steps round a headline set at the foot; and Småstein, a big headline with pebbles of the hills in it. The window holds a real photo, sanna.no's green hills with one lit Sanna card on them, icon tiles filled with the art, people with their names, a number filled with the hills, or a partner's logo. Builds a board of four options, each in 4:5, 1:1, 16:9 and story, with PNG downloads, and writes captions and alt text. Needs no other skill."
+description: "Makes Sanna's social posts in sanna.no's look: LinkedIn by default (LinkedIn-innlegg, feed images, carousels), and Instagram, stories, X or Facebook when asked. Use whenever someone asks for a Sanna post, innlegg or SoMe image, in Norwegian or English: events, partnerships, new customers, hiring, launches, milestones, customer quotes, team and culture, tips, deadlines, greetings. One simple system: Paper, a logo row, a two-line Geist headline (ink, then orange) and one framed window, in three layouts: the headline over the window; Trappa, where the window steps round a headline set at the foot; and Småstein, a big headline with pebbles of the hills in it. The window holds a real photo, sanna.no's green hills with one lit Sanna card on them, icon tiles filled with the art, people with their names, a number filled with the hills, or a partner's logo. Builds a board of four options, each in 4:5, 1:1, 16:9 and story, with PNG downloads, and writes captions and alt text. Needs no other skill."
 ---
 
 # Sanna on social
 
-**Version 7.1 · 1 December 2026.** Paths are relative to this folder. Write your files in your own working folder.
+**Version 7.2 · 3 December 2026.** Paths are relative to this folder. Write your files in your own working folder.
 
 One system, held the same in every post. That is what makes a feed look like one brand: not a new idea every time, but the same frame, the same type, the same few windows and three layouts, used with good words and good pictures. The kit sets every size, colour and margin. You choose the window, write the words and pick the picture.
 
@@ -17,7 +17,7 @@ One system, held the same in every post. That is what makes a feed look like one
 ┌──────────────────────────────┐
 │ ⚡SANNA [× partner]          │  the logo row, 40 px high
 │                              │
-│ The news, in ink.            │  the headline: Geist Serif 64
+│ The news, in ink.            │  the headline: Geist 500, 64
 │ The second line, in orange.  │
 │ ╭──────────────────────────╮ │
 │ │                          │ │  the window: a framed picture,
@@ -28,7 +28,7 @@ One system, held the same in every post. That is what makes a feed look like one
 └──────────────────────────────┘
 ```
 
-It is sanna.no, made into a post. The site is warm Paper, a two-line serif heading over a framed picture, colour only from the pictures, and the lit white product card standing on the green hills. The post does exactly that, and nothing more.
+It is sanna.no, made into a post. The site is warm Paper, a two-line heading over a framed picture, colour only from the pictures, and the lit white product card standing on the green hills. The post does exactly that, and nothing more.
 
 ### Three layouts
 
@@ -49,7 +49,7 @@ What sanna.no does, and what the post keeps from it:
 | On sanna.no | On a post |
 |---|---|
 | Warm Paper `#FCFAF4`, never white, never dark | The ground of every post |
-| Headings in Geist Serif 400, sentence case, tight; the hero's last words in orange | The headline: line one ink, line two orange. The post's only orange |
+| Headings in sentence case, tight; the hero's last words in orange | The headline: line one ink, line two orange. The post's only orange |
 | Colour comes only from pictures: the hills, the photos | No coloured shapes, no gradients, no dark posts |
 | Pictures framed with rounded corners and a 10 % black hairline inside the edge | The window |
 | The lit white card on the hills (Rutinearbeid, Meldinger, Fakturaer) | The card: an event, a role, a partner, a message |
@@ -68,8 +68,8 @@ The kit draws all of this. Know it so you can judge the result.
 
 | Role | Font | Size (4:5) | Colour |
 |---|---|---|---|
-| Headline | Geist Serif 400, −2 % tracking, 1.06 leading | 64 | ink, then orange |
-| A quote as headline | Geist Serif 400 | 54 | ink, then grey |
+| Headline | Geist 500, −4.5 % tracking, 1.06 leading | 64 | ink, then orange |
+| A quote as headline | Geist 500, −3.5 % | 54 | ink, then grey |
 | Card or tile title | Geist 500, −3 % | 40 · 36 | ink, then grey |
 | Text in a card | Geist 400 | 30 | ink; times and meta in grey |
 | Logo row | the glyph and SANNA | 40 high | ink; a partner's logo in its own colours |

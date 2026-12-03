@@ -1,5 +1,5 @@
-/* SANNA SOCIAL · kit 7.0
-   One system: every post is Paper with a header (the logo row and a two-line serif headline) over one window
+/* SANNA SOCIAL · kit 7.2
+   One system: every post is Paper with a header (the logo row and a two-line headline) over one window
    (a framed picture). The window can hold a photo, the hills with one Sanna card on them, icon tiles, a person
    or a number. The kit sets every size; a post only chooses words, a picture and what sits in the window. */
 
@@ -8,7 +8,6 @@
   --ink: #2F1602; --body: #5E4F44; --grey: #9C8F84;
   --orange: #FF5A00; --green: #9EAB29; --olive: #5D6611; --green-tint: #F0F1DC;
   --white: #FFFFFF;
-  --serif: "Geist Serif", "Times New Roman", serif;
   --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -45,15 +44,15 @@
 
 .post h1 {
   margin-top: calc(52px * var(--s));
-  font: 400 calc(64px * var(--s))/1.06 var(--serif); letter-spacing: -0.02em;
+  font: 500 calc(64px * var(--s))/1.06 var(--sans); letter-spacing: -0.045em;
   color: var(--ink); text-wrap: balance;
 }
 .post h1 em { display: block; font-style: normal; color: var(--orange); }
 .post[data-format="wide"] h1 { margin-top: 0; font-size: calc(56px * var(--s)); }
 
 /* A quote is the headline: a little smaller, the second line grey, never orange. */
-.post h1.quote { font-size: calc(54px * var(--s)); line-height: 1.12; text-wrap: pretty; }
-.post[data-format="wide"] h1.quote { font-size: calc(46px * var(--s)); }
+.post h1.quote { font-size: calc(54px * var(--s)); line-height: 1.12; letter-spacing: -0.035em; text-wrap: pretty; }
+.post[data-format="wide"] h1.quote { font-size: calc(44px * var(--s)); }
 .post h1.quote em { display: inline; color: var(--grey); }
 .by { margin-top: calc(28px * var(--s)); font: 400 calc(30px * var(--s))/1.3 var(--sans); color: var(--body); }
 .by b { display: block; font-weight: 500; color: var(--ink); }
@@ -193,7 +192,7 @@
 /* Trappa (rag): the headline stands bottom left; the window comes down beside it and steps once where the thought
    changes. A frame, not a mask: photos and the logo tray stay sharp. */
 .post[data-layout="rag"] > header { position: static; }
-.post[data-layout="rag"] h1 { position: absolute; left: var(--m); margin: 0; z-index: 2; font-size: calc(72px * var(--s)); line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance; max-width: 60%; }
+.post[data-layout="rag"] h1 { position: absolute; left: var(--m); margin: 0; z-index: 2; font-size: calc(72px * var(--s)); line-height: 1.04; text-wrap: balance; max-width: 60%; }
 .post[data-layout="rag"][data-format="square"] h1 { font-size: calc(64px * var(--s)); }
 .post[data-layout="rag"][data-format="wide"] h1 { font-size: calc(64px * var(--s)); max-width: 40%; }
 .post[data-layout="rag"][data-format="story"] h1 { max-width: 76%; }
@@ -205,7 +204,7 @@
 /* Småstein (pebbles): no window. The headline is as big as the post allows, with one or two pebbles of the blurred
    hills set in it as if they were words; an optional line of facts stands at the foot. */
 .post[data-layout="pebbles"] > header { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-start; }
-.post[data-layout="pebbles"] h1 { margin-top: calc(64px * var(--s)); line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
+.post[data-layout="pebbles"] h1 { margin-top: calc(64px * var(--s)); line-height: 1.02; text-wrap: balance; }
 .post[data-layout="pebbles"][data-format="wide"] h1 { margin-top: calc(48px * var(--s)); max-width: 92%; }
 .post[data-layout="pebbles"][data-format="story"] > header { margin-bottom: 340px; }
 .post[data-layout="pebbles"] > header > p { margin-top: auto; padding-top: calc(32px * var(--s)); font: 400 calc(30px * var(--s))/1.3 var(--sans); color: var(--body); }

@@ -1,11 +1,11 @@
 ---
 name: sanna-slides
-description: "Makes and updates on-brand Sanna presentations: decks, slides, pitches, keynotes and event screens (presentasjon, foiler, lysbilder, salgspresentasjon). Use whenever anyone asks for a Sanna deck, slides, a presentation, an all-hands, a recruiting talk, an onboarding, a report, an investor update or a single slide, and when they ask for PowerPoint (.pptx): offer the HTML deck and its PDF instead. Builds one HTML file that animates and downloads as PDF, from a kit in sanna.no's look (Paper, warm-grey cards, one orange, Geist Serif titles, the green hills, lit product cards), with facts, approved copy and a check. Claude composes each slide itself. Needs no other skill."
+description: "Makes and updates on-brand Sanna presentations: decks, slides, pitches, keynotes and event screens (presentasjon, foiler, lysbilder, salgspresentasjon). Use whenever anyone asks for a Sanna deck, slides, a presentation, an all-hands, a recruiting talk, an onboarding, a report, an investor update or a single slide, and when they ask for PowerPoint (.pptx): offer the HTML deck and its PDF instead. Builds one HTML file that animates and downloads as PDF, from a kit in sanna.no's look (Paper, warm-grey cards, one orange, Geist titles, the green hills, lit product cards), with facts, approved copy and a check. Claude composes each slide itself. Needs no other skill."
 ---
 
 # Sanna slides
 
-**Version 7.1 · 26 November 2026.** sanna.no's look since 25 November: Geist Serif titles, the full-resolution green hills, «Ember» orange and lit cards. Paths are relative to this folder. Write decks to your own working folder.
+**Version 7.2 · 3 December 2026.** sanna.no's look: Geist throughout, the full-resolution green hills, «Ember» orange and lit cards. Paths are relative to this folder. Write decks to your own working folder.
 
 A deck is one HTML file: the kit plus slides you write. Every slide should look as if it came from sanna.no, made big enough to read across a room. The kit holds the look and all the motion. You write the words and choose what goes where.
 
@@ -34,7 +34,7 @@ No browser? `render.mjs` says so: ask the person to open the deck and send scree
 - **At most one orange moment per slide,** landing last. Usually a title's second line, as on sanna.no (`<span class="lit line">`); otherwise a lit phrase, a pill, one bar. Several lit phrases in one sentence are one moment. Many slides have none. The art's own flowers don't count.
 - **Tokens only.** No glow and no shadows or gradients of your own: only the kit's lit cards carry their soft light. Every slide is Paper, so a deck reads as one piece; warm cards sit on it.
 - **The website's materials, not its controls.** Nothing on a slide can be clicked, so no buttons, links, arrows or «Les mer». The next step is a sentence; contact is plain text. No URLs.
-- **Geist Serif for titles and quotes, Geist 400 and 500 for the rest.** No italics, no CSS capitals. Geist Mono only on the receipt.
+- **Geist for everything, 400 and 500.** Titles and quotes are 500, set tight by the kit. No serif, no italics, no CSS capitals. Geist Mono only on the receipt.
 - **Real facts, real people, verbatim quotes.** Every figure from `references/facts.md` or the brief, or the slide carries `data-example`; before a deck goes outside Sanna, confirm those or cut them. A quote is whole, with no orange.
 
 ## Tokens
@@ -45,9 +45,9 @@ No browser? `render.mjs` says so: ask the person to open the deck and send scree
 
 | Class | Size | For |
 |---|---|---|
-| `.statement` | Geist Serif 88 | The opening, the closing, one big thought |
-| `.title` | Geist Serif 64 | A claim: ink, often with `<span class="lit line">` an orange second line (grey when something else is orange) |
-| `.quote` | Geist Serif 48 | A customer's words |
+| `.statement` | 88, 500 | The opening, the closing, one big thought |
+| `.title` | 64, 500 | A claim: ink, often with `<span class="lit line">` an orange second line (grey when something else is orange) |
+| `.quote` | 48, 500 | A customer's words |
 | `.h3`, `.feature` | 36, 30 | Group and card headings |
 | `.lead`, `.body`, `.small` | 30, 24, 20 | The one paragraph, text, card text |
 | `.meta`, `.eyebrow` | 18, 22 | Sources; a line above a title, with the dotted bullet |
@@ -74,7 +74,7 @@ Titles are claims that could be false. Short, concrete, warm, like sanna.no: sen
 
 ## Updating a deck
 
-Keep `slides.html` next to the deck: edit it and build again. With only the deck: edit in place, change only what was asked, and run `python3 scripts/assemble.py --sync deck.html` if you named new art; add slides with `--add deck.html --after 4 --slides new.html`. A deck from before version 7.1 has the old look (dotted art, Geist titles): tell the person, and rebuild it here if they want the new one, keeping their copy and facts.
+Keep `slides.html` next to the deck: edit it and build again. With only the deck: edit in place, change only what was asked, and run `python3 scripts/assemble.py --sync deck.html` if you named new art; add slides with `--add deck.html --after 4 --slides new.html`. An older deck keeps its look when you edit it: 7.1 has serif titles (the font is inside the file), anything before that dotted art. Tell the person, and rebuild it here if they want the new one, keeping their copy and facts.
 
 ## Presenting and PDF
 

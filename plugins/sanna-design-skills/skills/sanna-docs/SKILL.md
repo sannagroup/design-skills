@@ -1,15 +1,15 @@
 ---
 name: sanna-docs
-description: "Makes and updates Sanna's A4 documents and PDFs, in Norwegian or English: avtale, kontrakt, databehandleravtale, tilbud, brev, rapport, månedsrapport, policy, håndbok, produktark, one-pager, onboarding guide, programme, price or invoice summary, as HTML that prints to PDF. Use it whenever someone asks for a Sanna document, a PDF in Sanna's brand, or a change to a Sanna document they already have. Editorial pages with subtle Sanna branding: sanna.no's paper and colours, Geist Serif titles and Geist text embedded so the file works offline, hairlines instead of cards, no pictures, one orange moment at most. Comes with the kit, agreed starting text for Sanna's two customer agreements, and scripts that assemble, render and check every page. Needs no other skill."
+description: "Makes and updates Sanna's A4 documents and PDFs, in Norwegian or English: avtale, kontrakt, databehandleravtale, tilbud, brev, rapport, månedsrapport, policy, håndbok, produktark, one-pager, onboarding guide, programme, price or invoice summary, as HTML that prints to PDF. Use it whenever someone asks for a Sanna document, a PDF in Sanna's brand, or a change to a Sanna document they already have. Editorial pages with subtle Sanna branding: sanna.no's paper and colours, Geist embedded so the file works offline, hairlines instead of cards, no pictures, one orange moment at most. Comes with the kit, agreed starting text for Sanna's two customer agreements, and scripts that assemble, render and check every page. Needs no other skill."
 ---
 
 # Sanna docs
 
-Version 4.0 · 30 November 2026. The kit, `assets/kit.html`, is version 4.0. All paths here are relative to this skill folder.
+Version 4.1 · 3 December 2026. The kit, `assets/kit.html`, is version 4.1. All paths here are relative to this skill folder.
 
-A Sanna document is a calm, exact page that respects the reader. It is set like a well-made printed document, not a web page: type, space and hairlines do the work, and nothing is filled, rounded or illustrated. The brand is there, but quietly: sanna.no's paper and colours, its Geist Serif titles, the logo on page 1, and at most one orange mark. A customer who reads the site and then the agreement meets the same company, in a register that suits a contract. A document is read, not scrolled, so it also has a reading measure, a type scale for print, numbers that hold their column, tables that add up and, where it needs them, clauses people can cite and signature lines they can sign.
+A Sanna document is a calm, exact page that respects the reader. It is set like a well-made printed document, not a web page: type, space and hairlines do the work, and nothing is filled, rounded or illustrated. The brand is there, but quietly: sanna.no's paper and colours, its Geist titles, the logo on page 1, and at most one orange mark. A customer who reads the site and then the agreement meets the same company, in a register that suits a contract. A document is read, not scrolled, so it also has a reading measure, a type scale for print, numbers that hold their column, tables that add up and, where it needs them, clauses people can cite and signature lines they can sign.
 
-You write one `<main class="doc">` with a `<section class="page">` per A4 sheet. `scripts/assemble.py` wraps it in the kit, with Geist and Geist Serif embedded. The result is one HTML file with the pages stacked and a «Last ned PDF» button, and it prints exactly one A4 sheet per page. `scripts/render.mjs` makes the PDF and a PNG per page, and reports every problem it can see.
+You write one `<main class="doc">` with a `<section class="page">` per A4 sheet. `scripts/assemble.py` wraps it in the kit, with Geist embedded. The result is one HTML file with the pages stacked and a «Last ned PDF» button, and it prints exactly one A4 sheet per page. `scripts/render.mjs` makes the PDF and a PNG per page, and reports every problem it can see.
 
 Three tiers decide what you may change. **Fixed** never varies. **System** is the vocabulary you compose with. **Free** is your job. Compose freely, then let `render.mjs` tell you what broke.
 
@@ -31,7 +31,7 @@ Missing facts: ask for all of them once, in one message (step 2 under «Make a d
 - **Colour only through the kit's tokens** (`var(--fg)`, `var(--body)`, `var(--fine)`, `var(--grey)`, `var(--inset)`, `var(--line)`, `var(--rule-ink)`). They are sanna.no's values, and a colour of your own is no longer Sanna's. Never invent, alias or redeclare one. Flat colour only: no fills behind text, no gradients, no shadows. Ink, never black.
 - **One orange moment per page at most, and few in a document.** Orange marks; it never fills. A `.lit` phrase in a statement, an orange `.eyebrow.o`, a `.pill.o`, one chart bar. Most pages have none, and that is right: the subtlety is the brand. `render.mjs` counts them.
 - **Grey and Orange are for large type only,** 21 px and up: Grey `#9C8F84` is 3:1 on Paper and Ember `#FF5A00` about 3:1. Small text is Body or Fine. Someone has to be able to read the footnote of an agreement on an office printer. `render.mjs` measures it.
-- **Two faces, as sanna.no:** Geist Serif Square (400, its only weight) for titles, party names and quotes, through the kit's classes; Geist 400 and 500 for everything else. Sentence case always, no italics, no all-caps, nothing under 11 px. Hierarchy comes from size, from serif against sans and from Ink against Grey, never a third weight.
+- **One face, two weights:** Geist 500 for titles, party names and quotes, through the kit's classes, and for what needs emphasis; Geist 400 for reading. No serif. Sentence case always, no italics, no all-caps, nothing under 11 px. Hierarchy comes from size, from 500 against 400 and from Ink against Grey, never a third weight.
 - **A4 portrait,** 794 × 1123 CSS px. One `<section class="page">` per sheet, nothing past y 1045. A page that overflows gets a red frame and «Innholdet går over siden – flytt innhold», on screen and in print. Never send that.
 - **The logo is the kit's:** in Ink on page 1, in Grey as a quiet running head after that. The kit also owns the footer, the page numbers, the PDF button and the overflow alarm. The kit is copied by `assemble.py`, never pasted, edited or "upgraded" inside a document.
 - **No URLs.** Never write sanna.no. Contact is `hei@sanna.co`.
@@ -61,9 +61,9 @@ These are exact, and the kit implements all of them. Break one only with intent,
 
 | Class | px | Use |
 |---|---|---|
-| `.d-title` | Serif 54/60.5, −0.03em | Cover title: an ink line and a `.grey.line` |
-| `.h1` | Serif 32/38.5, −0.02em | Page or appendix title, ink + grey |
-| `.h2` | Serif 22/27.5 | Section title, a party's name, a signer, a letter's subject |
+| `.d-title` | 54/60.5, 500, −0.045em | Cover title: an ink line and a `.grey.line` |
+| `.h1` | 32/38.5, 500, −0.045em | Page or appendix title, ink + grey |
+| `.h2` | 22/27.5, 500, −0.035em | Section title, a party's name, a signer, a letter's subject |
 | `.statement` | 24/33, 500 | One big sentence, a lit phrase if it earns one |
 | `.n-xl` `.n-l` `.n-m` | 44 · 30/33 · 15/22, 500, tabular | Figures and prices; `.unit` sets the unit small |
 | `.lead` | 17/27.5 | The one paragraph under a title |
@@ -73,7 +73,7 @@ These are exact, and the kit implements all of them. Break one only with intent,
 | `.label` | 12/16.5, 500 | A label over a value |
 | `.eyebrow` | 12/22 | After the square, above a title |
 
-Clause and step numbers are set in serif too, so a contract's numbers read like a book's. Quotes (`.pquote`) are serif 22.
+Clause, step and contents numbers are quiet (Fine, or Grey at 22), with digits that line up, so the words lead. Quotes (`.pquote`) are 22, 500.
 
 **Headings for the PDF's outline.** One `<h1>` in the document: the cover title, or the first page title. Page titles below it are `<h2 class="h1">`, section and clause headings `<h3>` (`<h2>` on a one-pager, where nothing sits between). `render.mjs` checks the `<h1>`, and the PDF gets bookmarks and tags from the headings.
 
@@ -88,7 +88,7 @@ The system says how things look. You decide what the reader meets, in what order
 **Pass 2 · Choose the composition.** The first page is the argument, not a masthead followed by setup.
 - Match the opening to this reader's job. Ask what they would look for first if they only had a minute, and open on that. An owner comparing two offers looks for the price and what it covers. A busy founder reading a report looks for whether anything is wrong and what is asked of them. Two documents of one genre should not look alike if their readers want different things.
 - **Decide if it needs a cover.** A document someone files, signs or reads over several pages gets one. A letter, a one-pager, a product sheet, a programme, a price summary or a short policy starts on page 1 with the page title, puts its key facts in `.facts` under it and spends the room on content.
-- **Make the cover specific.** The grey line says what is particular («Månedsrapport / oktober 2026»). Fill `.facts` with the two or three things this reader checks first. Add a lead only when one sentence says what the document decides or promises. A cover has only type, so its weight comes from the serif title, the space around it and the order of the parts: the title at the top and the facts at the foot, the facts first and the title low on the page, or the title over a statement and key figures. Leave the space empty; it is what makes the title read. In a set for one customer, no two covers alike.
+- **Make the cover specific.** The grey line says what is particular («Månedsrapport / oktober 2026»). Fill `.facts` with the two or three things this reader checks first. Add a lead only when one sentence says what the document decides or promises. A cover has only type, so its weight comes from the title, the space around it and the order of the parts: the title at the top and the facts at the foot, the facts first and the title low on the page, or the title over a statement and key figures. Leave the space empty; it is what makes the title read. In a set for one customer, no two covers alike.
 - **One idea leads each page,** and the page title says the point, not the category: «Oktober i korte trekk / en roligere måned, som ventet», not «Sammendrag». A price page that holds only the price and one paragraph beats a crammed page.
 - **Give each page one peak.** Decide the one thing a reader sees first, and let it be clearly bigger than the rest. The price may be set as large as a cover title (`.d-title` with a `.lit` line), and the way to say yes may close a last page as an `.h1` on Paper. Even sizes down a page read as a form.
 - **Choose the form from the evidence.** A single number: a figure. A few numbers side by side: `.figs`. Change over time: `.bars`, from zero, on one scale. Exact values to check: a table. What is included: `.ticks`. A chart that doesn't change what the reader does gets cut.
@@ -100,7 +100,7 @@ The system says how things look. You decide what the reader meets, in what order
 1. **First read:** titles and figures only. Does the argument hold? Does the first page state it?
 2. **Language:** plain, concrete, no claim stronger than the facts, one idea per sentence.
 3. **Composition:** one lead per page, the right thing got the room. Take one thing away: the callout, the second quote, the figure row that adds nothing. Read the promises against the small print: a title that says «alt inkludert» and a note that says what isn't is a contradiction a customer will find.
-4. **Typography:** serif titles balanced, no widow, no heading alone at a page foot, every rule doing a job.
+4. **Typography:** titles balanced, no widow, no heading alone at a page foot, every rule doing a job.
 5. **Evidence:** every sum adds up, units and mva stated, charts from zero.
 6. **Restraint:** at most one orange, and none on most pages; no fill, box or rule for decoration.
 7. **Print:** the PDF has one sheet per page, signature lines have room to write on.
@@ -116,12 +116,12 @@ These are what a page looks like when nobody decided anything.
 - A grey line under every section heading. The two-tone pair belongs to the page title; a section gets a grey line only when it says something new. «Si ja / før 15. desember» earns it. «Dette er inkludert / alt dere trenger» doesn't.
 - Key figures nobody asked for, a chart that decorates, a quote that fills a gap, a progress bar whose fill isn't the number beside it.
 - A page title that names a category («Sammendrag», «Om oss»).
-- An orange mark on every page because the brand should show. It shows through the paper, the serif and the logo.
+- An orange mark on every page because the brand should show. It shows through the paper, the type and the logo.
 - Grey for anything small. Orange on a heading because the page felt plain.
 - Bold runs, boxes and rules for emphasis. Size, Ink and the grid do that.
 - A slide deck on paper, or a Word template with coloured header bars.
 
-Don't overcorrect into sterility either. A page with no point of view is a failure too. Restraint here means exact hierarchy, excellent type, clear evidence, strong alignment and deliberate tension: the one big price, the serif title alone on a quiet cover, the one lit phrase.
+Don't overcorrect into sterility either. A page with no point of view is a failure too. Restraint here means exact hierarchy, excellent type, clear evidence, strong alignment and deliberate tension: the one big price, the title alone on a quiet cover, the one lit phrase.
 
 ## Examples: study, don't copy
 
@@ -146,7 +146,7 @@ Starting a real document from an example file: remove `data-example`, set `"exam
 2. **Ask for missing facts in one message.** List every fact the document needs that neither the brief nor `facts.md` gives: usually who it is from and to, who signs, the dates, and every number the reader acts on. If the person can't answer, build with each one flagged with `.confirm` and say so when you deliver.
 3. **Plan the pages** with the budget in `references/fitting.md`. Documents don't reflow.
 4. **Write the fragment** in a working folder, not in the skill folder: an optional `<style>` with `s-` classes, then `<main class="doc" data-title="…" lang="nb">` (`lang="en"` for English, see `references/writing.md`) with one `<section class="page">` per sheet.
-5. **Assemble:** `python3 scripts/assemble.py my-doc.html -o Tilbud-Fjordlys.html`. It embeds Geist and Geist Serif, stops at a picture, and warns about URLs, ids used twice, colours that aren't tokens, kit classes you restyled, and a real document that still carries `data-example`.
+5. **Assemble:** `python3 scripts/assemble.py my-doc.html -o Tilbud-Fjordlys.html`. It embeds Geist, stops at a picture, and warns about URLs, ids used twice, colours that aren't tokens, kit classes you restyled, and a real document that still carries `data-example`.
 6. **Render:** `node scripts/render.mjs Tilbud-Fjordlys.html`. It writes the PDF and `-p01.png …` next to the file, prints one line per problem (overflow, collisions, off the baseline, too much orange, type, contrast, the measure, a heading alone, a picture or card from an older kit, the outline, a table that doesn't add up, sheet count, fonts), and ends with the facts still to confirm.
 7. **Do pass 4.** The script catches what it can see. Hierarchy and judgement are yours.
 
@@ -157,7 +157,7 @@ No Node or no browser? `render.mjs` says so in one line. Then deliver the HTML, 
 Edit in place by default. If the person gives or points to a document made with this kit:
 - Read it first: the kit version (the comment at the top of `<style>`), the pages, the clause numbering and the flags (`data-example`, `data-draft`, `.confirm`).
 - Change only what was asked. Untouched clauses keep their exact wording; it matters legally. Don't re-create, re-assemble, restyle or reflow what nobody asked about.
-- A document from before kit 4.0 keeps its old look unless the person asks for the new one. Then rebuild it in the new kit (the swaps are in `references/components.md`, «From an older kit»), keep the wording and numbering, and say so.
+- A document from before kit 4.1 keeps its old look (4.0 had serif titles, 3.x pictures and cards; its fonts are inside the file) unless the person asks for the new one. Then rebuild it in the new kit (the swaps are in `references/components.md`, «From an older kit»), keep the wording and numbering, and say so.
 - If an edit makes a page overflow, move whole items or add a page (`references/fitting.md`), keep the numbering continuous and say which pages moved.
 - For an agreement, end your reply with a change log that lists every changed clause by number.
 - A document from before kit 1.2 links Google Fonts. `python3 scripts/assemble.py document.html` embeds the fonts in place and changes nothing else.
@@ -182,7 +182,7 @@ Say which facts are still flagged, and which numbers you used where the brief an
 | `references/facts.md` | Facts, approved lines, quotes, the legal entity, example parties |
 | `references/print.md` | PDF by hand, browsers, the render script in detail, headless Chrome |
 | `examples/` | Four documents to study (above) |
-| `assets/kit.html`, `assets/fonts/` | The kit, Geist and Geist Serif. Never read or retype them; `assemble.py` uses them. |
+| `assets/kit.html`, `assets/fonts/` | The kit and Geist. Never read or retype them; `assemble.py` uses them. |
 | `scripts/assemble.py` | `SOURCE [-o OUT.html] [--title "…"] [--lang en]`, or `--list`. Python 3, standard library. |
 | `scripts/render.mjs` | `DOC.html [--out DIR] [--pages 1,3] [--scale 2] [--no-png] [--no-pdf] [--json]`. Node 22+, no packages. |
 

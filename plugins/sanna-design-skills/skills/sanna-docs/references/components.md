@@ -69,7 +69,6 @@ Use these in your own CSS, and nothing else. They are sanna.no's values (landing
 | `--rule-strong` | Ink 64 % | A signature line |
 | `--orange` | Ember `#FF5A00` | The one mark |
 | `--green`, `--olive` | `#9EAB29`, `#5D6611` | Checks and dots; text on a green pill |
-| `--serif` | Geist Serif Square | Only through the kit's title classes |
 | Space | `--s05` 5.5 · `--s1` 11 · `--s15` 16.5 · `--s2` 22 · `--s3` 33 · `--s4` 44 · `--s6` 66 · `--s8` 88 | |
 | Width | `--w12` 642 · `--w9` 480 · `--w8` 426 · `--w6` 318 · `--w4` 210 · `--w3` 156 · `--w2` 102 · `--x4` 162 (col 4's offset) | |
 
@@ -80,13 +79,13 @@ Use these in your own CSS, and nothing else. They are sanna.no's values (landing
 | Part | Markup | Notes |
 |---|---|---|
 | Eyebrow | `p.eyebrow` | Type · date, after a small ink square. `.eyebrow.o` makes the square orange (it counts). |
-| Title pair | `h1.d-title` + `<span class="grey line">` | Geist Serif 54/60.5. The ink line names the document, the grey line makes it specific. |
+| Title pair | `h1.d-title` + `<span class="grey line">` | Geist 500, 54/60.5. The ink line names the document, the grey line makes it specific. |
 | Lead | `p.lead.mt3.w9` | One sentence or two: what the document decides or promises. |
 | Statement | `p.statement.w9` | The answer in one sentence, when the document has one («Oktober er nesten i boks»). A `.lit` phrase is the page's orange. |
 | Facts | `div.facts` > `.fact` > `p.label` + `p.v` | Ruled rows: the two to four things this reader checks first. |
 | Key figures | `div.figs` | Three or four numbers that are the point of the document. |
 
-The three covers in `komponenter.html` stack these parts three ways: the title on top and the facts at the foot; the facts on top and the title at the foot; the title, a statement and figures. A cover has no picture, no card and no numeral: its weight comes from the serif title, the space around it and the order of the parts.
+The three covers in `komponenter.html` stack these parts three ways: the title on top and the facts at the foot; the facts on top and the title at the foot; the title, a statement and figures. A cover has no picture, no card and no numeral: its weight comes from the title, the space around it and the order of the parts.
 
 ## Components
 
@@ -94,13 +93,13 @@ The three covers in `komponenter.html` stack these parts three ways: the title o
 |---|---|
 | Page title | `header.pg-title` > `h2.h1` (+ `<span class="grey line">`) + optional `p.lead` or `.facts`. 44 below it. The first page title of a document with no cover is `h1.h1`. |
 | Appendix header | `header.appx` > `p.eyebrow` («Vedlegg A») + `h2.h1` + `p.lead`. 44 below it. `data-toc="Vedlegg A · …"` lists it in the contents. |
-| Numbered clause | `section.clause#k4` > `h3.cl-h` > `span.cl-n` + text, then `ol.cl-items` > `li#k4-1` > `span.cl-n` + `div` > `p`. The heading in cols 1–3 with its number in serif, the items on the measure. The engine fills every number. `p.cl-lead` holds an unnumbered paragraph on the measure, `div.cl-more` a table or callout, `.full` something at full width. A hairline marks where each clause starts. |
+| Numbered clause | `section.clause#k4` > `h3.cl-h` > `span.cl-n` + text, then `ol.cl-items` > `li#k4-1` > `span.cl-n` + `div` > `p`. The heading in cols 1–3 with its number in Fine, the items on the measure. The engine fills every number. `p.cl-lead` holds an unnumbered paragraph on the measure, `div.cl-more` a table or callout, `.full` something at full width. A hairline marks where each clause starts. |
 | Cross-reference | `<span data-ref="k4-1"></span>` renders «4.1». Never type a clause number. |
 | Unnumbered block | `section.block` > `h3.cl-h` + `div.cl-more` or `p.cl-lead`. Same two columns, no rule, no number. |
-| Section | `section.sec` > `h3.h2` (serif, + an optional grey line) + content. The heading on top and content at full width: for reports, guides and offers. 44 above it. |
+| Section | `section.sec` > `h3.h2` (+ an optional grey line) + content. The heading on top and content at full width: for reports, guides and offers. 44 above it. |
 | Side label | `div.split` > a label + text on the measure. |
 | Columns | `div.cols` > `div` × n, each under an ink rule, 22 apart. `style="--n:3"` sets how many (default 2), `style="--cols: var(--w4) minmax(0, 1fr)"` other widths. Inside: `.label`, `.h3` or `.h2`, `p`, `.small`, `.ticks`, `.kv`. For things side by side the reader compares; a list or a table otherwise. |
-| Parties | `div.cols` > `div.party` > `p.label` + `p.h2` (the name, serif) + `dl.kv`. |
+| Parties | `div.cols` > `div.party` > `p.label` + `p.h2` (the name) + `dl.kv`. |
 | Facts | `div.facts` > `div.fact` > `p.label` + `p.v` (+ `<span class="small">` for a note). Ruled rows, the label in cols 1–4. On a cover, under a page title, or in a section. |
 | Key-value list | `dl.kv` > `dt` + `dd`. `style="--kv: 102px"` sets the label's width. |
 | Definition list | `dl.deflist > div > dt + dd`. `style="--dl: var(--w4)"` widens the term column; `.muted` sets it in Fine. |
@@ -112,8 +111,8 @@ The three covers in `komponenter.html` stack these parts three ways: the title o
 | Pill | `span.pill` green (done, on track), `.pill.q` neutral (waiting), `.pill.o` orange (the reader must act; it counts as the orange). |
 | Progress | `div.seg[data-of="4"][data-on="3"]` counts steps. `div.meter[data-of="129"][data-on="128"]` shows a true ratio; `.meter.o` marks what is left in orange (it counts). Never draw a ratio you can't state in the words beside it. |
 | List | `ul.list` (no markers, `<b>` for the item name), `.list.dot` with a marker, `.list.ink`. |
-| Steps | `ol.steps > li` > `span.step-n` (the engine numbers an empty one, in serif) + `p.h3` + `p`. Three ruled columns, or `style="--n:4"`. |
-| Pull quote | `figure.pquote > blockquote + figcaption` (`.h3` name, `.small` role). The words in serif on the measure. A real customer's words, verbatim, from `facts.md`. |
+| Steps | `ol.steps > li` > `span.step-n` (the engine numbers an empty one, in Grey) + `p.h3` + `p`. Three ruled columns, or `style="--n:4"`. |
+| Pull quote | `figure.pquote > blockquote + figcaption` (`.h3` name, `.small` role). The words on the measure. A real customer's words, verbatim, from `facts.md`. |
 | Statement | `p.statement`. One big sentence; a `.lit` phrase is the page's orange. |
 | Bar chart | `figure.bars[data-values][data-labels][data-sub][data-hi][data-lit][data-div][data-label]` + `figcaption.small`. On paper, fills its container, from zero. `data-hi` marks a bar in Ink, `data-lit` in orange (it counts). `data-h` sets the height. `data-label` is the description a screen reader gets. |
 | Signatures | `div.sign` > `div.sign-col` × 2 > `.label` + `.h2` («For Sanna Regnskap AS») + `.sign-f` fields (44 px to write on, a line, the `span.small` label under it). `.sign-f.tall` gives 77 px for the signature. A pre-filled value goes in `span.sign-v`. Inside a `.block`, it spans both columns. |
@@ -124,6 +123,8 @@ The three covers in `komponenter.html` stack these parts three ways: the title o
 | Helpers | `.mt0` `.mt05` `.mt1` `.mt15` `.mt2` `.mt3` `.mt4` `.mt6` `.mt8` (0 to 88 px), `.text` (the measure, cols 4–12), `.w9` `.w8` `.w6`, `.small`, `.label`, `.grey`, `.ink`, `.num` (tabular, no wrap), `.lit`, `.spread` (two things on one line, baseline-aligned). The engine keeps numbers and their units, dates and «AS» on one line. A long word in a narrow column takes `&shy;`. |
 
 ## From an older kit
+
+sanna-docs 4.1 sets titles, quotes and numbers in Geist, where 4.0 used a serif. The markup is the same: put the document's `<main>` in a fragment, assemble it, and look for titles that now break differently.
 
 sanna-docs 4.0 removed every picture and every filled surface. When you update a document from 3.x into the new kit, swap the parts like this. The kit's QA names any old part left on a page.
 

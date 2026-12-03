@@ -27,7 +27,8 @@ window.sannaCheck = function (i) {
     if (+cs.fontWeight > 500) say("w" + who, "type: " + who + " is weight " + cs.fontWeight + " (400 and 500 only)");
     if (cs.fontStyle !== "normal") say("i" + who, "type: " + who + " is italic");
     if (cs.textTransform === "uppercase") say("u" + who, "type: " + who + " is set in capitals");
-    if (!/^Geist( Mono| Serif)?$/.test(fam)) say("f" + who, "type: " + who + " is in " + fam);
+    const oldSerif = fam === "Geist Serif" && [...document.fonts].some(f => /Geist Serif/.test(f.family));   // a deck from before 7.2 carries its own
+    if (!/^Geist( Mono)?$/.test(fam) && !oldSerif) say("f" + who, "type: " + who + " is in " + fam);
     if (fam === "Geist Mono" && !el.closest(".receipt")) say("m" + who, "type: " + who + " is in Geist Mono, which belongs to the receipt");
     if (size < (el.closest(".app, .tile, .receipt") ? 19.5 : 17.5)) say("s" + who, "type: " + who + " is " + Math.round(size) + " px (20 in a card, 18 elsewhere)");
     const words = el.textContent;
