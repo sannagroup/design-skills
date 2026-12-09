@@ -78,6 +78,14 @@ async function main() {
     process.exit(1);
   }
 
+  // The old autumn hero (and the rest of the pre-Horizon art) lives on resend-attachments.s3.amazonaws.com. Horizon has no hero.
+  const legacy = [...html.matchAll(/<img\b[^>]*?\ssrc="([^"]*)"/g)].map((m) => m[1]).filter((src) => src.includes('resend-attachments.s3.amazonaws.com'));
+  if (legacy.length) {
+    console.error(`✗ ${legacy.length} old pre-Horizon image(s), e.g. ${legacy[0]}`);
+    console.error('  Horizon has no hero image. Remove it; the card comes straight after the logo.');
+    process.exit(1);
+  }
+
   // The plain-text render uppercases headings, which turns {{{first_name}}} into the reserved {{{FIRST_NAME}}}.
   const text = (await render(element, { plainText: true })).replace(
     /\{\{\{([A-Z_]+)\}\}\}/g,

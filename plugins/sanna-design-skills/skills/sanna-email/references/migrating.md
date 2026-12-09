@@ -41,11 +41,13 @@ Read the live template first (Resend MCP `get-template`, or the API
    typos; say what you changed.
 3. The button → `cta`, with a sharper label (verb + object). No button in the
    original (an FYI email): omit `cta`, and «Kontakt oss» becomes the one button.
-4. Drop the «Hvis du har noen spørsmål…» line; the ghost «Kontakt oss» covers it.
+4. **Drop the autumn hero** and any other picture above the card. Horizon has no
+   hero; never carry the old image over.
+5. Drop the «Hvis du har noen spørsmål…» line; the ghost «Kontakt oss» covers it.
    Drop info boxes, badges, extra buttons and paste-this-link fallbacks.
-5. Keep every `{{{variable}}}` and every URL. Company names and amounts go
+6. Keep every `{{{variable}}}` and every URL. Company names and amounts go
    through `nb()`; emphasis is `<Strong>`, never orange.
-6. Subject stays as it was unless the person asks.
+7. Subject stays as it was unless the person asks.
 
 Then follow `references/workflow.md`: write it from the starter, render, preview,
 register.

@@ -5,7 +5,7 @@ description: Makes, updates and migrates Sanna emails and Resend templates (e-po
 
 # Sanna email — Horizon
 
-Version 2.4 · 2 December 2026
+Version 2.5 · 9 December 2026
 
 All paths in this skill are relative to this skill's folder (the folder that
 holds this file).
@@ -53,6 +53,12 @@ only**.
     newsletter footer push an email into Gmail's Promotions tab, where a task
     gets missed, and the old footer's «fordi du er kunde hos Sanna» was wrong
     for anyone who isn't a customer yet. There is no `kind` prop.
+11. **No hero image, ever.** The autumn illustration (two workstations among
+    autumn trees, the Sanna logo between them;
+    `resend-attachments.s3.amazonaws.com/5Stm86FnQ5YtboK`) belongs to the old
+    cream-card emails. Never copy it, or any picture above the card, into a
+    Horizon email, even when the old template you are moving has one. The
+    publish script refuses images on `resend-attachments.s3.amazonaws.com`.
 
 Full style (anatomy, tokens, type, buttons, art, copy, always light):
 `references/house-style.md`.

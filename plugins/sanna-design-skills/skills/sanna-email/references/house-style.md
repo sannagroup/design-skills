@@ -80,6 +80,12 @@ The art is maintained by the design team, and the file names must never change,
 or sent emails lose their images. Don't redraw, re-host or replace it; ask the
 email owner if an email seems to need different art.
 
+There is no hero. The card is the first thing below the logo. The old autumn
+illustration (`resend-attachments.s3.amazonaws.com/5Stm86FnQ5YtboK`) slipped into
+two Horizon templates in December 2026 by being copied over from old ones; it
+must never appear in a Horizon email, and the publish script refuses any image
+hosted on `resend-attachments.s3.amazonaws.com`.
+
 ## Copy
 
 Norwegian, warm, short, written like sanna.no.
