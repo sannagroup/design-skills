@@ -61,6 +61,7 @@ Don't add templates back to fill in. A catalogue of finished layouts makes every
    - **Claude Code plugin users** with auto-update get it on their next start; others run `/plugin marketplace update sanna-design-skills`.
    - **`npx skills` users** run `npx skills update`.
    - **Claude app users:** the *Release skill zips* GitHub Action zips every skill and publishes them as the latest release whenever a merge changes `plugins/`. Tell the team which skill changed; they delete the old skill and upload the new zip from Releases.
+   - **The public repo:** the *Mirror main to the public repo* GitHub Action pushes `main` to [sannagroup/design-skills](https://github.com/sannagroup/design-skills). Only `main` goes out, so other branches stay private. Never commit in the public repo directly: the mirror does not force-push, so such a commit stops it until someone removes the commit.
 
    To publish zips by hand (e.g. after a README-only change), run the action from the Actions tab, or `scripts/package.sh --release` locally.
 
