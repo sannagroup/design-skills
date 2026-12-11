@@ -2,7 +2,7 @@
 
 Contents
 - Brief against facts
-- Facts, approved lines and customer quotes (shared with sanna-slides)
+- Facts, approved lines and customer quotes (shared with sanna-slides-design)
 - For documents: the legal entity and the example parties
 
 ## Brief against facts

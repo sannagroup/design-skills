@@ -6,16 +6,18 @@ How a skill must be built (folder layout, the three tiers, checks): [shared/skil
 
 Everything ships as one Claude Code plugin, `sanna-design-skills`, at `plugins/sanna-design-skills/`. Each skill is a folder under `plugins/sanna-design-skills/skills/`. For the Claude app, each skill is also zipped on its own.
 
-The plugin has one version, in `plugins/sanna-design-skills/.claude-plugin/plugin.json` (now **8.5.0**). Claude Code offers an update only when that version changes, so every change to a skill bumps it: the patch number for a fix, the minor for a new feature or rule, the major when the approach changes. Each skill also keeps its own version line in its SKILL.md, for people reading it. Never put a version in `marketplace.json`.
+The plugin has one version, in `plugins/sanna-design-skills/.claude-plugin/plugin.json` (now **9.0.0**). Claude Code offers an update only when that version changes, so every change to a skill bumps it: the patch number for a fix, the minor for a new feature or rule, the major when the approach changes. Each skill also keeps its own version line in its SKILL.md, for people reading it. Never put a version in `marketplace.json`.
 
 | Skill | Version | Check a change with |
 |---|---|---|
-| sanna-slides | 7.2 | `python3 scripts/assemble.py study.html --slides examples/*.html`, then `node scripts/render.mjs study.html --strict`, and no «grid» hints |
-| sanna-social | 7.2 | `python3 scripts/build.py study.html --formats portrait,square,wide,story --option "A=arrangement.html" …` with every example (`--list` names them), then `node scripts/render.mjs study.html`, and look at every format |
-| sanna-docs | 4.1 | `python3 scripts/assemble.py examples/komponenter.html -o k.html` and every other example, then `node scripts/render.mjs k.html` (or open it in a browser and read `window.__QA`), and look at every page |
-| sanna-email | 2.4 | render one email from `project/` |
+| sanna-slides-design | 7.2 | `python3 scripts/assemble.py study.html --slides examples/*.html`, then `node scripts/render.mjs study.html --strict`, and no «grid» hints |
+| sanna-social-media-design | 7.2 | `python3 scripts/build.py study.html --formats portrait,square,wide,story --option "A=arrangement.html" …` with every example (`--list` names them), then `node scripts/render.mjs study.html`, and look at every format |
+| sanna-docs-design | 4.1 | `python3 scripts/assemble.py examples/komponenter.html -o k.html` and every other example, then `node scripts/render.mjs k.html` (or open it in a browser and read `window.__QA`), and look at every page |
+| sanna-email-design | 2.5 | render one email from `project/` |
 | sanna-interface | 2.0 | a fresh agent building a screen in a real shadcn/ui project, in Lovable and locally; and its two CSS blocks rendered on a plain HTML page beside the platform's UI kit |
 | sanna-ux-writing | 1.1 | a fresh agent writing and reviewing real copy in Norwegian, with every fact traced to `references/facts.md` |
+
+**Four skills were renamed in 9.0.0 (10 Dec 2026):** `sanna-slides`, `sanna-social`, `sanna-docs` and `sanna-email` became `sanna-slides-design`, `sanna-social-media-design`, `sanna-docs-design` and `sanna-email-design`. Folder, `name:` and zip all changed; nothing else did, so their own version lines stayed. `sanna-interface` and `sanna-ux-writing` kept their names. Plugin users get the rename by itself; app and `npx skills` users must remove the old skill, or they have two (README says how). Older notes, branch names and the slides changelog still say the old names.
 
 **The skill folders in this repo are the source.** Edit them here, by hand. (Up to slides 4.3, social 1.2 and docs 1.2, slides, social and docs were generated from prototype projects on the design owner's machine. Those build scripts write the old template-catalogue layout to the old `plugins/sanna-<skill>/` paths. Don't run them against this repo any more.)
 
@@ -25,13 +27,13 @@ The plugin has one version, in `plugins/sanna-design-skills/.claude-plugin/plugi
 
 **sanna-ux-writing started as `ux-writing` in the web-app repo.** That copy still exists there and in accountant-skills, with older facts. This one is the source: its `references/facts.md` has a «To confirm» part for the product notes nobody has checked since the operating company launch. Move a fact out of it once it's confirmed.
 
-**sanna-docs follows sanna.no's colours, not its look (4.0, 30 Nov 2026).** Its tokens are `flate/theme.ts`'s, but a document is set editorially: paper and hairlines, no pictures, no cards, the logo on page 1 and a quiet one after. When the site changes a colour, change `assets/kit.html`'s `:root`; don't bring its art or cards back.
+**sanna-docs-design follows sanna.no's colours, not its look (4.0, 30 Nov 2026).** Its tokens are `flate/theme.ts`'s, but a document is set editorially: paper and hairlines, no pictures, no cards, the logo on page 1 and a quiet one after. When the site changes a colour, change `assets/kit.html`'s `:root`; don't bring its art or cards back.
 
-**sanna-social and sanna-slides follow sanna.no.** Since social 5.0 and slides 7.1 their art is the site's own illustration files (`public/opco/flate/*.webp` in sannagroup/landing-page, copied as is into `assets/art/`) and their tokens and lit cards match `theme.ts` and `opco.css`. When the site changes its art, colours or cards, copy the files and values over.
+**sanna-social-media-design and sanna-slides-design follow sanna.no.** Since social 5.0 and slides 7.1 their art is the site's own illustration files (`public/opco/flate/*.webp` in sannagroup/landing-page, copied as is into `assets/art/`) and their tokens and lit cards match `theme.ts` and `opco.css`. When the site changes its art, colours or cards, copy the files and values over.
 
 **No serif, anywhere (3 Dec 2026).** Slides, social and docs set titles and quotes in Geist 500 with tight tracking, like everything else. They used Geist Serif Square from 25 November until slides 7.2, social 7.2 and docs 4.1. The design owner is moving sanna.no off it separately, so if the site still shows a serif, don't copy it back. Files made before the change carry the font inside them and keep it until someone asks for the new look.
 
-Fonts: `shared/fonts/` is the canonical copy of Geist and Geist Mono. Each skill keeps its own copy in `assets/fonts/`, because a skill zip must work on its own. (sanna-docs keeps Geist Mono only to embed fonts in older documents.)
+Fonts: `shared/fonts/` is the canonical copy of Geist and Geist Mono. Each skill keeps its own copy in `assets/fonts/`, because a skill zip must work on its own. (sanna-docs-design keeps Geist Mono only to embed fonts in older documents.)
 
 Facts (customers, team, prices, approved lines, quotes) live in each skill's `references/facts.md`. When a fact changes, change it in every skill that has it: `grep -rn "2 100" plugins/sanna-design-skills/skills`.
 
@@ -45,7 +47,7 @@ The skills teach a system and leave the composition to Claude. When someone repo
 
 Don't add templates back to fill in. A catalogue of finished layouts makes every deck look the same.
 
-**sanna-social is the exception, on purpose (7.0, 26 Nov 2026).** Ten free-form directions per post gave surprising sets but uneven quality, and every round added rules. Social now has one fixed system: Paper, a logo row and a two-line headline over one window, six window types (photo, card on the hills, tiles, people, number, logo; logo added in 7.1, when the top-right label was taken out), and three layouts: the stack, Trappa and Småstein (7.1). A layout is one `data-layout` on the article, laid out by the kit in every format; `build.py` accepts only the layouts in its `LAYOUTS` list. The kit lays out every format from the same markup, and `build.py` rejects inline styles and unknown classes. Keep it that way: a new need is a new card body or window type in the kit, decided by the design owner, not a free composition. Fewer, better windows beat more of them.
+**sanna-social-media-design is the exception, on purpose (7.0, 26 Nov 2026).** Ten free-form directions per post gave surprising sets but uneven quality, and every round added rules. Social now has one fixed system: Paper, a logo row and a two-line headline over one window, six window types (photo, card on the hills, tiles, people, number, logo; logo added in 7.1, when the top-right label was taken out), and three layouts: the stack, Trappa and Småstein (7.1). A layout is one `data-layout` on the article, laid out by the kit in every format; `build.py` accepts only the layouts in its `LAYOUTS` list. The kit lays out every format from the same markup, and `build.py` rejects inline styles and unknown classes. Keep it that way: a new need is a new card body or window type in the kit, decided by the design owner, not a free composition. Fewer, better windows beat more of them.
 
 ## Releasing an update
 
@@ -53,7 +55,7 @@ Don't add templates back to fill in. A catalogue of finished layouts makes every
 2. Bump the plugin's `version` in `plugin.json`, and the skill's version line in its SKILL.md (slides: also add a line to `shared/slides-changelog.md`). A pull request that changes `plugins/` without a higher plugin version fails its check, because nobody would get the update.
 3. Open a PR and merge it:
    ```sh
-   git checkout -b slides-5.1 && git add -A && git commit -m "sanna-slides 5.1: …"
+   git checkout -b slides-5.1 && git add -A && git commit -m "sanna-slides-design 5.1: …"
    git push -u origin slides-5.1 && gh pr create --fill
    ```
    Merging into `main` is the release. Every merge ships to everyone, so the PR is the quality gate.

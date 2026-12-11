@@ -217,7 +217,7 @@ try {
 report.ok = report.problems.length === 0;
 if (JSON_OUT) console.log(JSON.stringify(report, null, 1));
 else {
-  say(`sanna-docs render · ${path.basename(file)} · ${path.basename(CHROME)}`);
+  say(`sanna-docs-design render · ${path.basename(file)} · ${path.basename(CHROME)}`);
   if (report.pdf) say(`${report.pdf.sheets === report.pages && report.pdf.a4 ? "✓" : "✗"} ${path.relative(process.cwd(), report.pdf.path) || report.pdf.path}: ${report.pdf.sheets} A4 sheet${report.pdf.sheets !== 1 ? "s" : ""} for ${report.pages} page${report.pages !== 1 ? "s" : ""}`);
   if (report.png.length) say(`✓ ${report.png.length} page PNG${report.png.length > 1 ? "s" : ""}: ${path.relative(process.cwd(), report.png[0])}${report.png.length > 1 ? " … " + path.basename(report.png.at(-1)) : ""} (${794 * SCALE} × ${1122 * SCALE}). Look at every one at full size.`);
   for (const p of report.problems) say(`✗ ${p}`);

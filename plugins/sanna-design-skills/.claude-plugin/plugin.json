@@ -1,7 +1,7 @@
 {
   "name": "sanna-design-skills",
-  "version": "8.5.0",
-  "description": "On-brand Sanna design: presentations (sanna-slides), social posts (sanna-social), A4 documents (sanna-docs), transactional emails (sanna-email), app UI (sanna-interface) and UX writing (sanna-ux-writing).",
+  "version": "9.0.0",
+  "description": "On-brand Sanna design: presentations (sanna-slides-design), social posts (sanna-social-media-design), A4 documents (sanna-docs-design), transactional emails (sanna-email-design), app UI (sanna-interface) and UX writing (sanna-ux-writing).",
   "author": {
     "name": "Sanna"
   }

@@ -2,7 +2,7 @@
 """Static checks every skill in the plugin must pass before a release (shared/skill-spec.md, «Checks before a release»).
 
   python3 scripts/check.py            all skills
-  python3 scripts/check.py sanna-docs one skill
+  python3 scripts/check.py sanna-docs-design one skill
 
 Checks: plugin.json has a semantic version (not repeated in marketplace.json); SKILL.md under 500 lines; front matter (name = folder, description ≤ 1024 chars, allowed keys only);
 every skill-relative path named in SKILL.md and references/*.md exists; no banned strings in shipped text files.
@@ -55,7 +55,7 @@ def check(skill):
             target = ref.rstrip("/")
             if any(ch in target for ch in "*…"):
                 continue
-            # also accept a path relative to a subproject (sanna-email names project/scripts/… as scripts/…)
+            # also accept a path relative to a subproject (sanna-email-design names project/scripts/… as scripts/…)
             if not (skill / target).exists() and not list(skill.glob(target + ".*")) and not list(skill.glob("*/" + target)):
                 errors.append(f"{doc.relative_to(skill)} names {ref}, which does not exist")
     for f in skill.rglob("*"):

@@ -1,5 +1,5 @@
 ---
-name: sanna-docs
+name: sanna-docs-design
 description: "Makes and updates Sanna's A4 documents and PDFs, in Norwegian or English: avtale, kontrakt, databehandleravtale, tilbud, brev, rapport, månedsrapport, policy, håndbok, produktark, one-pager, onboarding guide, programme, price or invoice summary, as HTML that prints to PDF. Use it whenever someone asks for a Sanna document, a PDF in Sanna's brand, or a change to a Sanna document they already have. Editorial pages with subtle Sanna branding: sanna.no's paper and colours, Geist embedded so the file works offline, hairlines instead of cards, no pictures, one orange moment at most. Comes with the kit, agreed starting text for Sanna's two customer agreements, and scripts that assemble, render and check every page. Needs no other skill."
 ---
 

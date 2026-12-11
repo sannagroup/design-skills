@@ -124,9 +124,9 @@ The three covers in `komponenter.html` stack these parts three ways: the title o
 
 ## From an older kit
 
-sanna-docs 4.1 sets titles, quotes and numbers in Geist, where 4.0 used a serif. The markup is the same: put the document's `<main>` in a fragment, assemble it, and look for titles that now break differently.
+sanna-docs-design 4.1 sets titles, quotes and numbers in Geist, where 4.0 used a serif. The markup is the same: put the document's `<main>` in a fragment, assemble it, and look for titles that now break differently.
 
-sanna-docs 4.0 removed every picture and every filled surface. When you update a document from 3.x into the new kit, swap the parts like this. The kit's QA names any old part left on a page.
+sanna-docs-design 4.0 removed every picture and every filled surface. When you update a document from 3.x into the new kit, swap the parts like this. The kit's QA names any old part left on a page.
 
 | 3.x | 4.0 |
 |---|---|

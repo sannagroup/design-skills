@@ -1,5 +1,5 @@
 ---
-name: sanna-social
+name: sanna-social-media-design
 description: "Makes Sanna's social posts in sanna.no's look: LinkedIn by default (LinkedIn-innlegg, feed images, carousels), and Instagram, stories, X or Facebook when asked. Use whenever someone asks for a Sanna post, innlegg or SoMe image, in Norwegian or English: events, partnerships, new customers, hiring, launches, milestones, customer quotes, team and culture, tips, deadlines, greetings. One simple system: Paper, a logo row, a two-line Geist headline (ink, then orange) and one framed window, in three layouts: the headline over the window; Trappa, where the window steps round a headline set at the foot; and Småstein, a big headline with pebbles of the hills in it. The window holds a real photo, sanna.no's green hills with one lit Sanna card on them, icon tiles filled with the art, people with their names, a number filled with the hills, or a partner's logo. Builds a board of four options, each in 4:5, 1:1, 16:9 and story, with PNG downloads, and writes captions and alt text. Needs no other skill."
 ---
 

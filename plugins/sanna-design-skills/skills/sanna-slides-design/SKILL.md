@@ -1,5 +1,5 @@
 ---
-name: sanna-slides
+name: sanna-slides-design
 description: "Makes and updates on-brand Sanna presentations: decks, slides, pitches, keynotes and event screens (presentasjon, foiler, lysbilder, salgspresentasjon). Use whenever anyone asks for a Sanna deck, slides, a presentation, an all-hands, a recruiting talk, an onboarding, a report, an investor update or a single slide, and when they ask for PowerPoint (.pptx): offer the HTML deck and its PDF instead. Builds one HTML file that animates and downloads as PDF, from a kit in sanna.no's look (Paper, warm-grey cards, one orange, Geist titles, the green hills, lit product cards), with facts, approved copy and a check. Claude composes each slide itself. Needs no other skill."
 ---
 

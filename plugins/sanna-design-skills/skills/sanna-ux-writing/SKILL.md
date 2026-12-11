@@ -1,6 +1,6 @@
 ---
 name: sanna-ux-writing
-description: "Writes and reviews Sanna's user-facing text (tekst, UX-tekst, mikrotekst, knappetekst, feilmeldinger, tomme tilstander, onboarding, hjelpeartikler) with Sanna's tone of voice, product facts and audience. Use whenever anyone asks for, or wants a review of, copy for buttons, labels, error messages, confirmation dialogs, notifications, onboarding, emails, landing pages or help articles, or a chatbot persona, in Norwegian or English. Supplies the words: for the finished layout, use sanna-interface, sanna-email, sanna-docs, sanna-slides or sanna-social. Needs no other skill."
+description: "Writes and reviews Sanna's user-facing text (tekst, UX-tekst, mikrotekst, knappetekst, feilmeldinger, tomme tilstander, onboarding, hjelpeartikler) with Sanna's tone of voice, product facts and audience. Use whenever anyone asks for, or wants a review of, copy for buttons, labels, error messages, confirmation dialogs, notifications, onboarding, emails, landing pages or help articles, or a chatbot persona, in Norwegian or English. Supplies the words: for the finished layout, use sanna-interface, sanna-email-design, sanna-docs-design, sanna-slides-design or sanna-social-media-design. Needs no other skill."
 ---
 
 # UX Writing — Sanna
@@ -116,7 +116,7 @@ These match the other Sanna skills and the app, so a text reads the same whereve
 ### Response format
 
 - Always give a finished draft (or 2–3 variants if context is unclear)
-- **Never implement copy changes without approval** — present suggestions first, wait for explicit go-ahead before editing files. The one exception: when sanna-social (or another Sanna design skill) runs this as its copy check, apply the fixes directly; the person approves the words with the finished design
+- **Never implement copy changes without approval** — present suggestions first, wait for explicit go-ahead before editing files. The one exception: when sanna-social-media-design (or another Sanna design skill) runs this as its copy check, apply the fixes directly; the person approves the words with the finished design
 - Mark optional parts with [brackets]
 - Explain non-obvious choices briefly
 - State the assumptions you made, and flag any fact you used from the «To confirm» part of `references/facts.md`

@@ -4,10 +4,10 @@ Skills that make Claude produce on-brand Sanna work without anyone from design i
 
 | Skill | What you get |
 |---|---|
-| **sanna-slides** | Decks, single slides, event and TV screens in sanna.no's look (Geist titles, the green hills, lit cards, a strict grid). One HTML file you present in the browser, with a «Last ned PDF» button. |
-| **sanna-social** | Social posts: LinkedIn by default, or Instagram, stories and other platforms when asked. One simple system in sanna.no's look: a logo row and a two-line Geist headline over one framed window (a real photo, the green hills with one lit Sanna card, icon tiles, people, a number or a partner's logo). One page with four options, each in 4:5, 1:1, 16:9 and story, with download buttons, plus the captions and alt text. |
-| **sanna-docs** | A4 documents: agreements, proposals, letters, reports. HTML that prints to a perfect PDF. |
-| **sanna-email** | Transactional emails in the Horizon house style (React Email, Resend). |
+| **sanna-slides-design** | Decks, single slides, event and TV screens in sanna.no's look (Geist titles, the green hills, lit cards, a strict grid). One HTML file you present in the browser, with a «Last ned PDF» button. |
+| **sanna-social-media-design** | Social posts: LinkedIn by default, or Instagram, stories and other platforms when asked. One simple system in sanna.no's look: a logo row and a two-line Geist headline over one framed window (a real photo, the green hills with one lit Sanna card, icon tiles, people, a number or a partner's logo). One page with four options, each in 4:5, 1:1, 16:9 and story, with download buttons, plus the captions and alt text. |
+| **sanna-docs-design** | A4 documents: agreements, proposals, letters, reports. HTML that prints to a perfect PDF. |
+| **sanna-email-design** | Transactional emails in the Horizon house style (React Email, Resend). |
 | **sanna-interface** | App screens and internal tools in Sanna's UI style (React, shadcn/ui). Also a workspace skill in Lovable. |
 | **sanna-ux-writing** | Text in Sanna's voice: buttons, error messages, onboarding, emails, landing pages and help articles. Writes new copy and reviews existing copy. |
 
@@ -29,7 +29,7 @@ Paste this into Claude:
 Do this once per skill.
 
 1. Turn on **Settings → Capabilities → Code execution and file creation**.
-2. Download the skill's zip from the [latest release](https://github.com/sannagroup/sanna-design-skills/releases/latest) (for example `sanna-slides.zip`), or use the zip Claude gave you.
+2. Download the skill's zip from the [latest release](https://github.com/sannagroup/sanna-design-skills/releases/latest) (for example `sanna-slides-design.zip`), or use the zip Claude gave you.
 3. Go to **Customize → Skills**, click **+**, then **Upload a skill**, and choose the zip. Don't unzip it.
 4. Make sure the skill's toggle is on.
 
@@ -54,6 +54,12 @@ or Claude Code's plugin system, which can update by itself:
 
 That one plugin holds all six skills. Restart Claude Code afterwards.
 
+**Four skills changed name in 9.0.0 (10 December 2026).** `sanna-slides` is now `sanna-slides-design`, `sanna-social` is `sanna-social-media-design`, `sanna-docs` is `sanna-docs-design` and `sanna-email` is `sanna-email-design`. They do the same as before.
+
+- *Claude Code plugin:* nothing to do; the update renames them.
+- *Claude app:* delete the four old skills in **Customize → Skills** and upload the new zips, or Claude sees each of them twice.
+- *`npx skills`:* remove the old ones (`npx skills remove sanna-slides`, and the same for the other three), then run `npx skills add sannagroup/sanna-design-skills` again.
+
 **Had the four separate plugins before?** Remove them first, or Claude sees every skill twice:
 
 ```text
@@ -63,7 +69,7 @@ That one plugin holds all six skills. Restart Claude Code afterwards.
 /plugin uninstall sanna-email@sanna-design-skills
 ```
 
-**Turn on auto-update once**, or you won't get new versions: Claude Code switches it off by default for marketplaces that aren't Anthropic's. Run `/plugin`, open **Marketplaces**, select **sanna-design-skills**, choose **Enable auto-update**. From then on every update arrives by itself when Claude Code starts. To check which version you have, open `/plugin`, then **Installed** (the current one is 8.5.0); to update right away, choose **Update marketplace** in the **Marketplaces** tab.
+**Turn on auto-update once**, or you won't get new versions: Claude Code switches it off by default for marketplaces that aren't Anthropic's. Run `/plugin`, open **Marketplaces**, select **sanna-design-skills**, choose **Enable auto-update**. From then on every update arrives by itself when Claude Code starts. To check which version you have, open `/plugin`, then **Installed** (the current one is 9.0.0); to update right away, choose **Update marketplace** in the **Marketplaces** tab.
 
 `npx skills` installs never update by themselves: run `npx skills update` now and then.
 
@@ -71,7 +77,7 @@ That one plugin holds all six skills. Restart Claude Code afterwards.
 
 ## Problems
 
-- *Claude doesn't use the skill:* say its name, e.g. «bruk sanna-slides».
+- *Claude doesn't use the skill:* say its name, e.g. «bruk sanna-slides-design».
 - *Something is off-brand or a rule is wrong:* tell the design owner. Please don't edit your installed copy; the next update replaces it.
 - *Downloads don't work in the preview:* download the HTML file and open it in Chrome or Edge.
 

@@ -71,7 +71,7 @@ def checks(body, name):
     if n != 1: fail(f'{name} needs exactly one <main class="doc" …> (found {n}).')
     if "</main>" not in body: fail(f"{name}: <main class=\"doc\"> is not closed.")
     if re.search(r"<(img|picture|video)\b|\sdata-art=", body):
-        fail(f"{name} has a picture. Since sanna-docs 4.0 documents carry no pictures: set the page with type, rules and "
+        fail(f"{name} has a picture. Since sanna-docs-design 4.0 documents carry no pictures: set the page with type, rules and "
              f"the kit's parts (references/components.md), and remove every <img> and data-art.")
     text = re.sub(r"<[^>]+>", " ", re.sub(r"<(style|script)[^>]*>.*?</\1>|<!--.*?-->", " ", body, flags=re.S))
     for bad in ("sanna.no", "http://", "https://", "www."):

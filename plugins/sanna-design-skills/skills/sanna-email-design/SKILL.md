@@ -1,5 +1,5 @@
 ---
-name: sanna-email
+name: sanna-email-design
 description: Makes, updates and migrates Sanna emails and Resend templates (e-post, e-postmal, onboarding, reminders, invoicing, notifications, anything sent from hei@mail.sanna.co) in the Horizon house style, with React Email. Use whenever anyone asks for a Sanna email, an email template, a «mal» in Resend, or to move an old cream-card Sanna email to the new look, in Claude or Claude Code. Ships a ready project (shared layout, starter, render, screenshot and publish scripts); every email uses the shared Horizon layout and supplies only its copy.
 ---
 

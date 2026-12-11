@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Zip each skill of the sanna plugin for upload in the Claude app → dist/<skill>.zip (the skill folder at the zip root).
 #   scripts/package.sh                 all skills
-#   scripts/package.sh sanna-slides    one skill
+#   scripts/package.sh sanna-slides-design    one skill
 #   scripts/package.sh --release       all skills, then publish them as a GitHub release (needs gh)
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"

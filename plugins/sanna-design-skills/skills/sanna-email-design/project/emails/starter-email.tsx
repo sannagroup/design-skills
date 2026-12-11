@@ -2,7 +2,7 @@
  * Sanna email starter — Horizon (house style since October 2026).
  * Copy to emails/<name>.tsx, rename the component, write the copy.
  * The layout (logo, card, buttons, sign-off, wordmark) comes
- * from components/horizon.tsx — only copy belongs here. Rules: the sanna-email skill,
+ * from components/horizon.tsx — only copy belongs here. Rules: the sanna-email-design skill,
  * references/house-style.md.
  */
 import { HorizonEmail, P, Strong, nb } from '../components/horizon';
