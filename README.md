@@ -19,7 +19,7 @@ No GitHub account is needed for any of the ways below.
 
 Paste this into Claude:
 
-> Install the Sanna plugin from https://github.com/sannagroup/sanna-design-skills in Claude Code, and turn on auto-update for that marketplace in my settings.
+> Install the Sanna plugin from https://github.com/sannagroup/design-skills in Claude Code, and turn on auto-update for that marketplace in my settings.
 
 - **In Claude Code** (terminal), Claude installs the plugin for you and you get every update automatically from then on. Restart Claude Code afterwards.
 - **In the Claude app** (claude.ai or desktop), Claude can't install skills into your account itself. It downloads them and gives you a zip per skill; then do the upload steps below.
@@ -29,26 +29,26 @@ Paste this into Claude:
 Do this once per skill.
 
 1. Turn on **Settings → Capabilities → Code execution and file creation**.
-2. Download the skill's zip from the [latest release](https://github.com/sannagroup/sanna-design-skills/releases/latest) (for example `sanna-slides-design.zip`), or use the zip Claude gave you.
+2. Download the skill's zip from the [latest release](https://github.com/sannagroup/design-skills/releases/latest) (for example `sanna-slides-design.zip`), or use the zip Claude gave you.
 3. Go to **Customize → Skills**, click **+**, then **Upload a skill**, and choose the zip. Don't unzip it.
 4. Make sure the skill's toggle is on.
 
 Skills you upload in the app also appear in Claude Code automatically when you're signed in with the same account.
 
-**Updating:** the [latest release](https://github.com/sannagroup/sanna-design-skills/releases/latest) always has the current zips. When a new version is announced, delete the old skill in **Customize → Skills** and upload the new zip.
+**Updating:** the [latest release](https://github.com/sannagroup/design-skills/releases/latest) always has the current zips. When a new version is announced, delete the old skill in **Customize → Skills** and upload the new zip.
 
 ## Claude Code: one command
 
 Either the skills CLI (like other public skill repos):
 
 ```sh
-npx skills add sannagroup/sanna-design-skills
+npx skills add sannagroup/design-skills
 ```
 
 or Claude Code's plugin system, which can update by itself:
 
 ```text
-/plugin marketplace add sannagroup/sanna-design-skills
+/plugin marketplace add sannagroup/design-skills
 /plugin install sanna-design-skills@sanna-design-skills
 ```
 
@@ -58,7 +58,7 @@ That one plugin holds all six skills. Restart Claude Code afterwards.
 
 - *Claude Code plugin:* nothing to do; the update renames them.
 - *Claude app:* delete the four old skills in **Customize → Skills** and upload the new zips, or Claude sees each of them twice.
-- *`npx skills`:* remove the old ones (`npx skills remove sanna-slides`, and the same for the other three), then run `npx skills add sannagroup/sanna-design-skills` again.
+- *`npx skills`:* remove the old ones (`npx skills remove sanna-slides`, and the same for the other three), then run `npx skills add sannagroup/design-skills` again.
 
 **Had the four separate plugins before?** Remove them first, or Claude sees every skill twice:
 
